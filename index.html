@@ -974,97 +974,78 @@ wrap.addEventListener('mousemove', showTip);
 wrap.addEventListener('focusin', showTip);
 wrap.addEventListener('mouseleave', () => tip.hidden = true);
 
-// ---------- Google 表格同步 ----------
-const ERR = {
-  needs_reauth: 'Google Drive 連線已過期。請到 claude.ai 設定 → Connectors 重新連接 Google Drive，再按「立即更新」。',
-  server_not_connected: '你的 Claude 帳號還沒連接 Google Drive。請到 claude.ai 設定 → Connectors 加入 Google Drive，再按「立即更新」。',
-  selection_required: '你有多個 Google Drive 連線，請在 claude.ai 跳出的視窗選擇要用哪一個。',
-  not_in_manifest: '這個頁面讀取 Google Drive 的權限被關閉了。可在頁面右上方的權限設定重新開啟。',
-  blocked_by_policy: '公司設定不允許這個頁面讀取 Google Drive，目前只能看快照資料。',
-  approval_required: '需要你同意這個頁面用你的 Google Drive 讀取表格。<button class="btn primary" data-act="allow">允許並更新</button>',
-  tool_error: '讀取表格失敗，可能是你的 Google 帳號沒有這份表格的檢視權限。',
+// ---------- Google 表格同步（GitHub 版：讀「發布到網路」的 CSV，不需登入） ----------
+// ▼▼▼ 請把三張表「發布到網路」後得到的 CSV 網址貼在這裡 ▼▼▼
+const CSV_URLS = {
+  '產品資料庫': '',
+  '電商追蹤總表': '',
+  '網紅追蹤總表': '',
 };
-function errMsg(err) {
-  const code = err && err.code;
-  return (ERR[code] || '暫時無法連到 Google Drive（' + esc(code || '未知錯誤') + '），稍後會自動再試。') + (code === 'tool_error' && err.message ? '<br><span class="foot">' + esc(String(err.message).slice(0, 200)) + '</span>' : '');
-}
-function findBase64(obj, depth = 0) {
-  if (depth > 8 || obj == null) return null;
-  if (typeof obj === 'string') {
-    if (obj.length > 2000) {
-      const s = obj.startsWith('data:') ? obj.slice(obj.indexOf(',') + 1) : obj;
-      if (/^[A-Za-z0-9+/=\s_-]{200}/.test(s.slice(0, 200)) && s.startsWith('UEsD')) return s;
-    }
-    return null;
+const REFRESH_MS = 5 * 60 * 1000; // 每 5 分鐘重新讀一次（Google 發布的資料約 5 分鐘內更新）
+// ▲▲▲ 以下不需修改 ▲▲▲
+
+function parseCSV(text) {
+  const rows = []; let row = [], cell = '', q = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (q) {
+      if (c === '"') { if (text[i + 1] === '"') { cell += '"'; i++; } else q = false; }
+      else cell += c;
+    } else if (c === '"') q = true;
+    else if (c === ',') { row.push(cell); cell = ''; }
+    else if (c === '\n' || c === '\r') { if (c === '\r' && text[i + 1] === '\n') i++; row.push(cell); rows.push(row); row = []; cell = ''; }
+    else cell += c;
   }
-  if (typeof obj === 'object') {
-    for (const k of ['blob', 'data', 'base64', 'content', 'resource', 'payload', 'structuredContent']) if (k in obj) { const r = findBase64(obj[k], depth + 1); if (r) return r; }
-    for (const k in obj) { const r = findBase64(obj[k], depth + 1); if (r) return r; }
+  if (cell !== '' || row.length) { row.push(cell); rows.push(row); }
+  // 轉成解析器用的格式：空字串＝沒有值，TRUE/FALSE＝勾選框
+  return rows.map(r => r.map(v => v === '' ? undefined : v === 'TRUE' ? true : v === 'FALSE' ? false : v));
+}
+let lastHash = '';
+async function loadCSV(manual) {
+  const names = Object.keys(CSV_URLS);
+  if (names.some(n => !/^https:\/\//.test(CSV_URLS[n]))) {
+    sync = { state: 'offline', msg: '網站還沒設定表格的 CSV 網址，目前顯示內建快照。請在 HTML 檔的 CSV_URLS 填入三張表「發布到網路」的網址。' }; renderSync(); return;
   }
-  return null;
-}
-function b64ToBytes(b64) {
-  const bin = atob(b64.replace(/[\s]/g, '').replace(/-/g, '+').replace(/_/g, '/'));
-  const u8 = new Uint8Array(bin.length);
-  for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
-  return u8;
-}
-async function download(reason) {
-  if (!mcp || downloading) return;
-  downloading = true; sync = { state: 'downloading', msg: '' }; renderSync();
+  if (downloading) return;
+  downloading = true; sync = { state: manual ? 'downloading' : 'checking', msg: '' }; renderSync();
   try {
-    const res = await mcp.callTool(SERVER, 'download_file_content', { fileId: FILE_ID, exportMimeType: XLSX }, { cache: false });
-    const b64 = findBase64(res);
-    if (!b64) throw { code: 'parse', message: '連接器回傳的內容中找不到 xlsx 檔' };
-    const data = await buildData(b64ToBytes(b64));
-    if (!data.products.length && !data.ecom.length) throw { code: 'parse', message: '表格裡找不到「產品資料庫」或「電商追蹤總表」' };
-    S = { data, version: (meta && meta.modifiedTime) || new Date().toISOString(), by: (meta && meta.lastModifyingUserName) || '', syncedAt: Date.now(), source: 'live' };
-    try { localStorage.setItem(LS_KEY, JSON.stringify(S)); } catch (e) {}
-    sync = { state: 'ok', msg: '' };
-    renderAll();
+    const texts = await Promise.all(names.map(async n => {
+      const r = await fetch(CSV_URLS[n] + (CSV_URLS[n].includes('?') ? '&' : '?') + '_=' + Date.now(), { cache: 'no-store' });
+      if (!r.ok) throw { code: 'http', message: n + ' 讀取失敗（HTTP ' + r.status + '）' };
+      return r.text();
+    }));
+    const hash = texts.map(t => t.length + ':' + t.slice(-200)).join('|');
+    const rows = Object.fromEntries(names.map((n, i) => [n, parseCSV(texts[i])]));
+    const products = parseProducts({ rows: rows['產品資料庫'] });
+    const ecom = parseEcom({ rows: rows['電商追蹤總表'] });
+    const data = { products: products.filter(x => !x._noDev), hasDev: !products.some(x => x._noDev), ecom: ecom.rows, flags: ecom.flags, kols: parseKol({ rows: rows['網紅追蹤總表'] }) };
+    if (!data.products.length && !data.ecom.length) throw { code: 'parse', message: '讀到的內容找不到「型號」表頭，請確認發布的是正確的分頁、格式為 CSV' };
+    if (hash !== lastHash || S.source !== 'live') {
+      lastHash = hash;
+      S = { data, version: new Date().toISOString(), by: '', syncedAt: Date.now(), source: 'live' };
+      try { localStorage.setItem(LS_KEY, JSON.stringify(S)); } catch (e) {}
+      sync = { state: 'ok', msg: '' }; renderAll();
+    } else { S.syncedAt = Date.now(); sync = { state: 'ok', msg: '' }; }
   } catch (err) {
-    console.warn('download failed', err);
-    sync = { state: 'error', msg: err && err.code === 'parse' ? '表格讀到了，但解析失敗：' + esc(err.message) + '。可能是表格結構改動過，請告訴 Claude 調整網站。' : errMsg(err) };
-    renderSync();
+    console.warn('CSV 讀取失敗', err);
+    sync = { state: 'error', msg: esc(err && err.message ? err.message : '暫時讀不到表格，稍後會自動再試') + '。目前顯示上次讀到的資料。' };
   } finally { downloading = false; renderSync(); }
 }
-function onMeta(payload) {
-  const p = payload && (payload.modifiedTime ? payload : payload.file || payload);
-  if (!p || !p.modifiedTime) return;
-  meta = p;
-  if (p.modifiedTime !== S.version) download('changed');
-  else { if (sync.state !== 'downloading') sync = { state: 'ok', msg: '' }; renderSync(); }
-}
-async function manualRefresh() {
-  if (!mcp) { sync = { state: 'offline', msg: '這個檢視沒有開放連接器，只能看網站內建的快照。請在 claude.ai 上開啟此頁面。' }; renderSync(); return; }
-  sync = { state: 'checking', msg: '' }; renderSync();
-  try {
-    const r = await mcp.callTool(SERVER, 'get_file_metadata', { fileId: FILE_ID, excludeContentSnippets: true, includeRichMetadata: true }, { cache: false });
-    meta = r.payload && r.payload.modifiedTime ? r.payload : meta;
-    await download('manual');
-  } catch (err) { sync = { state: 'error', msg: errMsg(err) }; renderSync(); }
-}
-async function startSync() {
-  for (let i = 0; i < 50 && !(window.claude && window.claude.use); i++) await new Promise(r => setTimeout(r, 200));
-  try { mcp = window.claude && window.claude.use ? await window.claude.use('mcp') : null; } catch (e) { mcp = null; }
-  if (!mcp) { sync = { state: 'offline', msg: '' }; renderSync(); return; }
-  sync = { state: 'checking', msg: '' }; renderSync();
-  try {
-    const r = await mcp.callTool(SERVER, 'get_file_metadata', { fileId: FILE_ID, excludeContentSnippets: true, includeRichMetadata: true }, { cache: false });
-    onMeta(r.payload);
-  } catch (err) {
-    if (err && err.retryable) setTimeout(startSync, (err.retryAfterMs || 3000) + Math.random() * 2000);
-    sync = { state: 'error', msg: errMsg(err) }; renderSync();
-    if (['needs_reauth', 'server_not_connected', 'blocked_by_policy', 'not_in_manifest'].includes(err && err.code)) return;
-  }
-  // 每 2 分鐘檢查表格是否被修改；有修改才重新下載
-  mcp.watchTool(SERVER, 'get_file_metadata', { fileId: FILE_ID, excludeContentSnippets: true, includeRichMetadata: true }, ev => {
-    if (ev.type === 'data') onMeta(ev.result.payload);
-  }, { refetchInterval: 120000 });
-}
+function manualRefresh() { loadCSV(true); }
+// 同步列文字改成 GitHub 版
+const _renderSync = renderSync;
+renderSync = function () {
+  _renderSync();
+  const pill = document.querySelector('#sync .pill');
+  if (pill && sync.state === 'ok') pill.textContent = '已同步';
+  const ver = document.querySelector('#sync span:nth-of-type(2)');
+  if (ver) ver.textContent = S.syncedAt ? '最後讀取 ' + fmtTime(S.syncedAt) + '・每 5 分鐘自動更新' : '';
+};
 
 renderAll();
-setTimeout(startSync, 0);
+loadCSV(false);
+setInterval(() => { if (!document.hidden) loadCSV(false); }, REFRESH_MS);
+document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - (S.syncedAt || 0) > 60000) loadCSV(false); });
 </script>
 </body>
 </html>
