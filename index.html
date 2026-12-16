@@ -6,382 +6,242 @@
 <title>KINYO 新品推廣進度</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
+/* VOICE：工作用追蹤表，安靜、整齊，像整理好的試算表
+   IDEA：白紙上的報表，只有需要處理的事才上色
+   PICTURE：本週／本月活動排程圖與數字
+   COLOUR：白底、墨色文字、細灰線；紅＝需處理、橘＝提醒，其餘不用顏色
+   LAYOUT：一行頂欄＋一行摘要；每頁一條篩選列；表格固定表頭、可排序、點列展開 */
 :root {
-  /* 版面：同步列＋摘要；產品總覽（資訊卡）、電商通路（篩選＋本週/本月甘特＋明細）、網紅追蹤（14 天寄樣警示＋篩選清單）；點產品開右側明細 */
-  --bg: #f3f4f1;
-  --surface: #ffffff;
-  --ink: #18222d;
-  --muted: #5d6874;
-  --line: #dde1dc;
-  --accent: #0d6b66;
-  --accent-soft: #dcefec;
-  --good: #2f7d32; --good-soft: #e3f1e2;
-  --warn: #a8620a; --warn-soft: #fbefdc;
-  --bad: #b3261e;  --bad-soft: #f9e1df;
-  --c-實體: #3b6fb6; --c-網紅: #c2477a; --c-平台: #0d8a7f; --c-電商: #6c5bb8;
-  --c-團購: #d07a12; --c-直播: #c23b2b; --c-贈品: #7a8a2a; --c-其他: #7b8794; --c-網紅開團: #9b4dca;
-  --font-body: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
-  --font-num: "IBM Plex Sans", "Noto Sans TC", system-ui, sans-serif;
-  --radius: 10px;
   color-scheme: light;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #12171c; --surface: #1a2128; --ink: #e8ecef; --muted: #9aa6b2; --line: #2c353e;
-    --accent: #4fc1b6; --accent-soft: #163a38;
-    --good: #7cc77f; --good-soft: #1d3320; --warn: #e6a855; --warn-soft: #3a2a12; --bad: #ef8a82; --bad-soft: #3d1c1a;
-    --c-實體: #6e9ee0; --c-網紅: #e57aa6; --c-平台: #3fbfb2; --c-電商: #9d8ee6;
-    --c-團購: #eba24a; --c-直播: #ec7666; --c-贈品: #b2c25a; --c-其他: #9aa6b2; --c-網紅開團: #c58be8;
-    color-scheme: dark;
-  }
+  --bg: #ffffff; --soft: #f6f7f8; --hover: #f1f3f5; --ink: #1d2125; --muted: #6a737d; --faint: #9aa1a8; --line: #e6e8eb; --line2: #d4d8dd;
+  --red: #c4321f; --red-soft: #fdeceA; --orange: #b25e09; --orange-soft: #fdf1e2;
+  --bar: #4b5563; --bar-soft: #d3d7dc; --bar-act: #6b7480;
+  --font: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+  --num: "Inter", "Noto Sans TC", system-ui, sans-serif;
 }
 :root[data-theme="dark"] {
-  --bg: #12171c; --surface: #1a2128; --ink: #e8ecef; --muted: #9aa6b2; --line: #2c353e;
-  --accent: #4fc1b6; --accent-soft: #163a38;
-  --good: #7cc77f; --good-soft: #1d3320; --warn: #e6a855; --warn-soft: #3a2a12; --bad: #ef8a82; --bad-soft: #3d1c1a;
-  --c-實體: #6e9ee0; --c-網紅: #e57aa6; --c-平台: #3fbfb2; --c-電商: #9d8ee6;
-  --c-團購: #eba24a; --c-直播: #ec7666; --c-贈品: #b2c25a; --c-其他: #9aa6b2; --c-網紅開團: #c58be8;
   color-scheme: dark;
+  --bg: #15181b; --soft: #1c2024; --hover: #23282d; --ink: #e8eaed; --muted: #a0a8b1; --faint: #6f7781; --line: #2a3036; --line2: #3a4148;
+  --red: #f07a68; --red-soft: #3a1f1b; --orange: #e6a05a; --orange-soft: #36281a;
+  --bar: #aeb5bd; --bar-soft: #4a5159; --bar-act: #e8eaed;
 }
-* { box-sizing: border-box; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  color-scheme: dark;
+  --bg: #15181b; --soft: #1c2024; --hover: #23282d; --ink: #e8eaed; --muted: #a0a8b1; --faint: #6f7781; --line: #2a3036; --line2: #3a4148;
+  --red: #f07a68; --red-soft: #3a1f1b; --orange: #e6a05a; --orange-soft: #36281a;
+  --bar: #aeb5bd; --bar-soft: #4a5159; --bar-act: #e8eaed;
+} }
+* { box-sizing: border-box; min-width: 0; }
 html, body { margin: 0; }
-body { background: var(--bg); color: var(--ink); font: 15px/1.55 var(--font-body); }
-a { color: var(--accent); }
+body { background: var(--bg); color: var(--ink); font: 14.5px/1.6 var(--font); overflow-x: clip; }
+a { color: inherit; text-underline-offset: 2px; }
 button, select, input { font: inherit; color: inherit; }
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.num { font-family: var(--font-num); font-variant-numeric: tabular-nums; }
-.wrap { max-width: 1320px; margin: 0 auto; padding: 20px 24px 48px; display: grid; gap: 18px; }
-@media (max-width: 600px) { .wrap { padding: 14px 16px 40px; } }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.n, .num { font-family: var(--num); font-variant-numeric: tabular-nums; }
+.wrap { max-width: 1280px; margin: 0 auto; padding: 0 28px 48px; }
 
-header.top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 24px; }
-header.top h1 { margin: 0; font-size: 26px; font-weight: 900; letter-spacing: .02em; text-wrap: balance; }
-header.top h1 small { display: block; font-size: 13px; font-weight: 500; color: var(--muted); letter-spacing: 0; margin-top: 2px; }
-.sync { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; font-size: 13px; color: var(--muted); }
-.pill { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 99px; font-size: 12.5px; font-weight: 500; white-space: nowrap; }
-.pill::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
-.pill.ok { background: var(--good-soft); color: var(--good); }
-.pill.busy { background: var(--accent-soft); color: var(--accent); }
-.pill.busy::before { animation: blink 1s infinite; }
-.pill.warn { background: var(--warn-soft); color: var(--warn); }
-.pill.bad { background: var(--bad-soft); color: var(--bad); }
-@keyframes blink { 50% { opacity: .2; } }
-@media (prefers-reduced-motion: reduce) { .pill.busy::before { animation: none; } }
-.btn { border: 1px solid var(--line); background: var(--surface); border-radius: 8px; padding: 5px 12px; cursor: pointer; font-size: 13px; }
-.btn:hover { border-color: var(--accent); color: var(--accent); }
-.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--surface); }
-.btn:disabled { opacity: .5; cursor: default; }
-.notice { background: var(--warn-soft); color: var(--warn); border-radius: var(--radius); padding: 10px 14px; font-size: 13.5px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
-.notice.bad { background: var(--bad-soft); color: var(--bad); }
+/* 頂欄（一行） */
+.top { display: flex; align-items: center; gap: 10px 24px; flex-wrap: wrap; padding: 16px 0 12px; border-bottom: 1px solid var(--line); position: sticky; top: 0; background: var(--bg); z-index: 20; }
+.top h1 { margin: 0; font-size: 18px; font-weight: 700; letter-spacing: .02em; white-space: nowrap; }
+.tabs { display: flex; gap: 2px; }
+.tabs a { text-decoration: none; color: var(--muted); padding: 6px 12px; border-radius: 6px; font-weight: 500; }
+.tabs a:hover { background: var(--hover); color: var(--ink); }
+.tabs a[aria-current="page"] { color: var(--ink); background: var(--soft); box-shadow: inset 0 -2px 0 var(--ink); border-radius: 6px 6px 0 0; }
+.sync { margin-left: auto; display: flex; align-items: center; gap: 12px; font-size: 12.5px; color: var(--muted); white-space: nowrap; }
+.sync .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--faint); display: inline-block; margin-right: 5px; }
+.sync .dot.ok { background: #2f8a3e; } .sync .dot.bad { background: var(--red); } .sync .dot.busy { background: var(--orange); }
+.lnk { background: none; border: 0; padding: 0; cursor: pointer; color: var(--muted); text-decoration: underline; text-underline-offset: 2px; font-size: 12.5px; }
+.lnk:hover { color: var(--ink); }
+.notice { margin-top: 10px; font-size: 13px; color: var(--orange); }
+.notice.bad { color: var(--red); }
 .notice[hidden] { display: none; }
 
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; }
-.stat { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 14px; }
-.stat b { display: block; font: 600 24px/1.2 var(--font-num); font-variant-numeric: tabular-nums; }
-.stat span { font-size: 12.5px; color: var(--muted); }
+/* 一行摘要 */
+.sum { display: flex; flex-wrap: wrap; gap: 4px 0; padding: 12px 0; font-size: 13.5px; color: var(--muted); }
+.sum > * { padding: 0 14px; border-left: 1px solid var(--line); }
+.sum > *:first-child { padding-left: 0; border-left: 0; }
+.sum b { color: var(--ink); font-family: var(--num); font-weight: 600; margin-right: 3px; }
+.sum button { background: none; border: 0; cursor: pointer; padding: 0 14px; border-radius: 0; color: inherit; }
+.sum button:hover { text-decoration: underline; text-underline-offset: 3px; }
+.sum .red b, .sum .red { color: var(--red); } .sum .orange b, .sum .orange { color: var(--orange); }
 
-.bar { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 5; background: var(--bg); padding: 8px 0; }
-.tabs { display: inline-flex; background: var(--surface); border: 1px solid var(--line); border-radius: 9px; padding: 3px; }
-.tabs a { text-decoration: none; color: var(--muted); padding: 5px 14px; border-radius: 7px; font-weight: 500; font-size: 14px; }
-.tabs a[aria-current="page"] { background: var(--ink); color: var(--surface); }
-.filters { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 13px; }
-.filters select, .filters input { border: 1px solid var(--line); background: var(--surface); border-radius: 8px; padding: 5px 9px; font-size: 13px; }
-.filters input { width: 150px; }
-
-/* 卡片 */
-.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 14px; }
-.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px 12px; display: grid; gap: 10px; align-content: start; cursor: pointer; text-align: left; border-top: 4px solid var(--phase, var(--line)); transition: box-shadow .15s; min-width: 0; }
-.card:hover { box-shadow: 0 4px 16px rgb(0 0 0 / .08); }
-.card h3 { margin: 0; font-size: 18px; font-weight: 700; line-height: 1.3; overflow-wrap: anywhere; }
-.card .sub { font-size: 13px; color: var(--muted); }
-.card-head { display: flex; justify-content: space-between; gap: 10px; align-items: flex-start; }
-.phase { font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 6px; white-space: nowrap; }
-.ph-推廣中 { --phase: var(--good); } .ph-推廣中 .phase, .phase.ph-推廣中 { background: var(--good-soft); color: var(--good); }
-.ph-準備中 { --phase: var(--accent); } .ph-準備中 .phase, .phase.ph-準備中 { background: var(--accent-soft); color: var(--accent); }
-.ph-已結束 { --phase: var(--muted); } .ph-已結束 .phase, .phase.ph-已結束 { background: var(--bg); color: var(--muted); }
-.ph-規劃中 { --phase: var(--warn); } .ph-規劃中 .phase, .phase.ph-規劃中 { background: var(--warn-soft); color: var(--warn); }
-.prog { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
-.prog div { background: var(--bg); border-radius: 7px; padding: 5px 8px; font-size: 12px; min-width: 0; }
-.prog div b { display: block; font-size: 11px; color: var(--muted); font-weight: 500; }
-.prog div span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.prog .done span { color: var(--good); font-weight: 700; }
-.prog .empty span { color: var(--muted); }
-.cats { display: flex; flex-wrap: wrap; gap: 6px; }
-.cat { display: inline-flex; align-items: center; gap: 5px; font-size: 12.5px; padding: 2px 8px 2px 6px; border-radius: 6px; background: var(--bg); }
-.cat i { width: 8px; height: 8px; border-radius: 2px; background: var(--c); }
-.cat b { font-family: var(--font-num); }
-.cat em { font-style: normal; color: var(--muted); font-size: 11.5px; }
-.kol { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 12.5px; color: var(--muted); align-items: baseline; }
-.kol strong { color: var(--ink); font-family: var(--font-num); }
-.next { margin: 0; padding: 8px 0 0; list-style: none; border-top: 1px dashed var(--line); display: grid; gap: 3px; font-size: 12.5px; }
-.next li { display: grid; grid-template-columns: 46px 1fr; gap: 8px; }
-.next time { font-family: var(--font-num); color: var(--muted); }
-.next .end { color: var(--warn); }
-.none { color: var(--muted); font-size: 12.5px; }
-.empty-state { padding: 40px; text-align: center; color: var(--muted); background: var(--surface); border-radius: var(--radius); border: 1px dashed var(--line); }
-
-/* 時間軸 */
-.tl-controls { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; font-size: 13px; }
-.legend { display: flex; flex-wrap: wrap; gap: 6px; }
-.legend button { border: 1px solid var(--line); background: var(--surface); border-radius: 99px; padding: 2px 10px 2px 8px; font-size: 12.5px; cursor: pointer; display: inline-flex; gap: 5px; align-items: center; }
-.legend button i { width: 9px; height: 9px; border-radius: 2px; background: var(--c); }
-.legend button[aria-pressed="false"] { opacity: .4; text-decoration: line-through; }
-.tl-scroll { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
-.tl { min-width: 920px; position: relative; }
-.tl-row { display: grid; grid-template-columns: 230px 1fr; border-bottom: 1px solid var(--line); min-height: 30px; }
-.tl-row:last-child { border-bottom: 0; }
-.tl-label { padding: 5px 10px 5px 14px; font-size: 13px; border-right: 1px solid var(--line); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.tl-label .g { color: var(--muted); font-size: 11.5px; margin-right: 4px; }
-.tl-track { position: relative; }
-.tl-head { position: sticky; top: 0; z-index: 2; background: var(--surface); }
-.tl-head .tl-label { font-size: 12px; color: var(--muted); }
-.tl-month { position: absolute; top: 0; bottom: 0; border-left: 1px solid var(--line); font-size: 12px; padding: 6px 6px; color: var(--muted); white-space: nowrap; }
-.tl-model { background: var(--bg); cursor: pointer; }
-.tl-model .tl-label { font-weight: 700; font-size: 14px; display: flex; gap: 8px; align-items: center; white-space: nowrap; }
-.tl-model .tl-label .phase { font-size: 11px; }
-.tl-model .tl-track { font-size: 12px; color: var(--muted); padding: 6px 10px; }
-.grid-line { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--line); opacity: .6; pointer-events: none; }
-.today { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--bad); z-index: 1; pointer-events: none; }
-.today span { position: absolute; top: 4px; left: 4px; font-size: 11px; color: var(--bad); font-weight: 700; background: var(--surface); padding: 0 3px; border-radius: 3px; }
-.gb { position: absolute; top: 5px; height: 20px; border-radius: 5px; background: var(--c); color: #fff; font-size: 11.5px; line-height: 20px; padding: 0 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; border: 0; min-width: 6px; text-align: left; }
-.gb.est { background: repeating-linear-gradient(135deg, var(--c) 0 6px, color-mix(in srgb, var(--c) 55%, var(--surface)) 6px 12px); }
-.gb.open { -webkit-mask-image: linear-gradient(90deg, #000 75%, transparent); mask-image: linear-gradient(90deg, #000 75%, transparent); }
-.gb.clipL { border-top-left-radius: 0; border-bottom-left-radius: 0; }
-.gb.clipR { border-top-right-radius: 0; border-bottom-right-radius: 0; }
-.gb-out { position: absolute; top: 5px; font-size: 11.5px; line-height: 20px; color: var(--muted); white-space: nowrap; pointer-events: none; }
-.tip { position: fixed; z-index: 70; max-width: 340px; background: var(--ink); color: var(--surface); border-radius: 8px; padding: 9px 12px; font-size: 12.5px; line-height: 1.5; pointer-events: none; box-shadow: 0 6px 24px rgb(0 0 0 / .25); white-space: pre-line; }
-.tip[hidden] { display: none; }
-.tip b { font-size: 13.5px; }
-
-/* 明細抽屜 */
-.drawer-bg { position: fixed; inset: 0; background: rgb(0 0 0 / .35); z-index: 60; }
-.drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(880px, 100%); background: var(--bg); z-index: 41; overflow-y: auto; box-shadow: -8px 0 30px rgb(0 0 0 / .2); z-index: 61; }
-.drawer[hidden], .drawer-bg[hidden] { display: none; }
-.drawer-in { padding: 20px 24px 40px; display: grid; gap: 18px; }
-.drawer h2 { margin: 0; font-size: 24px; font-weight: 900; }
-.drawer h3 { margin: 0 0 8px; font-size: 15px; display: flex; gap: 8px; align-items: baseline; }
-.drawer h3 small { color: var(--muted); font-weight: 400; font-size: 12.5px; }
-.dhead { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; }
-.panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; }
-.meta { display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; font-size: 13.5px; }
-.meta dt { color: var(--muted); }
-.meta dd { margin: 0; overflow-wrap: anywhere; white-space: pre-line; }
-.tbl-wrap { overflow-x: auto; }
-table { border-collapse: collapse; width: 100%; font-size: 13px; }
-th { text-align: left; font-weight: 500; color: var(--muted); font-size: 12px; padding: 6px 8px; border-bottom: 1px solid var(--line); white-space: nowrap; }
-td { padding: 7px 8px; border-bottom: 1px solid var(--line); vertical-align: top; white-space: pre-line; }
-tr:last-child td { border-bottom: 0; }
-td.n { text-align: right; font-family: var(--font-num); font-variant-numeric: tabular-nums; white-space: nowrap; }
-td.w { white-space: nowrap; }
-td.d { font-family: var(--font-num); white-space: nowrap; color: var(--muted); }
-tr.grp td { background: var(--bg); font-weight: 700; font-size: 12.5px; }
-.st { font-size: 11.5px; padding: 1px 6px; border-radius: 5px; white-space: nowrap; font-weight: 500; }
-.st-確定, .st-開團中 { background: var(--good-soft); color: var(--good); }
-.st-預估, .st-已寄樣, .st-洽談中 { background: var(--warn-soft); color: var(--warn); }
-.st-已結團 { background: var(--bg); color: var(--muted); }
-.st-不開團 { background: var(--bad-soft); color: var(--bad); }
-.tag { display: inline-block; width: 8px; height: 8px; border-radius: 2px; background: var(--c); margin-right: 5px; }
-.foot { font-size: 12px; color: var(--muted); }
-
-/* 總覽 */
-.ov { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 14px; align-items: start; }
-@media (max-width: 900px) { .ov { grid-template-columns: minmax(0, 1fr); } }
-.box { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; min-width: 0; }
-.box > h2 { margin: 0 0 10px; font-size: 16px; display: flex; gap: 8px; align-items: baseline; }
-.box > h2 small { color: var(--muted); font-weight: 400; font-size: 12.5px; }
-.alert { border-top: 1px solid var(--line); padding: 10px 0 8px; }
-.alert:first-of-type { border-top: 0; padding-top: 0; }
-.alert h4 { margin: 0 0 6px; font-size: 13.5px; display: flex; gap: 8px; align-items: center; }
-.alert h4 .cnt { font: 600 12px var(--font-num); padding: 1px 7px; border-radius: 99px; background: var(--warn-soft); color: var(--warn); }
-.alert.bad h4 .cnt { background: var(--bad-soft); color: var(--bad); }
-.alert ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 2px; }
-.alert li, .cal li { font-size: 13px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; padding: 3px 6px; border-radius: 6px; cursor: pointer; }
-.alert li:hover, .cal li:hover { background: var(--bg); }
-.alert li em, .cal li em { font-style: normal; color: var(--muted); font-family: var(--font-num); white-space: nowrap; }
-.alert li b, .cal li b { font-weight: 500; }
-.ok-state { color: var(--good); font-size: 13.5px; padding: 6px 0; }
-.cal { margin: 0; padding: 0; list-style: none; display: grid; gap: 2px; }
-.cal .day { font-size: 12px; color: var(--muted); padding: 8px 6px 2px; cursor: default; display: block; font-weight: 700; }
-.cal .day:hover { background: none; }
-.cal li { grid-template-columns: 62px minmax(0, 1fr); }
-.kind { font-size: 11.5px; padding: 1px 6px; border-radius: 5px; background: var(--bg); color: var(--muted); white-space: nowrap; margin-right: 6px; }
-.kind.k-開賣 { background: var(--good-soft); color: var(--good); }
-.kind.k-開團 { background: color-mix(in srgb, var(--c-網紅開團) 16%, var(--surface)); color: var(--c-網紅開團); }
-.kind.k-結團 { background: var(--warn-soft); color: var(--warn); }
-.kind.k-到貨 { background: var(--accent-soft); color: var(--accent); }
-
-/* 通路小標 */
-.chs { display: flex; flex-wrap: wrap; gap: 5px; }
-.ch { font-size: 12px; padding: 2px 7px; border-radius: 6px; white-space: nowrap; border: 1px solid transparent; }
-.ch.live { background: var(--good-soft); color: var(--good); }
-.ch.soon { background: var(--accent-soft); color: var(--accent); }
-.ch.none { background: var(--bg); color: var(--muted); border-color: var(--line); border-style: dashed; }
-.ch b { font-family: var(--font-num); font-weight: 600; }
-.pipe { display: flex; height: 8px; border-radius: 4px; overflow: hidden; background: var(--bg); }
-.pipe i { display: block; height: 100%; }
-.s-洽談中 { background: var(--c-其他); } .s-已寄樣 { background: var(--warn); } .s-開團中 { background: var(--good); }
-.s-已結團 { background: var(--accent); } .s-不開團 { background: var(--bad); } .s-未填 { background: var(--line); }
-.klegend { display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 12px; color: var(--muted); }
-.klegend span { display: inline-flex; align-items: center; gap: 4px; }
-.klegend i { width: 8px; height: 8px; border-radius: 2px; display: inline-block; }
-.klegend strong { color: var(--ink); font-family: var(--font-num); }
-
-/* 電商矩陣 */
-.mx-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
-.mx { min-width: 760px; }
-.mx th { position: sticky; top: 0; background: var(--surface); }
-.mx td { white-space: normal; }
-.mx td.cell { cursor: pointer; min-width: 104px; }
-.mx td.cell:hover { background: var(--bg); }
-.mx .mdl { font-weight: 500; white-space: nowrap; }
-.mx .mdl small { display: block; color: var(--muted); font-weight: 400; font-size: 11.5px; }
-.cellbox { display: grid; gap: 2px; font-size: 12px; }
-.cellbox .d { font-family: var(--font-num); font-weight: 600; }
-.cellbox .live { color: var(--good); } .cellbox .soon { color: var(--accent); }
-.cellbox .w { color: var(--muted); }
-.cellbox .f { display: flex; gap: 3px; flex-wrap: wrap; }
-.cellbox .f span { font-size: 10.5px; padding: 0 4px; border-radius: 4px; background: var(--accent-soft); color: var(--accent); }
-.cellbox .memo { color: var(--ink); overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
-.dash { color: var(--line); }
-
-/* 網紅看板 */
-.ksum td.n, .ksum th.n { text-align: right; }
-.kb { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(236px, 1fr); gap: 12px; overflow-x: auto; padding-bottom: 6px; }
-.kcol { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 10px; display: grid; gap: 8px; align-content: start; border-top: 4px solid var(--kc); }
-.kcol h3 { margin: 0; font-size: 14px; display: flex; justify-content: space-between; align-items: baseline; }
-.kcol h3 span { font: 600 13px var(--font-num); color: var(--muted); }
-.kcol .hint { font-size: 11.5px; color: var(--muted); margin-top: -4px; }
-.kc { border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; display: grid; gap: 3px; font-size: 12.5px; cursor: pointer; background: var(--surface); text-align: left; }
-.kc:hover { border-color: var(--accent); }
-.kc .nm { font-weight: 700; font-size: 13.5px; overflow-wrap: anywhere; }
-.kc .gp { font-size: 11px; color: var(--accent); font-weight: 700; }
-.kc .mt { color: var(--muted); }
-.kc .num { color: var(--ink); }
-.kc .warn { color: var(--warn); font-weight: 700; }
-.kc .bad { color: var(--bad); font-weight: 700; }
-.kc.flag { border-color: var(--warn); }
-.more { border: 1px dashed var(--line); background: none; border-radius: 8px; padding: 6px; font-size: 12.5px; color: var(--muted); cursor: pointer; }
-.sec-h { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; flex-wrap: wrap; margin: 4px 0 -4px; }
-.sec-h h2 { margin: 0; font-size: 16px; }
-.sec-h span { font-size: 12.5px; color: var(--muted); }
-.st-洽談中 { background: var(--bg); color: var(--muted); }
-.note-line { font-size: 12.5px; color: var(--warn); }
-
-/* 通路顏色 */
-:root { --ch-官網: #3b6fb6; --ch-官網預購: #7f9fd6; --ch-蝦皮: #e0612a; --ch-momo: #d6336c; --ch-PCHome: #1f8fbf; --ch-LINE禮物: #2f9e44; --ch-網紅: #8b5cf6; --ch-其他: #7b8794; }
 /* 篩選列 */
-.ctl { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; font-size: 13px; }
-.ctl select { border: 1px solid var(--line); background: var(--surface); border-radius: 8px; padding: 5px 9px; font-size: 13px; }
-.chips { display: flex; flex-wrap: wrap; gap: 6px; }
-.chip { border: 1px solid var(--line); background: var(--surface); border-radius: 99px; padding: 4px 11px; font-size: 13px; cursor: pointer; display: inline-flex; gap: 6px; align-items: center; white-space: nowrap; }
-.chip i { width: 9px; height: 9px; border-radius: 2px; background: var(--c, var(--muted)); }
-.chip small { font-family: var(--font-num); color: var(--muted); font-size: 12px; }
-.chip[aria-pressed="true"] { background: var(--ink); color: var(--surface); border-color: var(--ink); }
-.chip[aria-pressed="true"] small { color: var(--surface); opacity: .75; }
-.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--surface); }
-.seg button { border: 0; background: none; padding: 5px 12px; font-size: 13px; cursor: pointer; color: var(--muted); }
-.seg button[aria-pressed="true"] { background: var(--accent); color: var(--surface); }
-.summary { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 14px; font-size: 13.5px; display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; }
-.summary b { font-size: 15px; }
-.badge { font-size: 11px; font-weight: 700; padding: 1px 6px; border-radius: 5px; white-space: nowrap; }
-.badge.bad { background: var(--bad-soft); color: var(--bad); }
-.badge.warn { background: var(--warn-soft); color: var(--warn); }
-/* 精簡矩陣 */
-.mx td.cell { min-width: 84px; }
-.cellbox .d { white-space: nowrap; }
-.cellbox .none { color: var(--muted); font-weight: 400; }
-td.cell.over { background: var(--bad-soft); }
-.mx td, .mx th { padding: 6px 8px; }
-.prow td { cursor: pointer; }
-.prow:hover td { background: var(--bg); }
-.mini { display: flex; flex-wrap: wrap; gap: 4px; }
-.dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; background: var(--c); }
-.dot.soon { background: none; box-shadow: inset 0 0 0 2px var(--c); }
-.dot.none { background: none; box-shadow: inset 0 0 0 1.5px var(--line); }
-/* 甘特 */
-.gl { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; color: var(--muted); align-items: center; }
-.gl span { display: inline-flex; gap: 5px; align-items: center; }
-.gl .sw { width: 22px; height: 10px; border-radius: 3px; background: var(--muted); }
-.gl .sw.est { background: repeating-linear-gradient(135deg, var(--muted) 0 4px, transparent 4px 8px); }
-.gl .sw.act { background: var(--muted); box-shadow: inset 0 0 0 2px var(--ink); }
-.gb.act-seg { background: color-mix(in srgb, var(--c) 100%, #000 22%); box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / .6); z-index: 1; padding: 0 4px; font-weight: 700; }
-.gb.dim { opacity: .55; }
-.ms { position: absolute; top: 6px; font-size: 11px; line-height: 18px; white-space: nowrap; transform: translateX(-6px); color: var(--ink); pointer-events: auto; cursor: default; }
-.ms::before { content: ""; display: inline-block; width: 9px; height: 9px; margin-right: 3px; vertical-align: -1px; background: var(--accent); transform: rotate(45deg); }
-.ms.arr::before { background: var(--warn); border-radius: 50%; transform: none; }
-.tl-row.sub .tl-label { padding-left: 26px; font-size: 12.5px; }
-.tl-row.lane { min-height: 26px; }
-.tl-row.lane .gb { height: 18px; line-height: 18px; top: 4px; font-size: 11px; }
-.tl-model .tl-track { position: relative; }
-/* 網紅清單 */
-.ktbl th.sortable { cursor: pointer; color: var(--accent); }
-.ktbl td.nm { font-weight: 700; }
-.ktbl td.nm span { display: block; font-weight: 400; color: var(--muted); font-size: 12px; }
-.ktbl .rm { max-width: 260px; color: var(--muted); font-size: 12.5px; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; white-space: normal; }
-.ktbl tr.flag td:first-child { box-shadow: inset 3px 0 0 var(--warn); }
-.ktbl tr.flagbad td:first-child { box-shadow: inset 3px 0 0 var(--bad); }
-.alert li.more-li { color: var(--accent); cursor: pointer; grid-template-columns: 1fr; font-size: 12.5px; }
+.fb { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; padding: 12px 0; border-top: 1px solid var(--line); }
+.fb select, .fb input { border: 1px solid var(--line2); background: var(--bg); border-radius: 6px; padding: 6px 10px; font-size: 13.5px; height: 34px; }
+.fb select { padding-right: 26px; }
+.fb select.on { border-color: var(--ink); font-weight: 500; }
+.fb input[type=search] { width: 200px; }
+.fb .sp { flex: 1; }
+.fb .cnt { font-size: 13px; color: var(--muted); }
+.fb label.chk { display: inline-flex; align-items: center; gap: 6px; font-size: 13.5px; color: var(--muted); cursor: pointer; }
+.applied { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 0 0 12px; font-size: 13px; color: var(--muted); }
+.applied[hidden] { display: none; }
+.pill { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line2); border-radius: 99px; padding: 2px 4px 2px 10px; color: var(--ink); background: var(--soft); }
+.pill button { border: 0; background: none; cursor: pointer; width: 20px; height: 20px; border-radius: 50%; color: var(--muted); line-height: 1; }
+.pill button:hover { background: var(--line); color: var(--ink); }
+
+/* 通路快速篩選按鈕 */
+:root { --ch-官網: #2f5d9e; --ch-官網預購: #5b8fd6; --ch-蝦皮: #ee4d2d; --ch-momo: #d6187a; --ch-PCHome: #0c74c4; --ch-LINE禮物: #06a94d; --ch-其他: #6b7480; }
+.chbar { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 0 14px; }
+.chb { --c: var(--ch-其他); border: 0; cursor: pointer; border-radius: 8px; padding: 0 14px; height: 36px; font-size: 14px; font-weight: 600; display: inline-flex; align-items: center; gap: 8px;
+  background: color-mix(in srgb, var(--c) 13%, var(--bg)); color: color-mix(in srgb, var(--c) 85%, var(--ink)); }
+.chb small { font: 600 12px var(--num); background: color-mix(in srgb, var(--c) 18%, var(--bg)); border-radius: 99px; padding: 0 7px; line-height: 18px; }
+.chb:hover { background: color-mix(in srgb, var(--c) 22%, var(--bg)); }
+.chb[aria-pressed="true"] { background: var(--c); color: #fff; box-shadow: 0 2px 8px color-mix(in srgb, var(--c) 35%, transparent); }
+.chb[aria-pressed="true"] small { background: rgb(255 255 255 / .25); }
+.chb.all { --c: #1d2125; }
+.chb:disabled { opacity: .4; cursor: default; }
+
+/* 區塊標題 */
+.sec { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin: 22px 0 10px; }
+.sec h2 { margin: 0; font-size: 16px; font-weight: 700; }
+.sec .note { font-size: 12.5px; color: var(--muted); }
+.sec .right { margin-left: auto; display: flex; gap: 8px; align-items: center; }
+.btn { border: 1px solid var(--line2); background: var(--bg); border-radius: 6px; padding: 5px 12px; cursor: pointer; font-size: 13px; height: 32px; }
+.btn:hover { background: var(--hover); }
+.seg { display: inline-flex; border: 1px solid var(--line2); border-radius: 6px; overflow: hidden; }
+.seg button { border: 0; background: var(--bg); padding: 5px 14px; font-size: 13px; cursor: pointer; color: var(--muted); height: 30px; }
+.seg button + button { border-left: 1px solid var(--line2); }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+
+/* 表格 */
+.tw { border: 1px solid var(--line); border-radius: 8px; overflow: auto; max-height: 70vh; }
+table.t { border-collapse: separate; border-spacing: 0; width: 100%; font-size: 13.5px; }
+.t th { position: sticky; top: 0; z-index: 2; background: var(--soft); text-align: left; font-weight: 500; color: var(--muted); font-size: 12.5px; padding: 9px 12px; border-bottom: 1px solid var(--line); white-space: nowrap; user-select: none; }
+.t th[data-k] { cursor: pointer; }
+.t th[data-k]:hover { color: var(--ink); }
+.t th .ar { font-size: 10px; margin-left: 4px; color: var(--ink); }
+.t td { padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.t tbody tr.r { cursor: pointer; }
+.t tbody tr.r:nth-of-type(4n+3) td { background: color-mix(in srgb, var(--soft) 55%, var(--bg)); }
+.t tbody tr.r:hover td { background: var(--hover); }
+.t tbody tr.r.open td { background: var(--soft); border-bottom-color: transparent; }
+.t td.w { white-space: nowrap; }
+.t td.n, .t th.n { text-align: right; }
+.t td.m { color: var(--muted); }
+.t td.k { font-weight: 600; white-space: nowrap; }
+.t .tog { color: var(--faint); width: 28px; padding-right: 0; }
+.t tr.open .tog { color: var(--ink); }
+.t tr.d td { background: var(--soft); padding: 2px 12px 14px 40px; }
+.t tr.d[hidden] { display: none; }
+.dl { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px 24px; font-size: 13px; }
+.dl div { display: grid; gap: 1px; }
+.dl b { font-weight: 400; font-size: 12px; color: var(--muted); }
+.dl span { white-space: pre-line; overflow-wrap: anywhere; }
+.dl .wide { grid-column: 1 / -1; }
+.empty { padding: 36px; text-align: center; color: var(--muted); }
+.tag { font-size: 12px; padding: 1px 7px; border-radius: 4px; border: 1px solid var(--line2); color: var(--muted); white-space: nowrap; }
+.tag.strong { color: var(--ink); border-color: var(--ink); }
+.tag.dim { border-style: dashed; color: var(--faint); }
+.flag { font-size: 12.5px; font-weight: 500; white-space: nowrap; }
+.flag.red { color: var(--red); } .flag.orange { color: var(--orange); } .flag.muted { color: var(--muted); font-weight: 400; }
+.ok { color: var(--ink); }
+.ck::before { content: "✓ "; color: var(--muted); }
+.na { color: var(--faint); }
 
 /* 產品卡片 */
-.pcards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 14px; }
-.pc { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px 12px; display: grid; gap: 10px; align-content: start; cursor: pointer; min-width: 0; }
-.pc:hover { box-shadow: 0 4px 16px rgb(0 0 0 / .08); border-color: var(--accent); }
-.pc h3 { margin: 0; font-size: 19px; font-weight: 700; display: flex; gap: 8px; align-items: center; overflow-wrap: anywhere; }
-.grade { font: 700 12px var(--font-num); padding: 1px 7px; border-radius: 5px; background: var(--bg); color: var(--muted); border: 1px solid var(--line); }
-.grade.g-S { background: var(--warn-soft); color: var(--warn); border-color: transparent; }
-.pf { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
-.pf div { background: var(--bg); border-radius: 7px; padding: 5px 8px; font-size: 13px; min-width: 0; }
-.pf b { display: block; font-size: 11px; color: var(--muted); font-weight: 500; }
-.pf span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.pf .ok span { color: var(--good); font-weight: 700; }
-.pf .na span { color: var(--muted); }
-.pmeta { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 12.5px; color: var(--muted); align-items: center; }
-.pmeta strong { color: var(--ink); font-family: var(--font-num); }
-.plinks { display: flex; flex-wrap: wrap; gap: 6px 12px; font-size: 12.5px; border-top: 1px dashed var(--line); padding-top: 8px; align-items: center; }
-.plinks .path { color: var(--muted); overflow-wrap: anywhere; }
-.copy { border: 1px solid var(--line); background: var(--surface); border-radius: 6px; padding: 1px 7px; font-size: 12px; cursor: pointer; color: var(--accent); }
-/* 警示框 */
-.warnbox { background: var(--warn-soft); border-radius: var(--radius); padding: 12px 16px; display: grid; gap: 8px; }
-.warnbox h2 { margin: 0; font-size: 15px; color: var(--warn); display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
-.warnbox h2 small { font-weight: 400; font-size: 12.5px; color: var(--ink); opacity: .75; }
-.wgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 8px; }
-.wg { background: var(--surface); border-radius: 8px; padding: 8px 10px; font-size: 13px; cursor: pointer; }
-.wg b { display: flex; justify-content: space-between; gap: 8px; }
-.wg b span { font: 600 12px var(--font-num); color: var(--warn); }
-.wg ul { margin: 4px 0 0; padding: 0; list-style: none; display: grid; gap: 1px; color: var(--muted); }
-.wg li { display: flex; justify-content: space-between; gap: 8px; }
-.wg li em { font-style: normal; font-family: var(--font-num); color: var(--warn); white-space: nowrap; }
-/* 甘特（週／月） */
-.gtitle { font-weight: 700; font-size: 15px; }
-.tl.short { min-width: 760px; }
-.tl-day { position: absolute; top: 0; bottom: 0; border-left: 1px solid var(--line); font-size: 11px; color: var(--muted); padding: 4px 3px; white-space: nowrap; overflow: hidden; }
-.tl-day.we { background: color-mix(in srgb, var(--bg) 70%, transparent); }
-.tl-day.td { color: var(--bad); font-weight: 700; }
-.fbar { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; font-size: 13px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 14px; }
-.fbar select, .fbar input[type=search] { border: 1px solid var(--line); background: var(--surface); border-radius: 8px; padding: 5px 9px; font-size: 13px; }
-.fbar label { color: var(--muted); }
-.fbar .reset { margin-left: auto; }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(268px, 1fr)); gap: 12px; }
+.card { border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; display: grid; gap: 10px; cursor: pointer; background: var(--bg); text-align: left; align-content: start; }
+.card:hover { border-color: var(--line2); box-shadow: 0 2px 10px rgb(0 0 0 / .05); }
+.card h3 { margin: 0; font-size: 17px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+.g { font: 700 12px var(--num); border-radius: 4px; padding: 1px 8px; display: inline-block; line-height: 1.5; }
+.g.s { background: #e8532f; color: #fff; }
+.g.i { background: #d9ebfb; color: #1d5f99; }
+.g.x { background: var(--soft); color: var(--muted); border: 1px solid var(--line2); }
+.trio { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--line); border-radius: 6px; }
+.trio div { padding: 6px 8px; display: grid; font-size: 13px; }
+.trio div + div { border-left: 1px solid var(--line); }
+.trio b { font-weight: 400; font-size: 11.5px; color: var(--muted); }
+.trio span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cl { font-size: 13px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 2px 14px; }
+.cl strong { color: var(--ink); font-weight: 500; }
+.cl .flag { margin-left: 0; }
 
-@media(max-width:600px){table.stack{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start;white-space:pre-line}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--muted);font-size:12px}.stack td:empty{display:none}}
+/* 甘特 */
+.gbox { border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.ghead { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; padding: 14px 16px; border-bottom: 1px solid var(--line); }
+.big { display: flex; gap: 22px; align-items: baseline; }
+.big div { display: grid; }
+.big b { font: 600 28px/1.1 var(--num); }
+.big span { font-size: 12px; color: var(--muted); }
+.chc { display: flex; flex-wrap: wrap; gap: 4px 6px; font-size: 13px; color: var(--muted); }
+.chc span { border: 1px solid var(--line); border-radius: 4px; padding: 1px 8px; }
+.chc span b { color: var(--ink); font-family: var(--num); font-weight: 600; margin-left: 4px; }
+.gscroll { overflow-x: auto; }
+.gg { min-width: 860px; }
+.gr { display: grid; grid-template-columns: 220px 1fr; border-bottom: 1px solid var(--line); min-height: 30px; }
+.gr:last-child { border-bottom: 0; }
+.gl { padding: 5px 12px; font-size: 13px; border-right: 1px solid var(--line); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: flex; gap: 8px; align-items: center; }
+.gt { position: relative; }
+.gr.hd { background: var(--soft); position: sticky; top: 0; z-index: 2; }
+.gr.hd .gl { font-size: 12px; color: var(--muted); }
+.gr.pr { background: var(--soft); cursor: pointer; }
+.gr.pr .gl { font-weight: 700; }
+.gr.pr .gl .c { font: 500 12px var(--num); color: var(--muted); margin-left: auto; }
+.gr.pr .gt { font-size: 12px; color: var(--muted); padding: 5px 10px; }
+.gr.sub .gl { padding-left: 28px; color: var(--ink); }
+.gr.sub .gl i { font-style: normal; color: var(--muted); font-size: 12px; }
+.gday { position: absolute; top: 0; bottom: 0; border-left: 1px solid var(--line); font: 11px var(--num); color: var(--muted); padding: 6px 4px; white-space: nowrap; overflow: hidden; }
+.gday.we { background: color-mix(in srgb, var(--soft) 60%, transparent); }
+.gday.td { color: var(--red); font-weight: 600; }
+.vl { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--line); pointer-events: none; }
+.today { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--red); opacity: .7; pointer-events: none; z-index: 1; }
+.gb { position: absolute; top: 6px; height: 18px; border-radius: 4px; border: 0; padding: 0 6px; font-size: 11.5px; line-height: 18px; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: default; background: var(--bar-soft); color: var(--ink); }
+.gb.live { background: var(--bar-soft); }
+.gb.plan { background: repeating-linear-gradient(135deg, var(--bar-soft) 0 5px, transparent 5px 9px); box-shadow: inset 0 0 0 1px var(--bar-soft); }
+.gb.act { background: var(--bar-act); color: #fff; z-index: 1; font-weight: 500; }
+.gb.over { background: var(--red); color: #fff; z-index: 1; font-weight: 500; }
+.gb.open { -webkit-mask-image: linear-gradient(90deg, #000 80%, transparent); mask-image: linear-gradient(90deg, #000 80%, transparent); }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 16px; padding: 10px 16px; font-size: 12px; color: var(--muted); border-top: 1px solid var(--line); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend i { width: 20px; height: 10px; border-radius: 3px; display: inline-block; }
+.tip { position: fixed; z-index: 70; max-width: 340px; background: var(--ink); color: var(--bg); border-radius: 6px; padding: 8px 11px; font-size: 12.5px; line-height: 1.5; pointer-events: none; white-space: pre-line; box-shadow: 0 6px 20px rgb(0 0 0 / .2); }
+.tip[hidden] { display: none; }
+
+/* 寄樣警示 */
+.alertbox { border: 1px solid var(--line); border-left: 3px solid var(--orange); border-radius: 8px; padding: 12px 16px; margin-top: 4px; }
+.alertbox h2 { margin: 0 0 8px; font-size: 14.5px; display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+.alertbox h2 b { color: var(--orange); font-family: var(--num); }
+.alertbox h2 span { font-weight: 400; font-size: 12.5px; color: var(--muted); }
+.agrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 4px 28px; }
+.ag { font-size: 13px; cursor: pointer; padding: 5px 0; border-bottom: 1px dashed var(--line); display: grid; grid-template-columns: 1fr auto; gap: 0 10px; }
+.ag b { white-space: nowrap; }
+.ag em { grid-column: 1 / -1; grid-row: 2; font-size: 12.5px; }
+.ag:hover b { text-decoration: underline; }
+.ag em { font-style: normal; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ag span { color: var(--orange); font-family: var(--num); white-space: nowrap; }
+.alertbox .more { margin-top: 8px; }
+
+/* 抽屜 */
+.drawer-bg { position: fixed; inset: 0; background: rgb(0 0 0 / .25); z-index: 60; }
+.drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(820px, 100%); background: var(--bg); z-index: 61; overflow-y: auto; box-shadow: -6px 0 24px rgb(0 0 0 / .12); }
+.drawer[hidden], .drawer-bg[hidden] { display: none; }
+.din { padding: 20px 26px 40px; display: grid; gap: 16px; }
+.din h2 { margin: 0; font-size: 22px; }
+.dh { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.din h3 { margin: 8px 0 6px; font-size: 14.5px; }
+.din h3 small { font-weight: 400; color: var(--muted); margin-left: 8px; }
+.din .tw { max-height: none; }
+.copy { border: 1px solid var(--line2); background: var(--bg); border-radius: 4px; font-size: 12px; padding: 0 6px; cursor: pointer; margin-left: 6px; }
+.foot { font-size: 12px; color: var(--faint); margin-top: 22px; line-height: 1.7; }
+@media (max-width: 700px) { .wrap { padding: 0 14px 40px; } .sync { margin-left: 0; } .fb input[type=search] { width: 100%; } .gr { grid-template-columns: 150px 1fr; } }
 </style>
-<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
 <div class="wrap">
   <header class="top">
-    <h1>KINYO 新品推廣進度<small>產品、電商通路、網紅一頁看。資料來源：Google 表格「KINYO_線上通路追蹤表」的產品資料庫、電商追蹤總表、網紅追蹤總表（只能看，修改請回表格），表格更新後自動同步</small></h1>
-    <div class="sync" id="sync"></div>
-  </header>
-  <div class="notice" id="notice" hidden></div>
-  <section class="stats" id="stats" aria-label="摘要"></section>
-  <div class="bar">
+    <h1>KINYO 新品推廣進度</h1>
     <nav class="tabs" aria-label="檢視">
       <a href="#products" id="tab-products">產品總覽</a>
       <a href="#ecom" id="tab-ecom">電商通路</a>
       <a href="#kol" id="tab-kol">網紅追蹤</a>
     </nav>
-  </div>
+    <div class="sync" id="sync"></div>
+  </header>
+  <div class="notice" id="notice" hidden></div>
+  <div class="sum" id="sum"></div>
   <main id="v-products"></main>
   <main id="v-ecom" hidden></main>
   <main id="v-kol" hidden></main>
@@ -389,7 +249,7 @@ td.cell.over { background: var(--bad-soft); }
 </div>
 <div class="tip" id="tip" hidden></div>
 <div class="drawer-bg" id="drawer-bg" hidden></div>
-<aside class="drawer" id="drawer" hidden aria-label="產品明細"><div class="drawer-in" id="drawer-in"></div></aside>
+<aside class="drawer" id="drawer" hidden aria-label="產品明細"><div class="din" id="drawer-in"></div></aside>
 
 <script>
 // ===== xlsx -> KINYO 推廣資料 解析器（無外部套件） =====
@@ -556,15 +416,15 @@ function parseEcom(sh) {
   const hdr = R[hi];
   const C = colMap(hdr, {
     model: [h => h === '型號'], mkt: [h => h.startsWith('行銷窗口')], pic: [h => h.startsWith('網圖')], arrive: [h => h.startsWith('到貨')],
-    ch: [h => h === '通路'], owner: [h => h === '負責人', h => h.includes('業務')], sale: [h => h === '開賣時間'], when: [h => h.startsWith('活動時間')],
+    ch: [h => h === '通路'], owner: [h => h === '負責人', h => h.includes('業務')], sale: [h => h === '開賣時間', h => h.includes('開賣')], dev: [h => h.includes('商開') && !h.includes('開賣')], when: [h => h.startsWith('活動時間')],
     what: [h => h.startsWith('活動內容')], result: [h => h.includes('成效') || h.startsWith('銷量')],
   });
   const known = new Set(Object.values(C));
   const flags = [];
-  hdr.forEach((h, i) => { if (h !== undefined && !known.has(i) && str(h) && !norm(h).includes('電商開賣')) flags.push({ i, name: str(h) }); });
+  hdr.forEach((h, i) => { if (h !== undefined && !known.has(i) && str(h) && !norm(h).includes('開賣')) flags.push({ i, name: str(h) }); });
   const rows = readRows(R, hi, C, g => {
     const model = str(g('model')), ch = str(g('ch')); if (!model || !ch) return null;
-    return { model, mkt: str(g('mkt')), pic: dateCell2(g('pic')), arrive: dateCell2(g('arrive')), ch, owner: str(g('owner')), sale: dateCell2(g('sale')),
+    return { model, mkt: str(g('mkt')), dev: str(g('dev')), pic: dateCell2(g('pic')), arrive: dateCell2(g('arrive')), ch, owner: str(g('owner')), sale: dateCell2(g('sale')),
       when: str(g('when')), what: str(g('what')), result: str(g('result')) };
   });
   // 勾選欄（總站／站內／站外）
@@ -606,17 +466,16 @@ async function buildData(u8) {
 if (typeof module !== 'undefined') module.exports = { buildData };
 
 </script>
-<script id="snapshot" type="application/json">{"data": {"products": [{"model": "WM-15", "grade": "S", "price": 2280, "gprice": 1680, "pic": "已完成", "sample": "已到貨", "sampleQty": "", "mkt": "Jolie", "dev": "", "arrive": "已到貨", "sale": "", "deck": "", "asset": ""}, {"model": "DS-7370", "grade": "I", "price": 2980, "gprice": 2680, "pic": "已完成", "sample": "已到貨", "sampleQty": "", "mkt": "Jolie", "dev": "", "arrive": "", "sale": "", "deck": "", "asset": ""}, {"model": "HMH-8730", "grade": "I", "price": 2380, "gprice": 1780, "pic": "已完成", "sample": "2026-10-19", "sampleQty": "3", "mkt": "Jolie", "dev": "", "arrive": "2026-11-30", "sale": "2026-12-09", "deck": "KINYO足夠勁_ IAM2091_產品介紹簡報.pptx", "asset": "M:\\0 產品\\HMH-8730\\3 網路圖"}, {"model": "BP-090", "grade": "S", "price": 1780, "gprice": 1390, "pic": "已完成", "sample": "已到貨", "sampleQty": "", "mkt": "Jolie", "dev": "", "arrive": "2026-11-18", "sale": "2026-12-01", "deck": "", "asset": ""}, {"model": "KPB-2230", "grade": "I", "price": 1090, "gprice": 799, "pic": "已完成", "sample": "2026-10-16", "sampleQty": "", "mkt": "Jolie", "dev": "", "arrive": "2026-11-26", "sale": "", "deck": "https://docs.google.com/presentation/d/1A__nOEXq84Va1MzBkVImlNYOnUNgJAkg/edit", "asset": "M:\\0 產品\\KPB-2230\\4 影片\\KOL"}, {"model": "KPB-2231", "grade": "I", "price": 1190, "gprice": 990, "pic": "已完成", "sample": "2026-10-16", "sampleQty": "", "mkt": "Jolie", "dev": "", "arrive": "2026-11-26", "sale": "", "deck": "", "asset": ""}, {"model": "KPB-2233", "grade": "I", "price": 1480, "gprice": 1280, "pic": "已完成", "sample": "2026-10-16", "sampleQty": "", "mkt": "Jolie", "dev": "", "arrive": "2026-11-26", "sale": "", "deck": "", "asset": ""}, {"model": "KPB-2250", "grade": "I", "price": 1380, "gprice": 1080, "pic": "已完成", "sample": "2026-10-16", "sampleQty": "", "mkt": "Jolie", "dev": "", "arrive": "2026-11-26", "sale": "", "deck": "", "asset": ""}, {"model": "KHS-3107", "grade": "I", "price": 799, "gprice": 599, "pic": "已完成", "sample": "已到貨", "sampleQty": "", "mkt": "Iris", "dev": "", "arrive": "已到貨", "sale": "", "deck": "https://docs.google.com/presentation/d/1A__nOEXq84Va1MzBkVImlNYOnUNgJAkg/edit", "asset": "M:\\1 官網\\0 FACEBOOK\\2026\\20260831_輕植系"}, {"model": "KHS-3108", "grade": "I", "price": 799, "gprice": 599, "pic": "已完成", "sample": "已到貨", "sampleQty": "", "mkt": "Iris", "dev": "", "arrive": "已到貨", "sale": "", "deck": "", "asset": ""}, {"model": "KHS-3201", "grade": "I", "price": 899, "gprice": 699, "pic": "已完成", "sample": "已到貨", "sampleQty": "", "mkt": "Iris", "dev": "", "arrive": "已到貨", "sale": "", "deck": "", "asset": ""}, {"model": "PLED-8088", "grade": "I", "price": 3480, "gprice": 2780, "pic": "2026-10-30", "sample": "有2套+大貨樣", "sampleQty": "", "mkt": "Iris", "dev": "", "arrive": "11月底~12月初", "sale": "", "deck": "https://docs.google.com/presentation/d/1Mxw7ukpYE5nstQTyiu89vPOrcnzuDKlP/edit", "asset": ""}, {"model": "PLED-4801", "grade": "I", "price": 0, "gprice": 0, "pic": "2026-10-30", "sample": "有2套+大貨樣", "sampleQty": "", "mkt": "Iris", "dev": "", "arrive": "11月底~12月初", "sale": "", "deck": "", "asset": ""}, {"model": "IAM-2091", "grade": "I", "price": 3580, "gprice": 3380, "pic": "", "sample": "", "sampleQty": "", "mkt": "Iris", "dev": "", "arrive": "11月中", "sale": "", "deck": "https://docs.google.com/presentation/d/1_e7YJJAllmo5eKLKSzj9AxSGrFIdejtw/edit", "asset": ""}, {"model": "IAM-2093", "grade": "I", "price": 2480, "gprice": 1980, "pic": "已完成", "sample": "", "sampleQty": "", "mkt": "Jolie", "dev": "", "arrive": "", "sale": "", "deck": "", "asset": ""}, {"model": "TERRA系列", "grade": "I", "price": 0, "gprice": 0, "pic": "", "sample": "", "sampleQty": "", "mkt": "Iris", "dev": "", "arrive": "", "sale": "", "deck": "", "asset": ""}, {"model": "ICE-580", "grade": "I", "price": 2680, "gprice": 1980, "pic": "", "sample": "已到貨", "sampleQty": "4", "mkt": "Jolie", "dev": "", "arrive": "2027-04-15", "sale": "2027-04-16", "deck": "", "asset": ""}, {"model": "ICE-690", "grade": "I", "price": 6980, "gprice": 5490, "pic": "已完成", "sample": "已到貨", "sampleQty": "", "mkt": "Jolie", "dev": "", "arrive": "", "sale": "", "deck": "", "asset": ""}, {"model": "LUP-950", "grade": "I", "price": 2280, "gprice": 1780, "pic": "2027-01-06", "sample": "12月中", "sampleQty": "", "mkt": "Jolie", "dev": "", "arrive": "2027-03-31", "sale": "", "deck": "", "asset": ""}, {"model": "LUP-951", "grade": "I", "price": 2280, "gprice": 1780, "pic": "2027-01-06", "sample": "12月中", "sampleQty": "", "mkt": "Jolie", "dev": "", "arrive": "2027-03-31", "sale": "", "deck": "", "asset": ""}, {"model": "BTS-9905", "grade": "I", "price": 1580, "gprice": 1280, "pic": "", "sample": "", "sampleQty": "", "mkt": "Jolie", "dev": "", "arrive": "", "sale": "", "deck": "", "asset": ""}, {"model": "BTS-9908", "grade": "I", "price": 2280, "gprice": 1780, "pic": "", "sample": "", "sampleQty": "", "mkt": "Jolie", "dev": "", "arrive": "", "sale": "", "deck": "", "asset": ""}, {"model": "PCO-2800", "grade": "S", "price": 3980, "gprice": 2980, "pic": "", "sample": "", "sampleQty": "", "mkt": "Iris", "dev": "", "arrive": "", "sale": "", "deck": "", "asset": ""}, {"model": "KH-9661", "grade": "I", "price": 1880, "gprice": 1580, "pic": "", "sample": "", "sampleQty": "", "mkt": "Iris", "dev": "", "arrive": "", "sale": "", "deck": "", "asset": ""}, {"model": "KH-9666", "grade": "I", "price": 3280, "gprice": 2780, "pic": "", "sample": "", "sampleQty": "", "mkt": "Iris", "dev": "", "arrive": "", "sale": "", "deck": "", "asset": ""}, {"model": "KHS-輕植系", "grade": "I", "price": 899, "gprice": 699, "pic": "已完成", "sample": "已到貨", "sampleQty": "", "mkt": "Iris", "dev": "", "arrive": "", "sale": "", "deck": "", "asset": ""}, {"model": "KIHP-2280", "grade": "I", "price": 0, "gprice": 0, "pic": "", "sample": "2026-12-24", "sampleQty": "", "mkt": "Jolie", "dev": "", "arrive": "", "sale": "", "deck": "", "asset": ""}], "hasDev": false, "ecom": [{"model": "WM-15", "mkt": "Jolie", "pic": "已完成", "arrive": "已到貨", "ch": "蝦皮", "owner": "Bill", "sale": "2026-09-01", "when": "11月", "what": "11月 銷量已破百 12月目標150／蝦皮直播持續有推廣／目標穩定月銷300台", "result": "", "flags": []}, {"model": "WM-15", "mkt": "Jolie", "pic": "已完成", "arrive": "已到貨", "ch": "momo", "owner": "于婷", "sale": "2026-09-02", "when": "11月", "what": "買就送KLG-1 輕巧旅行盥洗包", "result": "11/1-11/30賣44台，12/1-12/6賣16台", "flags": ["站內", "站外"]}, {"model": "TERRA系列", "mkt": "Iris", "pic": "", "arrive": "", "ch": "官網", "owner": "Gina", "sale": "", "when": "2月", "what": "", "result": "", "flags": ["總站"]}, {"model": "TERRA系列", "mkt": "Iris", "pic": "", "arrive": "", "ch": "蝦皮", "owner": "Gina", "sale": "", "when": "", "what": "", "result": "", "flags": []}, {"model": "TERRA系列", "mkt": "Iris", "pic": "", "arrive": "", "ch": "momo", "owner": "Gina", "sale": "", "when": "", "what": "", "result": "", "flags": []}, {"model": "PLED-8088", "mkt": "Iris", "pic": "2026-10-30", "arrive": "11月底~12月初", "ch": "官網", "owner": "Gina", "sale": "2026-12-15", "when": "", "what": "", "result": "", "flags": []}, {"model": "PLED-8088", "mkt": "Iris", "pic": "2026-10-30", "arrive": "11月底~12月初", "ch": "蝦皮", "owner": "Bill", "sale": "2026-12-15", "when": "", "what": "", "result": "", "flags": []}, {"model": "PLED-8088", "mkt": "Iris", "pic": "2026-10-30", "arrive": "11月底~12月初", "ch": "momo", "owner": "Eric", "sale": "2026-12-15", "when": "", "what": "", "result": "", "flags": []}, {"model": "PLED-4801", "mkt": "Iris", "pic": "2026-10-30", "arrive": "11月底~12月初", "ch": "官網", "owner": "Gina", "sale": "2026-12-15", "when": "", "what": "", "result": "", "flags": []}, {"model": "PLED-4801", "mkt": "Iris", "pic": "2026-10-30", "arrive": "11月底~12月初", "ch": "蝦皮", "owner": "Bill", "sale": "2026-12-15", "when": "", "what": "", "result": "", "flags": []}, {"model": "PLED-4801", "mkt": "Iris", "pic": "2026-10-30", "arrive": "11月底~12月初", "ch": "momo", "owner": "Eric", "sale": "2026-12-15", "when": "12月", "what": "", "result": "", "flags": []}, {"model": "PCO-2800", "mkt": "Iris", "pic": "", "arrive": "", "ch": "官網", "owner": "Gina", "sale": "", "when": "", "what": "", "result": "", "flags": []}, {"model": "PCO-2800", "mkt": "Iris", "pic": "", "arrive": "", "ch": "蝦皮", "owner": "Bill", "sale": "", "when": "", "what": "", "result": "", "flags": []}, {"model": "PCO-2800", "mkt": "Iris", "pic": "", "arrive": "", "ch": "momo", "owner": "于婷", "sale": "", "when": "", "what": "", "result": "", "flags": []}, {"model": "LUP-951", "mkt": "Jolie", "pic": "2027-01-06", "arrive": "2027-03-31", "ch": "蝦皮", "owner": "Bill", "sale": "2027-04-01", "when": "4月", "what": "", "result": "", "flags": []}, {"model": "LUP-951", "mkt": "Jolie", "pic": "2027-01-06", "arrive": "2027-03-31", "ch": "momo", "owner": "于婷", "sale": "2027-04-01", "when": "", "what": "", "result": "", "flags": []}, {"model": "LUP-950", "mkt": "Jolie", "pic": "2027-01-06", "arrive": "2027-03-31", "ch": "蝦皮", "owner": "Bill", "sale": "2027-04-01", "when": "", "what": "", "result": "", "flags": []}, {"model": "LUP-950", "mkt": "Jolie", "pic": "2027-01-06", "arrive": "2027-03-31", "ch": "momo", "owner": "于婷", "sale": "2027-04-01", "when": "4月", "what": "", "result": "", "flags": []}, {"model": "KPB-2250", "mkt": "Jolie", "pic": "已完成", "arrive": "2026-11-26", "ch": "蝦皮", "owner": "Gina", "sale": "2026-11-01", "when": "12月", "what": "11月底開賣，安排站內廣告", "result": "", "flags": []}, {"model": "KPB-2250", "mkt": "Jolie", "pic": "已完成", "arrive": "2026-11-26", "ch": "momo", "owner": "Gina", "sale": "2026-11-01", "when": "12月", "what": "MOMO因為雙11滿倉，貨尚未補進去，預計11/23可以開始", "result": "", "flags": []}, {"model": "KPB-2233", "mkt": "Jolie", "pic": "已完成", "arrive": "2026-11-26", "ch": "蝦皮", "owner": "Gina", "sale": "2026-11-01", "when": "12月", "what": "11月底開賣，安排站內廣告", "result": "", "flags": []}, {"model": "KPB-2233", "mkt": "Jolie", "pic": "已完成", "arrive": "2026-11-26", "ch": "momo", "owner": "Gina", "sale": "2026-11-01", "when": "12月", "what": "MOMO因為雙11滿倉，貨尚未補進去，預計11/23可以開始", "result": "", "flags": []}, {"model": "KPB-2231", "mkt": "Jolie", "pic": "已完成", "arrive": "2026-11-26", "ch": "蝦皮", "owner": "Gina", "sale": "2026-11-01", "when": "12月", "what": "11月底開賣，安排站內廣告", "result": "", "flags": []}, {"model": "KPB-2231", "mkt": "Jolie", "pic": "已完成", "arrive": "2026-11-26", "ch": "momo", "owner": "Gina", "sale": "2026-11-01", "when": "12月", "what": "已上架", "result": "", "flags": []}, {"model": "KPB-2230", "mkt": "Jolie", "pic": "已完成", "arrive": "2026-11-26", "ch": "蝦皮", "owner": "Gina", "sale": "2026-11-01", "when": "12月", "what": "11月底開賣，安排站內廣告", "result": "", "flags": []}, {"model": "KPB-2230", "mkt": "Jolie", "pic": "已完成", "arrive": "2026-11-26", "ch": "momo", "owner": "Gina", "sale": "2026-11-01", "when": "12月", "what": "MOMO因為雙11滿倉，貨尚未補進去，預計11/23可以開始", "result": "", "flags": []}, {"model": "KHS-3201", "mkt": "Iris", "pic": "已完成", "arrive": "已到貨", "ch": "官網", "owner": "Gina", "sale": "2026-10-05", "when": "10月", "what": "10/26：活動已結束／執行成效：窄板夾 13、直髮夾 31、捲髮棒 8", "result": "", "flags": []}, {"model": "KHS-3201", "mkt": "Iris", "pic": "已完成", "arrive": "已到貨", "ch": "蝦皮", "owner": "Bill", "sale": "2026-10-30", "when": "12月", "what": "", "result": "", "flags": []}, {"model": "KHS-3201", "mkt": "Iris", "pic": "已完成", "arrive": "已到貨", "ch": "LINE禮物", "owner": "Gina", "sale": "2026-10-30", "when": "10月", "what": "已上架", "result": "", "flags": []}, {"model": "KHS-3201", "mkt": "Iris", "pic": "已完成", "arrive": "已到貨", "ch": "momo", "owner": "于婷", "sale": "2026-10-19", "when": "12月", "what": "KHS-3201已上架、已安排投廣", "result": "", "flags": []}, {"model": "KHS-3108", "mkt": "Iris", "pic": "已完成", "arrive": "已到貨", "ch": "官網", "owner": "Gina", "sale": "2026-10-05", "when": "10月", "what": "10/26：活動已結束／執行成效：窄板夾 13、直髮夾 31、捲髮棒 8", "result": "", "flags": []}, {"model": "KHS-3108", "mkt": "Iris", "pic": "已完成", "arrive": "已到貨", "ch": "蝦皮", "owner": "Bill", "sale": "2026-10-30", "when": "12月", "what": "", "result": "", "flags": []}, {"model": "KHS-3108", "mkt": "Iris", "pic": "已完成", "arrive": "已到貨", "ch": "LINE禮物", "owner": "Gina", "sale": "2026-10-30", "when": "10月", "what": "已上架", "result": "", "flags": []}, {"model": "KHS-3108", "mkt": "Iris", "pic": "已完成", "arrive": "已到貨", "ch": "momo", "owner": "于婷", "sale": "", "when": "", "what": "電商包給宥智、永多，我們不能上", "result": "", "flags": []}, {"model": "KHS-3107", "mkt": "Iris", "pic": "已完成", "arrive": "已到貨", "ch": "官網", "owner": "Gina", "sale": "2026-10-05", "when": "10月", "what": "10/26：活動已結束／執行成效：窄板夾 13、直髮夾 31、捲髮棒 8", "result": "", "flags": []}, {"model": "KHS-3107", "mkt": "Iris", "pic": "已完成", "arrive": "已到貨", "ch": "蝦皮", "owner": "Bill", "sale": "2026-10-30", "when": "12月", "what": "", "result": "", "flags": []}, {"model": "KHS-3107", "mkt": "Iris", "pic": "已完成", "arrive": "已到貨", "ch": "LINE禮物", "owner": "Gina", "sale": "2026-10-30", "when": "10月", "what": "已上架", "result": "", "flags": []}, {"model": "KHS-3107", "mkt": "Iris", "pic": "已完成", "arrive": "已到貨", "ch": "momo", "owner": "于婷", "sale": "2026-10-19", "when": "12月", "what": "KHS-3107已上架、已安排投廣", "result": "", "flags": []}, {"model": "KH-9666", "mkt": "Iris", "pic": "", "arrive": "", "ch": "官網", "owner": "Gina", "sale": "", "when": "", "what": "", "result": "", "flags": []}, {"model": "KH-9666", "mkt": "Iris", "pic": "", "arrive": "", "ch": "蝦皮", "owner": "Bill", "sale": "", "when": "", "what": "", "result": "", "flags": []}, {"model": "KH-9666", "mkt": "Iris", "pic": "", "arrive": "", "ch": "LINE禮物", "owner": "Gina", "sale": "", "when": "", "what": "", "result": "", "flags": []}, {"model": "KH-9666", "mkt": "Iris", "pic": "", "arrive": "", "ch": "momo", "owner": "于婷", "sale": "", "when": "", "what": "", "result": "", "flags": []}, {"model": "KH-9661", "mkt": "Iris", "pic": "", "arrive": "", "ch": "官網", "owner": "Gina", "sale": "", "when": "", "what": "", "result": "", "flags": []}, {"model": "KH-9661", "mkt": "Iris", "pic": "", "arrive": "", "ch": "蝦皮", "owner": "Bill", "sale": "", "when": "", "what": "", "result": "", "flags": []}, {"model": "KH-9661", "mkt": "Iris", "pic": "", "arrive": "", "ch": "LINE禮物", "owner": "Gina", "sale": "", "when": "", "what": "", "result": "", "flags": []}, {"model": "KH-9661", "mkt": "Iris", "pic": "", "arrive": "", "ch": "momo", "owner": "于婷", "sale": "", "when": "", "what": "", "result": "", "flags": []}, {"model": "ICE-580", "mkt": "Jolie", "pic": "", "arrive": "2027-04-15", "ch": "官網預購", "owner": "Gina", "sale": "2027-03-15", "when": "", "what": "", "result": "", "flags": []}, {"model": "IAM-2091", "mkt": "Iris", "pic": "", "arrive": "11月中", "ch": "官網", "owner": "Gina", "sale": "2027-01-01", "when": "", "what": "", "result": "", "flags": []}, {"model": "IAM-2091", "mkt": "Iris", "pic": "", "arrive": "11月中", "ch": "蝦皮", "owner": "Bill", "sale": "2027-01-01", "when": "", "what": "", "result": "", "flags": []}, {"model": "IAM-2091", "mkt": "Iris", "pic": "", "arrive": "11月中", "ch": "momo", "owner": "于婷", "sale": "2027-01-01", "when": "", "what": "", "result": "", "flags": []}, {"model": "HMH-8730", "mkt": "Jolie", "pic": "已完成", "arrive": "2026-11-30", "ch": "官網", "owner": "Gina", "sale": "2026-12-08", "when": "", "what": "", "result": "", "flags": []}, {"model": "HMH-8730", "mkt": "Jolie", "pic": "已完成", "arrive": "2026-11-30", "ch": "官網預購", "owner": "Gina", "sale": "2026-11-09", "when": "", "what": "", "result": "", "flags": []}, {"model": "HMH-8730", "mkt": "Jolie", "pic": "已完成", "arrive": "2026-11-30", "ch": "蝦皮", "owner": "Bill", "sale": "2026-12-01", "when": "12月", "what": "12月上架／自主廣告曝光", "result": "", "flags": []}, {"model": "HMH-8730", "mkt": "Jolie", "pic": "已完成", "arrive": "2026-11-30", "ch": "LINE禮物", "owner": "Gina", "sale": "2027-01-01", "when": "1月", "what": "11月底上架開賣／12月中旬提報1月推廣資源", "result": "", "flags": []}, {"model": "HMH-8730", "mkt": "Jolie", "pic": "已完成", "arrive": "2026-11-30", "ch": "momo", "owner": "于婷", "sale": "2026-12-14", "when": "12月", "what": "後台已上架，12月MOMO入庫到貨後就會排廣告", "result": "", "flags": []}, {"model": "BTS-9908", "mkt": "Jolie", "pic": "", "arrive": "", "ch": "蝦皮", "owner": "Bill", "sale": "", "when": "", "what": "", "result": "", "flags": []}, {"model": "BTS-9908", "mkt": "Jolie", "pic": "", "arrive": "", "ch": "momo", "owner": "Gina", "sale": "", "when": "", "what": "", "result": "", "flags": []}, {"model": "BTS-9908", "mkt": "Jolie", "pic": "", "arrive": "", "ch": "PCHome", "owner": "", "sale": "", "when": "", "what": "", "result": "", "flags": []}, {"model": "BTS-9905", "mkt": "Jolie", "pic": "", "arrive": "", "ch": "蝦皮", "owner": "Bill", "sale": "", "when": "", "what": "", "result": "", "flags": []}, {"model": "BTS-9905", "mkt": "Jolie", "pic": "", "arrive": "", "ch": "LINE禮物", "owner": "Gina", "sale": "", "when": "", "what": "", "result": "", "flags": []}, {"model": "BP-090", "mkt": "Jolie", "pic": "已完成", "arrive": "2026-11-18", "ch": "官網", "owner": "Gina", "sale": "2026-12-01", "when": "", "what": "上架，首頁曝光", "result": "", "flags": []}, {"model": "BP-090", "mkt": "Jolie", "pic": "已完成", "arrive": "2026-11-18", "ch": "蝦皮", "owner": "Bill", "sale": "2026-12-01", "when": "12月", "what": "12/1上架／正常曝光", "result": "", "flags": []}, {"model": "BP-090", "mkt": "Jolie", "pic": "已完成", "arrive": "2026-11-18", "ch": "momo", "owner": "于婷", "sale": "2026-12-09", "when": "12月", "what": "後台已上架，12/8入庫後排廣告", "result": "", "flags": ["站內"]}], "flags": ["總站", "站內", "站外"], "kols": [{"model": "BP-090", "mkt": "Jolie", "sales": "馨鄞", "client": "錦達", "name": "鄒佩君", "type": "網紅", "status": "已寄樣", "sample": "2026-11-16", "start": "", "end": "", "link": "", "qty": 0, "price": 1780, "gprice": 1390, "revenue": 0, "note": ""}, {"model": "BP-090", "mkt": "Jolie", "sales": "馨鄞", "client": "錦達", "name": "吳莉莉", "type": "網紅", "status": "已寄樣", "sample": "2026-11-16", "start": "", "end": "", "link": "", "qty": 0, "price": 1780, "gprice": 1390, "revenue": 0, "note": ""}, {"model": "BP-090", "mkt": "Jolie", "sales": "馨鄞", "client": "錦達", "name": "呂彥融", "type": "網紅", "status": "已寄樣", "sample": "2026-11-16", "start": "", "end": "", "link": "", "qty": 0, "price": 1780, "gprice": 1390, "revenue": 0, "note": ""}, {"model": "BP-090", "mkt": "Jolie", "sales": "馨鄞", "client": "山泥", "name": "小BEE森森", "type": "網紅", "status": "已寄樣", "sample": "2026-11-17", "start": "", "end": "", "link": "", "qty": 0, "price": 1780, "gprice": 1390, "revenue": 0, "note": ""}, {"model": "BP-090", "mkt": "Jolie", "sales": "馨鄞", "client": "為美", "name": "雪兒", "type": "網紅", "status": "已寄樣", "sample": "2026-11-18", "start": "", "end": "", "link": "", "qty": 0, "price": 1780, "gprice": 1390, "revenue": 0, "note": ""}, {"model": "DS-7370", "mkt": "Jolie", "sales": "馨鄞", "client": "為美", "name": "Amyの私人廚房", "type": "網紅", "status": "開團中", "sample": "2026-10-08", "start": "2026-12-02", "end": "2026-12-13", "link": "", "qty": 0, "price": 2980, "gprice": 2680, "revenue": 0, "note": "12/2開團-因momo破團購價還在調價中"}, {"model": "DS-7370", "mkt": "Jolie", "sales": "馨鄞", "client": "快電商", "name": "C2C快電商", "type": "電商", "status": "開團中", "sample": "2026-06-05", "start": "2026-06-15", "end": "", "link": "", "qty": 28, "price": 2980, "gprice": 2680, "revenue": 75040, "note": "常態性上架"}, {"model": "DS-7370", "mkt": "Jolie", "sales": "馨鄞", "client": "", "name": "陳傾", "type": "網紅", "status": "已結團", "sample": "2026-08-03", "start": "2026-05-25", "end": "2026-07-31", "link": "https://www.instagram.com/p/DYwvxb5PgWB/", "qty": 183, "price": 2980, "gprice": 2680, "revenue": 490440, "note": ""}, {"model": "DS-7370", "mkt": "Jolie", "sales": "馨鄞", "client": "", "name": "陳傾", "type": "網紅", "status": "已結團", "sample": "2026-08-03", "start": "2026-10-15", "end": "2026-11-29", "link": "https://www.instagram.com/p/DYwvxb5PgWB/", "qty": 35, "price": 2980, "gprice": 2680, "revenue": 93800, "note": ""}, {"model": "DS-7370", "mkt": "Jolie", "sales": "馨鄞", "client": "為美", "name": "安J的台南生活", "type": "網紅", "status": "已結團", "sample": "2026-09-07", "start": "2026-10-12", "end": "2026-10-18", "link": "https://www.instagram.com/p/Deit1axJWR4/", "qty": 13, "price": 2980, "gprice": 2680, "revenue": 34840, "note": ""}, {"model": "DS-7370", "mkt": "Jolie", "sales": "馨鄞", "client": "為美", "name": "雪兒", "type": "網紅", "status": "已結團", "sample": "2026-09-07", "start": "2026-11-09", "end": "2026-11-19", "link": "https://www.fabxstudio.com/l58c5f", "qty": 12, "price": 2980, "gprice": 2680, "revenue": 32160, "note": ""}, {"model": "HMH-8730", "mkt": "Jolie", "sales": "馨鄞", "client": "為美", "name": "多肉太太", "type": "網紅", "status": "不開團", "sample": "2026-11-03", "start": "", "end": "", "link": "", "qty": 0, "price": 2380, "gprice": 1780, "revenue": 0, "note": "取消開團-kol覺得不好用"}, {"model": "HMH-8730", "mkt": "Jolie", "sales": "馨鄞", "client": "快電商", "name": "-", "type": "電商", "status": "已寄樣", "sample": "2026-11-03", "start": "2026-12-14", "end": "", "link": "", "qty": 0, "price": 2380, "gprice": 1780, "revenue": 0, "note": "到貨時間預計12/7，原定12/2改12/14上架"}, {"model": "HMH-8730", "mkt": "Jolie", "sales": "馨鄞", "client": "為美", "name": "阿樂的餐桌", "type": "網紅", "status": "已寄樣", "sample": "2026-11-03", "start": "", "end": "", "link": "", "qty": 0, "price": 2380, "gprice": 1780, "revenue": 0, "note": ""}, {"model": "HMH-8730", "mkt": "Jolie", "sales": "馨鄞", "client": "為美", "name": "邵庭工作室", "type": "網紅", "status": "已寄樣", "sample": "2026-11-03", "start": "", "end": "", "link": "", "qty": 0, "price": 2380, "gprice": 1780, "revenue": 0, "note": ""}, {"model": "ICE-690", "mkt": "Jolie", "sales": "馨鄞", "client": "", "name": "Amyの私人廚房", "type": "網紅", "status": "已結團", "sample": "2026-07-15", "start": "2026-07-31", "end": "2026-08-31", "link": "", "qty": 6, "price": 6980, "gprice": 5490, "revenue": 32940, "note": ""}, {"model": "ICE-690", "mkt": "Jolie", "sales": "馨鄞", "client": "快電商", "name": "C2C快電商", "type": "電商", "status": "已結團", "sample": "2026-06-11", "start": "2026-07-27", "end": "2026-09-30", "link": "", "qty": 1, "price": 6980, "gprice": 5490, "revenue": 5490, "note": "結團請更新狀態"}, {"model": "KHS-3107", "mkt": "Iris", "sales": "馨鄞", "client": "為美", "name": "一七", "type": "網紅", "status": "開團中", "sample": "2026-11-03", "start": "2026-12-09", "end": "2026-12-18", "link": "", "qty": 0, "price": 799, "gprice": 599, "revenue": 0, "note": ""}, {"model": "KHS-3107", "mkt": "Iris", "sales": "馨鄞", "client": "為美", "name": "Ruby", "type": "網紅", "status": "已寄樣", "sample": "2026-11-03", "start": "2026-12-14", "end": "2026-12-26", "link": "", "qty": 0, "price": 799, "gprice": 599, "revenue": 0, "note": ""}, {"model": "KHS-3107", "mkt": "Iris", "sales": "馨鄞", "client": "為美", "name": "雪兒", "type": "網紅", "status": "已寄樣", "sample": "2026-11-03", "start": "", "end": "", "link": "", "qty": 0, "price": 799, "gprice": 599, "revenue": 0, "note": ""}, {"model": "KHS-3107", "mkt": "Iris", "sales": "馨鄞", "client": "為美", "name": "鍾明軒", "type": "網紅", "status": "已寄樣", "sample": "2026-11-03", "start": "", "end": "", "link": "", "qty": 0, "price": 799, "gprice": 599, "revenue": 0, "note": ""}, {"model": "KPB-2230", "mkt": "Jolie", "sales": "馨鄞", "client": "昕宜", "name": "吳毓婷", "type": "網紅", "status": "已寄樣", "sample": "2026-12-01", "start": "", "end": "", "link": "", "qty": 0, "price": 1090, "gprice": 799, "revenue": 0, "note": ""}, {"model": "KPB-2230", "mkt": "Jolie", "sales": "馨鄞", "client": "昕宜", "name": "陳沂", "type": "網紅", "status": "已寄樣", "sample": "2026-12-01", "start": "", "end": "", "link": "", "qty": 0, "price": 1090, "gprice": 799, "revenue": 0, "note": ""}, {"model": "KPB-2231", "mkt": "Jolie", "sales": "馨鄞", "client": "昕宜", "name": "蓓蓓", "type": "網紅", "status": "已寄樣", "sample": "2026-12-01", "start": "", "end": "", "link": "", "qty": 0, "price": 1190, "gprice": 990, "revenue": 0, "note": ""}, {"model": "WM-15", "mkt": "Jolie", "sales": "馨鄞", "client": "快電商", "name": "C2C快電商", "type": "電商", "status": "開團中", "sample": "2026-08-10", "start": "2026-08-17", "end": "2026-12-31", "link": "", "qty": 174, "price": 2280, "gprice": 1680, "revenue": 292320, "note": "11/11單日促銷搭贈除毛球機，銷量8台"}, {"model": "WM-15", "mkt": "Jolie", "sales": "馨鄞", "client": "為美", "name": "陳小沁", "type": "網紅", "status": "已結團", "sample": "2026-06-08", "start": "2026-08-13", "end": "2026-10-31", "link": "https://www.facebook.com/reel/3838790264167", "qty": 13, "price": 2280, "gprice": 1680, "revenue": 21840, "note": ""}, {"model": "WM-15", "mkt": "Jolie", "sales": "馨鄞", "client": "為美", "name": "小雯媽咪", "type": "網紅", "status": "已結團", "sample": "2026-06-08", "start": "2026-08-13", "end": "2026-10-31", "link": "", "qty": 1, "price": 2280, "gprice": 1680, "revenue": 1680, "note": ""}, {"model": "WM-15", "mkt": "Jolie", "sales": "馨鄞", "client": "為美", "name": "康承社團", "type": "團購", "status": "已結團", "sample": "2026-06-08", "start": "2026-09-25", "end": "2026-10-08", "link": "", "qty": 9, "price": 2280, "gprice": 1680, "revenue": 15120, "note": ""}, {"model": "WM-15", "mkt": "Jolie", "sales": "馨鄞", "client": "為美", "name": "lanlan Channel", "type": "網紅", "status": "已結團", "sample": "2026-06-11", "start": "2026-09-01", "end": "2026-09-30", "link": "", "qty": 6, "price": 2280, "gprice": 1680, "revenue": 10080, "note": ""}, {"model": "WM-15", "mkt": "Jolie", "sales": "馨鄞", "client": "為美", "name": "雨非", "type": "網紅", "status": "已結團", "sample": "2026-08-10", "start": "2026-08-13", "end": "2026-08-31", "link": "", "qty": 11, "price": 2280, "gprice": 1680, "revenue": 18480, "note": ""}, {"model": "WM-15", "mkt": "Jolie", "sales": "馨鄞", "client": "為美", "name": "不急夫婦", "type": "網紅", "status": "已結團", "sample": "2026-08-12", "start": "2026-09-29", "end": "2026-10-08", "link": "", "qty": 12, "price": 2280, "gprice": 1680, "revenue": 20160, "note": ""}, {"model": "WM-15", "mkt": "Jolie", "sales": "馨鄞", "client": "為美", "name": "堂堂媽", "type": "網紅", "status": "已寄樣", "sample": "2026-06-08", "start": "", "end": "", "link": "", "qty": 0, "price": 2280, "gprice": 1680, "revenue": 0, "note": ""}, {"model": "WM-15", "mkt": "Jolie", "sales": "馨鄞", "client": "為美", "name": "百合小姐家", "type": "網紅", "status": "不開團", "sample": "2026-08-10", "start": "2026-10-06", "end": "2026-10-31", "link": "", "qty": 2, "price": 2280, "gprice": 1680, "revenue": 4560, "note": "10/16不良退回不開團"}, {"model": "WM-15", "mkt": "Jolie", "sales": "馨鄞", "client": "為美", "name": "倫倫", "type": "網紅", "status": "已結團", "sample": "2026-06-08", "start": "2026-08-25", "end": "2026-09-30", "link": "", "qty": 0, "price": 2280, "gprice": 1680, "revenue": 0, "note": ""}, {"model": "WM-15", "mkt": "Jolie", "sales": "馨鄞", "client": "為美", "name": "小杜", "type": "網紅", "status": "已結團", "sample": "2026-08-10", "start": "2026-09-17", "end": "2026-09-24", "link": "", "qty": 2, "price": 2280, "gprice": 1680, "revenue": 4560, "note": ""}, {"model": "WM-15", "mkt": "Jolie", "sales": "馨鄞", "client": "為美", "name": "哈韓孕媽咪．正韓直送", "type": "網紅", "status": "已結團", "sample": "2026-06-08", "start": "2026-07-27", "end": "2026-08-05", "link": "", "qty": 5, "price": 2280, "gprice": 1680, "revenue": 11400, "note": ""}, {"model": "WM-15", "mkt": "Jolie", "sales": "馨鄞", "client": "為美", "name": "青青小熊", "type": "網紅", "status": "已結團", "sample": "2026-06-08", "start": "2026-07-31", "end": "2026-08-29", "link": "", "qty": 1, "price": 2280, "gprice": 1680, "revenue": 2280, "note": ""}, {"model": "WM-15", "mkt": "Jolie", "sales": "馨鄞", "client": "為美", "name": "Nothing but you", "type": "網紅", "status": "已結團", "sample": "2026-08-10", "start": "2026-08-18", "end": "2026-08-25", "link": "", "qty": 2, "price": 2280, "gprice": 1680, "revenue": 4560, "note": ""}, {"model": "WM-15", "mkt": "Jolie", "sales": "馨鄞", "client": "為美", "name": "MIUSTAR", "type": "網紅", "status": "已結團", "sample": "2026-08-10", "start": "2026-08-18", "end": "2026-08-25", "link": "", "qty": 1, "price": 2280, "gprice": 1680, "revenue": 2280, "note": ""}, {"model": "WM-15", "mkt": "Jolie", "sales": "馨鄞", "client": "為美", "name": "安海蒂葳", "type": "網紅", "status": "不開團", "sample": "2026-06-08", "start": "", "end": "", "link": "", "qty": 0, "price": 2280, "gprice": 1680, "revenue": 0, "note": "KOL試用不合適"}, {"model": "WM-15", "mkt": "Jolie", "sales": "馨鄞", "client": "為美", "name": "酒窩小姐", "type": "網紅", "status": "不開團", "sample": "2026-08-10", "start": "", "end": "", "link": "", "qty": 0, "price": 2280, "gprice": 1680, "revenue": 0, "note": "旋鈕故障，退回不開團"}, {"model": "WM-15", "mkt": "Jolie", "sales": "馨鄞", "client": "為美", "name": "我是山東", "type": "網紅", "status": "不開團", "sample": "2026-08-11", "start": "", "end": "", "link": "", "qty": 0, "price": 2280, "gprice": 1680, "revenue": 0, "note": "9/11退回不開團"}, {"model": "WM-15", "mkt": "Jolie", "sales": "雅慧", "client": "", "name": "眾志成", "type": "", "status": "不開團", "sample": "", "start": "2026-08-25", "end": "2026-08-31", "link": "", "qty": 0, "price": 2280, "gprice": 1680, "revenue": 0, "note": ""}, {"model": "HMH-8730", "mkt": "Jolie", "sales": "馨鄞", "client": "為美", "name": "多肉太太", "type": "網紅", "status": "不開團", "sample": "2026-11-03", "start": "", "end": "", "link": "", "qty": 0, "price": 2380, "gprice": 1780, "revenue": 0, "note": "kol覺得不好用"}, {"model": "HMH-8730", "mkt": "Jolie", "sales": "馨鄞", "client": "為美", "name": "邵怡婷", "type": "網紅", "status": "不開團", "sample": "2026-11-06", "start": "", "end": "", "link": "", "qty": 0, "price": 2380, "gprice": 1780, "revenue": 0, "note": "太重，退回不開團"}, {"model": "DS-7370", "mkt": "Jolie", "sales": "馨鄞", "client": "為美", "name": "德國包子+台灣梅子", "type": "網紅", "status": "已寄樣", "sample": "2026-09-11", "start": "", "end": "", "link": "", "qty": 0, "price": 2980, "gprice": 2680, "revenue": 0, "note": "尚未回覆開團時間"}, {"model": "DS-7370", "mkt": "Jolie", "sales": "馨鄞", "client": "", "name": "鴨鴨", "type": "網紅", "status": "已寄樣", "sample": "2026-11-17", "start": "", "end": "", "link": "", "qty": 0, "price": 2980, "gprice": 2680, "revenue": 0, "note": "尚未回覆開團時間"}, {"model": "DS-7370", "mkt": "Jolie", "sales": "馨鄞", "client": "為美", "name": "我們是四胞胎", "type": "網紅", "status": "已結團", "sample": "2026-08-03", "start": "2026-10-05", "end": "2026-10-15", "link": "", "qty": 0, "price": 2980, "gprice": 2680, "revenue": 0, "note": ""}, {"model": "DS-7370", "mkt": "Jolie", "sales": "馨鄞", "client": "為美", "name": "李蓹蓉", "type": "網紅", "status": "已結團", "sample": "2026-08-03", "start": "2026-09-09", "end": "2026-09-19", "link": "", "qty": 0, "price": 2980, "gprice": 2680, "revenue": 0, "note": ""}, {"model": "DS-7370", "mkt": "Jolie", "sales": "馨鄞", "client": "為美", "name": "柯以柔", "type": "網紅", "status": "已結團", "sample": "2026-09-10", "start": "2026-10-21", "end": "2026-10-30", "link": "", "qty": 7, "price": 2980, "gprice": 2680, "revenue": 18760, "note": ""}, {"model": "ICE-690", "mkt": "Jolie", "sales": "馨鄞", "client": "", "name": "Sunny營養師", "type": "直播", "status": "已結團", "sample": "2026-07-09", "start": "2026-07-24", "end": "2026-07-24", "link": "", "qty": 0, "price": 6980, "gprice": 5490, "revenue": 0, "note": ""}, {"model": "ICE-690", "mkt": "Jolie", "sales": "馨鄞", "client": "", "name": "肉肉", "type": "網紅", "status": "已結團", "sample": "2026-07-15", "start": "2026-07-31", "end": "2026-08-15", "link": "https://www.instagram.com/reels/Dbm-MsEJnCx/", "qty": 0, "price": 6980, "gprice": 5490, "revenue": 0, "note": ""}, {"model": "ICE-690", "mkt": "Jolie", "sales": "馨鄞", "client": "", "name": "萬萬。沒想到", "type": "網紅", "status": "已結團", "sample": "2026-07-09", "start": "2026-08-15", "end": "2026-09-30", "link": "https://www.fabxstudio.com/ONEXKINYO-2025", "qty": 0, "price": 6980, "gprice": 5490, "revenue": 0, "note": ""}, {"model": "ICE-690", "mkt": "Jolie", "sales": "馨鄞", "client": "", "name": "lanlan Channel", "type": "網紅", "status": "已結團", "sample": "2026-06-11", "start": "2026-07-31", "end": "2026-09-30", "link": "https://www.instagram.com/stories/highlights/17889915072656890/", "qty": 1, "price": 6980, "gprice": 5490, "revenue": 5490, "note": ""}, {"model": "ICE-690", "mkt": "Jolie", "sales": "馨鄞", "client": "快電商", "name": "C2C快電商", "type": "電商", "status": "已結團", "sample": "2026-06-11", "start": "2026-07-27", "end": "2026-09-30", "link": "", "qty": 1, "price": 6980, "gprice": 5490, "revenue": 5490, "note": ""}, {"model": "KHS-輕植系", "mkt": "Iris", "sales": "馨鄞", "client": "為美", "name": "雪兒", "type": "網紅", "status": "已寄樣", "sample": "2026-11-03", "start": "", "end": "", "link": "", "qty": 0, "price": 899, "gprice": 699, "revenue": 0, "note": ""}, {"model": "KHS-輕植系", "mkt": "Iris", "sales": "馨鄞", "client": "為美", "name": "鍾明軒", "type": "網紅", "status": "已寄樣", "sample": "2026-11-03", "start": "", "end": "", "link": "", "qty": 0, "price": 899, "gprice": 699, "revenue": 0, "note": ""}, {"model": "KHS-輕植系", "mkt": "Iris", "sales": "馨鄞", "client": "為美", "name": "陳沂", "type": "網紅", "status": "已寄樣", "sample": "2026-10-20", "start": "", "end": "", "link": "", "qty": 0, "price": 899, "gprice": 699, "revenue": 0, "note": ""}, {"model": "KHS-輕植系", "mkt": "Iris", "sales": "馨鄞", "client": "為美", "name": "簡愜潔", "type": "網紅", "status": "已寄樣", "sample": "2026-11-03", "start": "", "end": "", "link": "", "qty": 0, "price": 899, "gprice": 699, "revenue": 0, "note": ""}, {"model": "KHS-輕植系", "mkt": "Iris", "sales": "馨鄞", "client": "為美", "name": "雯靜 | 15分鐘快速上菜 ✕ 質感選物", "type": "網紅", "status": "已寄樣", "sample": "2026-11-03", "start": "", "end": "", "link": "", "qty": 0, "price": 899, "gprice": 699, "revenue": 0, "note": ""}, {"model": "KHS-輕植系", "mkt": "Iris", "sales": "馨鄞", "client": "為美", "name": "陳海范", "type": "網紅", "status": "已寄樣", "sample": "2026-11-03", "start": "", "end": "", "link": "", "qty": 0, "price": 899, "gprice": 699, "revenue": 0, "note": ""}, {"model": "KHS-輕植系", "mkt": "Iris", "sales": "馨鄞", "client": "為美", "name": "酒穩小姐Sunny晴天的角落", "type": "網紅", "status": "已寄樣", "sample": "2026-11-03", "start": "", "end": "", "link": "", "qty": 0, "price": 899, "gprice": 699, "revenue": 0, "note": ""}]}, "modifiedTime": "2026-12-10T01:22:01.028Z", "modifiedBy": "I Chen Lin", "syncedAt": 1796866256528}</script>
+<script id="snapshot" type="application/json">{"data": {"products": [{"model": "WM-15", "grade": "S", "price": 2280, "gprice": 1680, "pic": "已完成", "sample": "已到貨", "sampleQty": "", "mkt": "Jolie", "dev": "", "arrive": "已到貨", "sale": "", "deck": "", "asset": ""}, {"model": "DS-7370", "grade": "I", "price": 2980, "gprice": 2680, "pic": "已完成", "sample": "已到貨", "sampleQty": "", "mkt": "Jolie", "dev": "詩惠", "arrive": "", "sale": "", "deck": "", "asset": ""}, {"model": "HMH-8730", "grade": "I", "price": 2380, "gprice": 1780, "pic": "已完成", "sample": "2026-10-19", "sampleQty": "3", "mkt": "Jolie", "dev": "冠玫", "arrive": "2026-11-30", "sale": "2026-12-09", "deck": "260623_HMH-8730_行銷規劃簡報.pptx", "asset": "M:\\0 產品\\HMH-8730\\3 網路圖"}, {"model": "BP-090", "grade": "S", "price": 1780, "gprice": 1390, "pic": "已完成", "sample": "已到貨", "sampleQty": "6", "mkt": "Jolie", "dev": "冠玫", "arrive": "2026-11-18", "sale": "2026-12-01", "deck": "KINYO_BP-090_想饗鍋_產品推廣簡報.pptx", "asset": ""}, {"model": "KPB-2230", "grade": "I", "price": 1090, "gprice": 799, "pic": "已完成", "sample": "2026-10-16", "sampleQty": "", "mkt": "Jolie", "dev": "香蘭", "arrive": "2026-11-26", "sale": "", "deck": "", "asset": "M:\\0 產品\\KPB-2230\\4 影片\\KOL"}, {"model": "KPB-2231", "grade": "I", "price": 1190, "gprice": 990, "pic": "已完成", "sample": "2026-10-16", "sampleQty": "", "mkt": "Jolie", "dev": "香蘭", "arrive": "2026-11-26", "sale": "", "deck": "KINYO 固安心 固態行動電源系列_產品介紹.pptx", "asset": ""}, {"model": "KPB-2233", "grade": "I", "price": 1480, "gprice": 1280, "pic": "已完成", "sample": "2026-10-16", "sampleQty": "", "mkt": "Jolie", "dev": "香蘭", "arrive": "2026-11-26", "sale": "", "deck": "KINYO 固安心 固態行動電源系列_產品介紹.pptx", "asset": ""}, {"model": "KPB-2250", "grade": "I", "price": 1380, "gprice": 1080, "pic": "已完成", "sample": "2026-10-16", "sampleQty": "", "mkt": "Jolie", "dev": "香蘭", "arrive": "2026-11-26", "sale": "", "deck": "KINYO 固安心 固態行動電源系列_產品介紹.pptx", "asset": ""}, {"model": "KHS-3107", "grade": "I", "price": 799, "gprice": 599, "pic": "已完成", "sample": "已到貨", "sampleQty": "", "mkt": "Iris", "dev": "香蘭", "arrive": "已到貨", "sale": "2027-10-26", "deck": "輕植系 迷你美髮器產品簡報.pptx", "asset": "M:\\1 官網\\0 FACEBOOK\\2026\\20260831_輕植系"}, {"model": "KHS-3108", "grade": "I", "price": 799, "gprice": 599, "pic": "已完成", "sample": "已到貨", "sampleQty": "", "mkt": "Iris", "dev": "香蘭", "arrive": "已到貨", "sale": "2027-10-26", "deck": "輕植系 迷你美髮器產品簡報.pptx", "asset": "M:\\1 官網\\0 FACEBOOK\\2026\\20260831_輕植系"}, {"model": "KHS-3201", "grade": "I", "price": 899, "gprice": 699, "pic": "已完成", "sample": "已到貨", "sampleQty": "", "mkt": "Iris", "dev": "香蘭", "arrive": "已到貨", "sale": "2027-10-26", "deck": "輕植系 迷你美髮器產品簡報.pptx", "asset": "M:\\1 官網\\0 FACEBOOK\\2026\\20260831_輕植系"}, {"model": "PLED-8088", "grade": "I", "price": 3480, "gprice": 2780, "pic": "2026-10-30", "sample": "有2套+大貨樣", "sampleQty": "", "mkt": "Iris", "dev": "冠玫", "arrive": "2026-12-21", "sale": "", "deck": "KINYO全方位護眼系列_產品介紹.pptx", "asset": "醫生的只能用到116/10/31\nM:\\1 網銷課\\0 KINYO購物網圖檔\\2026\\20261210_PLED8088"}, {"model": "PCED-4801", "grade": "I", "price": 2780, "gprice": 2280, "pic": "2026-10-30", "sample": "有2套+大貨樣", "sampleQty": "", "mkt": "Iris", "dev": "冠玫", "arrive": "2026-12-21", "sale": "", "deck": "KINYO全方位護眼系列_產品介紹.pptx", "asset": "M:\\1 網銷課\\0 KINYO購物網圖檔\\2026\\20261209_PCED4801"}, {"model": "IAM-2091", "grade": "I", "price": 3580, "gprice": 3380, "pic": "", "sample": "", "sampleQty": "", "mkt": "Iris", "dev": "詩惠", "arrive": "11月中", "sale": "2027-01-01", "deck": "KINYO足夠勁_ IAM2091_產品介紹簡報.pptx", "asset": ""}, {"model": "IAM-2093", "grade": "I", "price": 2480, "gprice": 1980, "pic": "已完成", "sample": "", "sampleQty": "", "mkt": "Jolie", "dev": "詩惠", "arrive": "", "sale": "", "deck": "https://sangu.com.tw/products/kinyo-back-massager?srsltid=AY6E962rQJCwNeeXxke0B2JeIfP8xfWzrZ0cBVzwIV6X7iHzcGXVSzYY", "asset": ""}, {"model": "TERRA系列", "grade": "I", "price": 0, "gprice": 0, "pic": "", "sample": "", "sampleQty": "", "mkt": "Iris", "dev": "香蘭", "arrive": "2027-02-16", "sale": "", "deck": "KINYO TERRA 系列 產品簡報.pptx", "asset": ""}, {"model": "ICE-580", "grade": "I", "price": 2680, "gprice": 1980, "pic": "", "sample": "已到貨", "sampleQty": "4", "mkt": "Jolie", "dev": "冠玫", "arrive": "2027-04-15", "sale": "2027-04-16", "deck": "", "asset": ""}, {"model": "ICE-690", "grade": "I", "price": 6980, "gprice": 5490, "pic": "已完成", "sample": "已到貨", "sampleQty": "", "mkt": "Jolie", "dev": "冠玫", "arrive": "已到貨", "sale": "", "deck": "", "asset": ""}, {"model": "LUP-950", "grade": "I", "price": 2280, "gprice": 1780, "pic": "2027-01-06", "sample": "12月中", "sampleQty": "", "mkt": "Jolie", "dev": "詩惠", "arrive": "2027-03-31", "sale": "", "deck": "", "asset": ""}, {"model": "LUP-951", "grade": "I", "price": 2280, "gprice": 1780, "pic": "2027-01-06", "sample": "12月中", "sampleQty": "", "mkt": "Jolie", "dev": "詩惠", "arrive": "2027-03-31", "sale": "", "deck": "", "asset": ""}, {"model": "BTS-9905", "grade": "I", "price": 1580, "gprice": 1280, "pic": "", "sample": "", "sampleQty": "", "mkt": "Jolie", "dev": "育如", "arrive": "3月初", "sale": "", "deck": "KINYO Harmony 系列藍牙喇叭行銷規劃BTS-9905.9908_1112.pptx", "asset": ""}, {"model": "BTS-9908", "grade": "I", "price": 2280, "gprice": 1780, "pic": "", "sample": "", "sampleQty": "", "mkt": "Jolie", "dev": "育如", "arrive": "3月初", "sale": "", "deck": "KINYO Harmony 系列藍牙喇叭行銷規劃BTS-9905.9908_1112.pptx", "asset": ""}, {"model": "PCO-2800", "grade": "S", "price": 3980, "gprice": 2980, "pic": "1/10前", "sample": "", "sampleQty": "", "mkt": "Iris", "dev": "育如", "arrive": "", "sale": "2027-01-25", "deck": "Cook-in_卡緊鍋_產品簡報.pptx", "asset": ""}, {"model": "KH-9661", "grade": "I", "price": 1880, "gprice": 1580, "pic": "2027-01-20", "sample": "", "sampleQty": "", "mkt": "Iris", "dev": "香蘭", "arrive": "3月底-4月初", "sale": "", "deck": "KINYO KH-9661_小髮寶_提品簡報.pptx", "asset": ""}, {"model": "KH-9666", "grade": "I", "price": 3280, "gprice": 2780, "pic": "2027-01-11", "sample": "", "sampleQty": "", "mkt": "Iris", "dev": "香蘭", "arrive": "2027-01-21", "sale": "", "deck": "KINYO KH-9666 仙女吹 產品簡報.pptx", "asset": ""}, {"model": "KIHP-2280", "grade": "I", "price": 0, "gprice": 0, "pic": "", "sample": "2026-12-24", "sampleQty": "", "mkt": "Jolie", "dev": "育如", "arrive": "", "sale": "", "deck": "", "asset": ""}], "hasDev": true, "ecom": [{"model": "WM-15", "mkt": "Jolie", "dev": "", "pic": "已完成", "arrive": "已到貨", "ch": "蝦皮", "owner": "Bill", "sale": "2026-09-01", "when": "11月", "what": "11月 銷量已破百 12月目標150／蝦皮直播持續有推廣／目標穩定月銷300台", "result": "", "flags": []}, {"model": "WM-15", "mkt": "Jolie", "dev": "", "pic": "已完成", "arrive": "已到貨", "ch": "momo", "owner": "于婷", "sale": "2026-09-02", "when": "12月", "what": "買就送KLG-1 輕巧旅行盥洗包", "result": "11/1-11/30賣44台，12/1-12/6賣16台", "flags": ["站內", "站外"]}, {"model": "TERRA系列", "mkt": "Iris", "dev": "香蘭", "pic": "", "arrive": "2027-02-16", "ch": "官網", "owner": "Gina", "sale": "", "when": "2月", "what": "", "result": "", "flags": ["總站"]}, {"model": "TERRA系列", "mkt": "Iris", "dev": "香蘭", "pic": "", "arrive": "2027-02-16", "ch": "蝦皮", "owner": "Gina", "sale": "", "when": "", "what": "", "result": "", "flags": []}, {"model": "TERRA系列", "mkt": "Iris", "dev": "香蘭", "pic": "", "arrive": "2027-02-16", "ch": "momo", "owner": "Gina", "sale": "", "when": "", "what": "", "result": "", "flags": []}, {"model": "PLED-8088", "mkt": "Iris", "dev": "冠玫", "pic": "2026-10-30", "arrive": "2026-12-21", "ch": "官網", "owner": "Gina", "sale": "", "when": "", "what": "", "result": "", "flags": []}, {"model": "PLED-8088", "mkt": "Iris", "dev": "冠玫", "pic": "2026-10-30", "arrive": "2026-12-21", "ch": "蝦皮", "owner": "Bill", "sale": "", "when": "", "what": "", "result": "", "flags": []}, {"model": "PLED-8088", "mkt": "Iris", "dev": "冠玫", "pic": "2026-10-30", "arrive": "2026-12-21", "ch": "momo", "owner": "Eric", "sale": "", "when": "", "what": "", "result": "", "flags": []}, {"model": "PLED-4801", "mkt": "", "dev": "", "pic": "", "arrive": "", "ch": "官網", "owner": "Gina", "sale": "2026-12-15", "when": "", "what": "", "result": "", "flags": []}, {"model": "PLED-4801", "mkt": "", "dev": "", "pic": "", "arrive": "", "ch": "蝦皮", "owner": "Bill", "sale": "2026-12-15", "when": "", "what": "", "result": "", "flags": []}, {"model": "PLED-4801", "mkt": "", "dev": "", "pic": "", "arrive": "", "ch": "momo", "owner": "Eric", "sale": "2026-12-15", "when": "12月", "what": "", "result": "", "flags": []}, {"model": "PCED-4801", "mkt": "Iris", "dev": "冠玫", "pic": "2026-10-30", "arrive": "2026-12-21", "ch": "官網", "owner": "Gina", "sale": "", "when": "", "what": "", "result": "", "flags": []}, {"model": "PCED-4801", "mkt": "Iris", "dev": "冠玫", "pic": "2026-10-30", "arrive": "2026-12-21", "ch": "蝦皮", "owner": "Bill", "sale": "", "when": "", "what": "", "result": "", "flags": []}, {"model": "PCED-4801", "mkt": "Iris", "dev": "冠玫", "pic": "2026-10-30", "arrive": "2026-12-21", "ch": "momo", "owner": "Eric", "sale": "", "when": "", "what": "", "result": "", "flags": []}, {"model": "PCO-2800", "mkt": "Iris", "dev": "育如", "pic": "1/10前", "arrive": "", "ch": "官網", "owner": "Gina", "sale": "", "when": "", "what": "", "result": "", "flags": []}, {"model": "PCO-2800", "mkt": "Iris", "dev": "育如", "pic": "1/10前", "arrive": "", "ch": "蝦皮", "owner": "Bill", "sale": "", "when": "", "what": "", "result": "", "flags": []}, {"model": "PCO-2800", "mkt": "Iris", "dev": "育如", "pic": "1/10前", "arrive": "", "ch": "momo", "owner": "于婷", "sale": "", "when": "", "what": "", "result": "", "flags": []}, {"model": "LUP-951", "mkt": "Jolie", "dev": "詩惠", "pic": "2027-01-06", "arrive": "2027-03-31", "ch": "蝦皮", "owner": "Bill", "sale": "2027-04-01", "when": "4月", "what": "", "result": "", "flags": []}, {"model": "LUP-951", "mkt": "Jolie", "dev": "詩惠", "pic": "2027-01-06", "arrive": "2027-03-31", "ch": "momo", "owner": "于婷", "sale": "2027-04-01", "when": "", "what": "", "result": "", "flags": []}, {"model": "LUP-950", "mkt": "Jolie", "dev": "詩惠", "pic": "2027-01-06", "arrive": "2027-03-31", "ch": "蝦皮", "owner": "Bill", "sale": "2027-04-01", "when": "", "what": "", "result": "", "flags": []}, {"model": "LUP-950", "mkt": "Jolie", "dev": "詩惠", "pic": "2027-01-06", "arrive": "2027-03-31", "ch": "momo", "owner": "于婷", "sale": "2027-04-01", "when": "4月", "what": "", "result": "", "flags": []}, {"model": "KPB-2250", "mkt": "Jolie", "dev": "香蘭", "pic": "已完成", "arrive": "2026-11-26", "ch": "蝦皮", "owner": "Gina", "sale": "2026-11-01", "when": "12月", "what": "11月底開賣，安排站內廣告", "result": "11/1-12/10銷售65pcs", "flags": ["站內"]}, {"model": "KPB-2250", "mkt": "Jolie", "dev": "香蘭", "pic": "已完成", "arrive": "2026-11-26", "ch": "momo", "owner": "Gina", "sale": "2026-11-01", "when": "12月", "what": "MOMO因為雙11滿倉，貨尚未補進去，預計11/23可以開始", "result": "12/1入庫，12/11安排廣告", "flags": []}, {"model": "KPB-2233", "mkt": "Jolie", "dev": "香蘭", "pic": "已完成", "arrive": "2026-11-26", "ch": "蝦皮", "owner": "Gina", "sale": "2026-11-01", "when": "12月", "what": "11月底開賣，安排站內廣告", "result": "廣告對比其他款固態成效較差，資源改先集中其他款", "flags": []}, {"model": "KPB-2233", "mkt": "Jolie", "dev": "香蘭", "pic": "已完成", "arrive": "2026-11-26", "ch": "momo", "owner": "Gina", "sale": "2026-11-01", "when": "12月", "what": "MOMO因為雙11滿倉，貨尚未補進去，預計11/23可以開始", "result": "12/1入庫，12/11安排廣告", "flags": []}, {"model": "KPB-2231", "mkt": "Jolie", "dev": "香蘭", "pic": "已完成", "arrive": "2026-11-26", "ch": "蝦皮", "owner": "Gina", "sale": "2026-11-01", "when": "12月", "what": "11月底開賣，安排站內廣告", "result": "11/1-12/10銷售13pcs", "flags": ["站內"]}, {"model": "KPB-2231", "mkt": "Jolie", "dev": "香蘭", "pic": "已完成", "arrive": "2026-11-26", "ch": "momo", "owner": "Gina", "sale": "2026-11-01", "when": "12月", "what": "已上架", "result": "12/1入庫，至12/11銷售15pcs\n12/11安排廣告", "flags": []}, {"model": "KPB-2230", "mkt": "Jolie", "dev": "香蘭", "pic": "已完成", "arrive": "2026-11-26", "ch": "蝦皮", "owner": "Gina", "sale": "2026-11-01", "when": "12月", "what": "11月底開賣，安排站內廣告", "result": "11/1-12/10銷售15pcs", "flags": ["站內"]}, {"model": "KPB-2230", "mkt": "Jolie", "dev": "香蘭", "pic": "已完成", "arrive": "2026-11-26", "ch": "momo", "owner": "Gina", "sale": "2026-11-01", "when": "12月", "what": "MOMO因為雙11滿倉，貨尚未補進去，預計11/23可以開始", "result": "12/1入庫，至12/11銷售3pcs\n12/11安排廣告", "flags": []}, {"model": "KHS-3201", "mkt": "Iris", "dev": "香蘭", "pic": "已完成", "arrive": "已到貨", "ch": "官網", "owner": "Gina", "sale": "2026-10-05", "when": "10月", "what": "10/26：活動已結束", "result": "10/5-10/25預購：8，10/26-12/11：3", "flags": []}, {"model": "KHS-3201", "mkt": "Iris", "dev": "香蘭", "pic": "已完成", "arrive": "已到貨", "ch": "蝦皮", "owner": "Bill", "sale": "2026-10-30", "when": "12月", "what": "", "result": "3", "flags": []}, {"model": "KHS-3201", "mkt": "Iris", "dev": "香蘭", "pic": "已完成", "arrive": "已到貨", "ch": "LINE禮物", "owner": "Gina", "sale": "2026-10-30", "when": "10月", "what": "已上架", "result": "0，LINE禮物美髮比較少", "flags": []}, {"model": "KHS-3201", "mkt": "Iris", "dev": "香蘭", "pic": "已完成", "arrive": "已到貨", "ch": "momo", "owner": "于婷", "sale": "2026-10-19", "when": "12月", "what": "KHS-3201已上架、已安排投廣", "result": "11/23-12/11賣了5隻", "flags": ["站內", "站外"]}, {"model": "KHS-3108", "mkt": "Iris", "dev": "香蘭", "pic": "已完成", "arrive": "已到貨", "ch": "官網", "owner": "Gina", "sale": "2026-10-05", "when": "10月", "what": "10/26：活動已結束", "result": "10/2-10/25預購：31，10/26-12/11：9", "flags": []}, {"model": "KHS-3108", "mkt": "Iris", "dev": "香蘭", "pic": "已完成", "arrive": "已到貨", "ch": "蝦皮", "owner": "Bill", "sale": "2026-10-30", "when": "12月", "what": "特四專賣，蝦皮不可上架", "result": "-", "flags": []}, {"model": "KHS-3108", "mkt": "Iris", "dev": "香蘭", "pic": "已完成", "arrive": "已到貨", "ch": "LINE禮物", "owner": "Gina", "sale": "2026-10-30", "when": "10月", "what": "已上架", "result": "0，LINE禮物美髮比較少", "flags": []}, {"model": "KHS-3108", "mkt": "Iris", "dev": "香蘭", "pic": "已完成", "arrive": "已到貨", "ch": "momo", "owner": "于婷", "sale": "", "when": "", "what": "電商包給宥智、永多，我們不能上", "result": "-", "flags": []}, {"model": "KHS-3107", "mkt": "Iris", "dev": "香蘭", "pic": "已完成", "arrive": "已到貨", "ch": "官網", "owner": "Gina", "sale": "2026-10-05", "when": "10月", "what": "10/26：活動已結束", "result": "10/2-10/25預購：13，10/26-12/11：13", "flags": []}, {"model": "KHS-3107", "mkt": "Iris", "dev": "香蘭", "pic": "已完成", "arrive": "已到貨", "ch": "蝦皮", "owner": "Bill", "sale": "2026-10-30", "when": "12月", "what": "", "result": "29", "flags": []}, {"model": "KHS-3107", "mkt": "Iris", "dev": "香蘭", "pic": "已完成", "arrive": "已到貨", "ch": "LINE禮物", "owner": "Gina", "sale": "2026-10-30", "when": "10月", "what": "已上架", "result": "0，LINE禮物美髮比較少", "flags": []}, {"model": "KHS-3107", "mkt": "Iris", "dev": "香蘭", "pic": "已完成", "arrive": "已到貨", "ch": "momo", "owner": "于婷", "sale": "2026-10-19", "when": "12月", "what": "KHS-3107已上架、已安排投廣", "result": "10/13-12/11賣了59隻", "flags": ["站內", "站外"]}, {"model": "KH-9666", "mkt": "Iris", "dev": "香蘭", "pic": "2027-01-11", "arrive": "2027-01-21", "ch": "官網", "owner": "Gina", "sale": "", "when": "", "what": "", "result": "", "flags": []}, {"model": "KH-9666", "mkt": "Iris", "dev": "香蘭", "pic": "2027-01-11", "arrive": "2027-01-21", "ch": "蝦皮", "owner": "Bill", "sale": "", "when": "", "what": "", "result": "", "flags": []}, {"model": "KH-9666", "mkt": "Iris", "dev": "香蘭", "pic": "2027-01-11", "arrive": "2027-01-21", "ch": "LINE禮物", "owner": "Gina", "sale": "", "when": "", "what": "", "result": "", "flags": []}, {"model": "KH-9666", "mkt": "Iris", "dev": "香蘭", "pic": "2027-01-11", "arrive": "2027-01-21", "ch": "momo", "owner": "于婷", "sale": "", "when": "", "what": "", "result": "", "flags": []}, {"model": "KH-9661", "mkt": "Iris", "dev": "香蘭", "pic": "2027-01-20", "arrive": "3月底-4月初", "ch": "官網", "owner": "Gina", "sale": "", "when": "", "what": "", "result": "", "flags": []}, {"model": "KH-9661", "mkt": "Iris", "dev": "香蘭", "pic": "2027-01-20", "arrive": "3月底-4月初", "ch": "蝦皮", "owner": "Bill", "sale": "", "when": "", "what": "", "result": "", "flags": []}, {"model": "KH-9661", "mkt": "Iris", "dev": "香蘭", "pic": "2027-01-20", "arrive": "3月底-4月初", "ch": "LINE禮物", "owner": "Gina", "sale": "", "when": "", "what": "", "result": "", "flags": []}, {"model": "KH-9661", "mkt": "Iris", "dev": "香蘭", "pic": "2027-01-20", "arrive": "3月底-4月初", "ch": "momo", "owner": "于婷", "sale": "", "when": "", "what": "", "result": "", "flags": []}, {"model": "ICE-580", "mkt": "Jolie", "dev": "冠玫", "pic": "", "arrive": "2027-04-15", "ch": "官網預購", "owner": "Gina", "sale": "2027-03-15", "when": "", "what": "", "result": "", "flags": []}, {"model": "IAM-2091", "mkt": "Iris", "dev": "詩惠", "pic": "", "arrive": "11月中", "ch": "官網", "owner": "Gina", "sale": "2027-01-01", "when": "", "what": "", "result": "", "flags": []}, {"model": "IAM-2091", "mkt": "Iris", "dev": "詩惠", "pic": "", "arrive": "11月中", "ch": "蝦皮", "owner": "Bill", "sale": "2027-01-01", "when": "", "what": "", "result": "", "flags": []}, {"model": "IAM-2091", "mkt": "Iris", "dev": "詩惠", "pic": "", "arrive": "11月中", "ch": "momo", "owner": "于婷", "sale": "", "when": "", "what": "", "result": "", "flags": []}, {"model": "HMH-8730", "mkt": "Jolie", "dev": "冠玫", "pic": "已完成", "arrive": "2026-11-30", "ch": "官網", "owner": "Gina", "sale": "2026-12-08", "when": "", "what": "", "result": "", "flags": []}, {"model": "HMH-8730", "mkt": "Jolie", "dev": "冠玫", "pic": "已完成", "arrive": "2026-11-30", "ch": "官網預購", "owner": "Gina", "sale": "2026-11-09", "when": "", "what": "", "result": "", "flags": []}, {"model": "HMH-8730", "mkt": "Jolie", "dev": "冠玫", "pic": "已完成", "arrive": "2026-11-30", "ch": "蝦皮", "owner": "Bill", "sale": "2026-12-01", "when": "12月", "what": "12月上架／自主廣告曝光", "result": "", "flags": []}, {"model": "HMH-8730", "mkt": "Jolie", "dev": "冠玫", "pic": "已完成", "arrive": "2026-11-30", "ch": "LINE禮物", "owner": "Gina", "sale": "2027-01-01", "when": "1月", "what": "11月底上架開賣／12月中旬提報1月推廣資源", "result": "", "flags": []}, {"model": "HMH-8730", "mkt": "Jolie", "dev": "冠玫", "pic": "已完成", "arrive": "2026-11-30", "ch": "momo", "owner": "于婷", "sale": "2026-12-14", "when": "12月", "what": "後台已上架，12/14入庫", "result": "", "flags": ["站內", "站外"]}, {"model": "BTS-9908", "mkt": "Jolie", "dev": "育如", "pic": "", "arrive": "3月初", "ch": "蝦皮", "owner": "Bill", "sale": "", "when": "", "what": "", "result": "", "flags": []}, {"model": "BTS-9908", "mkt": "Jolie", "dev": "育如", "pic": "", "arrive": "3月初", "ch": "momo", "owner": "Gina", "sale": "", "when": "", "what": "", "result": "", "flags": []}, {"model": "BTS-9908", "mkt": "Jolie", "dev": "育如", "pic": "", "arrive": "3月初", "ch": "PCHome", "owner": "", "sale": "", "when": "", "what": "", "result": "", "flags": []}, {"model": "BTS-9905", "mkt": "Jolie", "dev": "育如", "pic": "", "arrive": "3月初", "ch": "蝦皮", "owner": "Bill", "sale": "", "when": "", "what": "", "result": "", "flags": []}, {"model": "BTS-9905", "mkt": "Jolie", "dev": "育如", "pic": "", "arrive": "3月初", "ch": "LINE禮物", "owner": "Gina", "sale": "", "when": "", "what": "", "result": "", "flags": []}, {"model": "BP-090", "mkt": "Jolie", "dev": "冠玫", "pic": "已完成", "arrive": "2026-11-18", "ch": "官網", "owner": "Gina", "sale": "2026-12-01", "when": "", "what": "上架，首頁曝光", "result": "", "flags": []}, {"model": "BP-090", "mkt": "Jolie", "dev": "冠玫", "pic": "已完成", "arrive": "2026-11-18", "ch": "蝦皮", "owner": "Bill", "sale": "2026-12-01", "when": "12月", "what": "12/1上架／正常曝光", "result": "", "flags": []}, {"model": "BP-090", "mkt": "Jolie", "dev": "冠玫", "pic": "已完成", "arrive": "2026-11-18", "ch": "momo", "owner": "于婷", "sale": "2026-12-09", "when": "12月", "what": "12/8入庫後排廣告", "result": "", "flags": ["站內", "站外"]}], "flags": ["總站", "站內", "站外"], "kols": [{"model": "WM-15", "mkt": "Jolie", "sales": "馨鄞", "client": "為美", "name": "堂堂媽", "type": "網紅", "status": "已寄樣", "sample": "2026-06-08", "start": "", "end": "", "link": "", "qty": 0, "price": 2280, "gprice": 1680, "revenue": 0, "note": ""}, {"model": "DS-7370", "mkt": "Jolie", "sales": "馨鄞", "client": "", "name": "德國包子+台灣梅子", "type": "網紅", "status": "已寄樣", "sample": "2026-09-11", "start": "", "end": "", "link": "", "qty": 0, "price": 2980, "gprice": 2680, "revenue": 0, "note": "尚未回覆開團時間"}, {"model": "KHS-輕植系", "mkt": "", "sales": "馨鄞", "client": "為美", "name": "陳沂", "type": "網紅", "status": "已寄樣", "sample": "2026-10-20", "start": "", "end": "", "link": "", "qty": 0, "price": 0, "gprice": 0, "revenue": 0, "note": ""}, {"model": "HMH-8730", "mkt": "Jolie", "sales": "馨鄞", "client": "為美", "name": "阿樂的餐桌", "type": "網紅", "status": "已寄樣", "sample": "2026-11-03", "start": "", "end": "", "link": "", "qty": 0, "price": 2380, "gprice": 1780, "revenue": 0, "note": ""}, {"model": "HMH-8730", "mkt": "Jolie", "sales": "馨鄞", "client": "為美", "name": "邵庭工作室", "type": "網紅", "status": "已寄樣", "sample": "2026-11-03", "start": "", "end": "", "link": "", "qty": 0, "price": 2380, "gprice": 1780, "revenue": 0, "note": ""}, {"model": "KHS-輕植系", "mkt": "", "sales": "馨鄞", "client": "為美", "name": "雪兒", "type": "網紅", "status": "已寄樣", "sample": "2026-11-03", "start": "", "end": "", "link": "", "qty": 0, "price": 0, "gprice": 0, "revenue": 0, "note": ""}, {"model": "KHS-輕植系", "mkt": "", "sales": "馨鄞", "client": "為美", "name": "鍾明軒", "type": "網紅", "status": "已寄樣", "sample": "2026-11-03", "start": "", "end": "", "link": "", "qty": 0, "price": 0, "gprice": 0, "revenue": 0, "note": ""}, {"model": "KHS-3107", "mkt": "Iris", "sales": "馨鄞", "client": "為美", "name": "雪兒", "type": "網紅", "status": "已寄樣", "sample": "2026-11-03", "start": "", "end": "", "link": "", "qty": 0, "price": 799, "gprice": 599, "revenue": 0, "note": ""}, {"model": "KHS-3107", "mkt": "Iris", "sales": "馨鄞", "client": "為美", "name": "鍾明軒", "type": "網紅", "status": "已寄樣", "sample": "2026-11-03", "start": "", "end": "", "link": "", "qty": 0, "price": 799, "gprice": 599, "revenue": 0, "note": ""}, {"model": "KHS-輕植系", "mkt": "", "sales": "馨鄞", "client": "為美", "name": "簡愜潔", "type": "網紅", "status": "已寄樣", "sample": "2026-11-03", "start": "", "end": "", "link": "", "qty": 0, "price": 0, "gprice": 0, "revenue": 0, "note": ""}, {"model": "KHS-輕植系", "mkt": "", "sales": "馨鄞", "client": "為美", "name": "雯靜 | 15分鐘快速上菜 ✕ 質感選物", "type": "網紅", "status": "已寄樣", "sample": "2026-11-03", "start": "", "end": "", "link": "", "qty": 0, "price": 0, "gprice": 0, "revenue": 0, "note": ""}, {"model": "KHS-輕植系", "mkt": "", "sales": "馨鄞", "client": "為美", "name": "陳海范", "type": "網紅", "status": "已寄樣", "sample": "2026-11-03", "start": "", "end": "", "link": "", "qty": 0, "price": 0, "gprice": 0, "revenue": 0, "note": ""}, {"model": "KHS-輕植系", "mkt": "", "sales": "馨鄞", "client": "為美", "name": "酒穩小姐Sunny晴天的角落", "type": "網紅", "status": "已寄樣", "sample": "2026-11-03", "start": "", "end": "", "link": "", "qty": 0, "price": 0, "gprice": 0, "revenue": 0, "note": ""}, {"model": "BP-090", "mkt": "Jolie", "sales": "馨鄞", "client": "錦達", "name": "鄒佩君", "type": "網紅", "status": "已寄樣", "sample": "2026-11-16", "start": "", "end": "", "link": "", "qty": 0, "price": 1780, "gprice": 1390, "revenue": 0, "note": ""}, {"model": "BP-090", "mkt": "Jolie", "sales": "馨鄞", "client": "錦達", "name": "吳莉莉", "type": "網紅", "status": "已寄樣", "sample": "2026-11-16", "start": "", "end": "", "link": "", "qty": 0, "price": 1780, "gprice": 1390, "revenue": 0, "note": ""}, {"model": "BP-090", "mkt": "Jolie", "sales": "馨鄞", "client": "錦達", "name": "呂彥融", "type": "網紅", "status": "已寄樣", "sample": "2026-11-16", "start": "", "end": "", "link": "", "qty": 0, "price": 1780, "gprice": 1390, "revenue": 0, "note": ""}, {"model": "BP-090", "mkt": "Jolie", "sales": "馨鄞", "client": "山泥", "name": "小BEE森森", "type": "網紅", "status": "已寄樣", "sample": "2026-11-17", "start": "", "end": "", "link": "", "qty": 0, "price": 1780, "gprice": 1390, "revenue": 0, "note": ""}, {"model": "DS-7370", "mkt": "Jolie", "sales": "馨鄞", "client": "為美", "name": "鴨鴨", "type": "網紅", "status": "已寄樣", "sample": "2026-11-17", "start": "", "end": "", "link": "", "qty": 0, "price": 2980, "gprice": 2680, "revenue": 0, "note": "尚未回覆開團時間"}, {"model": "BP-090", "mkt": "Jolie", "sales": "馨鄞", "client": "為美", "name": "雪兒", "type": "網紅", "status": "已寄樣", "sample": "2026-11-18", "start": "", "end": "", "link": "", "qty": 0, "price": 1780, "gprice": 1390, "revenue": 0, "note": ""}, {"model": "KPB-2230", "mkt": "Jolie", "sales": "馨鄞", "client": "昕宜", "name": "吳毓婷", "type": "網紅", "status": "已寄樣", "sample": "2026-12-01", "start": "", "end": "", "link": "", "qty": 0, "price": 1090, "gprice": 799, "revenue": 0, "note": ""}, {"model": "KPB-2230", "mkt": "Jolie", "sales": "馨鄞", "client": "昕宜", "name": "陳沂", "type": "網紅", "status": "已寄樣", "sample": "2026-12-01", "start": "", "end": "", "link": "", "qty": 0, "price": 1090, "gprice": 799, "revenue": 0, "note": ""}, {"model": "KPB-2231", "mkt": "Jolie", "sales": "馨鄞", "client": "昕宜", "name": "蓓蓓", "type": "網紅", "status": "已寄樣", "sample": "2026-12-01", "start": "", "end": "", "link": "", "qty": 0, "price": 1190, "gprice": 990, "revenue": 0, "note": ""}, {"model": "DS-7370", "mkt": "Jolie", "sales": "馨鄞", "client": "快電商", "name": "C2C快電商", "type": "電商", "status": "開團中", "sample": "2026-06-05", "start": "2026-06-15", "end": "", "link": "", "qty": 28, "price": 2980, "gprice": 2680, "revenue": 75040, "note": "常態性上架"}, {"model": "WM-15", "mkt": "Jolie", "sales": "馨鄞", "client": "為美", "name": "陳小沁", "type": "網紅", "status": "已結團", "sample": "2026-06-08", "start": "2026-08-13", "end": "2026-10-31", "link": "https://www.facebook.com/reel/3838790264167", "qty": 13, "price": 2280, "gprice": 1680, "revenue": 21840, "note": ""}, {"model": "WM-15", "mkt": "Jolie", "sales": "馨鄞", "client": "為美", "name": "小雯媽咪", "type": "網紅", "status": "已結團", "sample": "2026-06-08", "start": "2026-08-13", "end": "2026-10-31", "link": "", "qty": 1, "price": 2280, "gprice": 1680, "revenue": 1680, "note": ""}, {"model": "WM-15", "mkt": "Jolie", "sales": "馨鄞", "client": "為美", "name": "康承社團", "type": "團購", "status": "已結團", "sample": "2026-06-08", "start": "2026-09-25", "end": "2026-10-08", "link": "", "qty": 9, "price": 2280, "gprice": 1680, "revenue": 15120, "note": ""}, {"model": "WM-15", "mkt": "Jolie", "sales": "馨鄞", "client": "為美", "name": "倫倫", "type": "網紅", "status": "已結團", "sample": "2026-06-08", "start": "2026-08-25", "end": "2026-09-30", "link": "", "qty": 0, "price": 2280, "gprice": 1680, "revenue": 0, "note": ""}, {"model": "WM-15", "mkt": "Jolie", "sales": "馨鄞", "client": "為美", "name": "哈韓孕媽咪．正韓直送", "type": "網紅", "status": "已結團", "sample": "2026-06-08", "start": "2026-07-27", "end": "2026-08-05", "link": "", "qty": 5, "price": 2280, "gprice": 1680, "revenue": 11400, "note": ""}, {"model": "WM-15", "mkt": "Jolie", "sales": "馨鄞", "client": "為美", "name": "青青小熊", "type": "網紅", "status": "已結團", "sample": "2026-06-08", "start": "2026-07-31", "end": "2026-08-29", "link": "", "qty": 1, "price": 2280, "gprice": 1680, "revenue": 2280, "note": ""}, {"model": "KHS-3107", "mkt": "Iris", "sales": "馨鄞", "client": "為美", "name": "一七", "type": "網紅", "status": "開團中", "sample": "2026-11-03", "start": "2026-12-09", "end": "2026-12-18", "link": "", "qty": 0, "price": 799, "gprice": 599, "revenue": 0, "note": ""}, {"model": "KHS-3107", "mkt": "Iris", "sales": "馨鄞", "client": "為美", "name": "Ruby", "type": "網紅", "status": "開團中", "sample": "2026-11-03", "start": "2026-12-14", "end": "2026-12-26", "link": "", "qty": 0, "price": 799, "gprice": 599, "revenue": 0, "note": ""}, {"model": "WM-15", "mkt": "Jolie", "sales": "馨鄞", "client": "為美", "name": "安海蒂葳", "type": "網紅", "status": "不開團", "sample": "2026-06-08", "start": "", "end": "", "link": "", "qty": 0, "price": 2280, "gprice": 1680, "revenue": 0, "note": "KOL試用不合適"}, {"model": "ICE-690", "mkt": "Jolie", "sales": "馨鄞", "client": "快電商", "name": "C2C快電商", "type": "電商", "status": "已結團", "sample": "2026-06-11", "start": "2026-07-27", "end": "2026-09-30", "link": "", "qty": 1, "price": 6980, "gprice": 5490, "revenue": 5490, "note": "結團請更新狀態"}, {"model": "WM-15", "mkt": "Jolie", "sales": "馨鄞", "client": "為美", "name": "lanlan Channel", "type": "網紅", "status": "已結團", "sample": "2026-06-11", "start": "2026-09-01", "end": "2026-09-30", "link": "", "qty": 6, "price": 2280, "gprice": 1680, "revenue": 10080, "note": ""}, {"model": "ICE-690", "mkt": "Jolie", "sales": "馨鄞", "client": "", "name": "lanlan Channel", "type": "網紅", "status": "已結團", "sample": "2026-06-11", "start": "2026-07-31", "end": "2026-09-30", "link": "https://www.instagram.com/stories/highlights/17889915072656890/", "qty": 1, "price": 6980, "gprice": 5490, "revenue": 5490, "note": ""}, {"model": "ICE-690", "mkt": "Jolie", "sales": "馨鄞", "client": "快電商", "name": "C2C快電商", "type": "電商", "status": "已結團", "sample": "2026-06-11", "start": "2026-07-27", "end": "2026-09-30", "link": "", "qty": 1, "price": 6980, "gprice": 5490, "revenue": 5490, "note": ""}, {"model": "ICE-690", "mkt": "Jolie", "sales": "馨鄞", "client": "", "name": "Sunny營養師", "type": "直播", "status": "已結團", "sample": "2026-07-09", "start": "2026-07-24", "end": "2026-07-24", "link": "", "qty": 0, "price": 6980, "gprice": 5490, "revenue": 0, "note": ""}, {"model": "ICE-690", "mkt": "Jolie", "sales": "馨鄞", "client": "", "name": "萬萬。沒想到", "type": "網紅", "status": "已結團", "sample": "2026-07-09", "start": "2026-08-15", "end": "2026-09-30", "link": "https://www.fabxstudio.com/ONEXKINYO-2025", "qty": 0, "price": 6980, "gprice": 5490, "revenue": 0, "note": ""}, {"model": "ICE-690", "mkt": "Jolie", "sales": "馨鄞", "client": "", "name": "Amyの私人廚房", "type": "網紅", "status": "已結團", "sample": "2026-07-15", "start": "2026-07-31", "end": "2026-08-31", "link": "", "qty": 6, "price": 6980, "gprice": 5490, "revenue": 32940, "note": ""}, {"model": "ICE-690", "mkt": "Jolie", "sales": "馨鄞", "client": "", "name": "肉肉", "type": "網紅", "status": "已結團", "sample": "2026-07-15", "start": "2026-07-31", "end": "2026-08-15", "link": "https://www.instagram.com/reels/Dbm-MsEJnCx/", "qty": 0, "price": 6980, "gprice": 5490, "revenue": 0, "note": ""}, {"model": "DS-7370", "mkt": "Jolie", "sales": "馨鄞", "client": "", "name": "陳傾", "type": "網紅", "status": "已結團", "sample": "2026-08-03", "start": "2026-05-25", "end": "2026-07-31", "link": "https://www.instagram.com/p/DYwvxb5PgWB/", "qty": 183, "price": 2980, "gprice": 2680, "revenue": 490440, "note": ""}, {"model": "DS-7370", "mkt": "Jolie", "sales": "馨鄞", "client": "", "name": "陳傾", "type": "網紅", "status": "已結團", "sample": "2026-08-03", "start": "2026-10-15", "end": "2026-11-29", "link": "https://www.instagram.com/p/DYwvxb5PgWB/", "qty": 35, "price": 2980, "gprice": 2680, "revenue": 93800, "note": ""}, {"model": "DS-7370", "mkt": "Jolie", "sales": "馨鄞", "client": "為美", "name": "我們是四胞胎", "type": "網紅", "status": "已結團", "sample": "2026-08-03", "start": "2026-10-05", "end": "2026-10-15", "link": "", "qty": 0, "price": 2980, "gprice": 2680, "revenue": 0, "note": ""}, {"model": "DS-7370", "mkt": "Jolie", "sales": "馨鄞", "client": "為美", "name": "李蓹蓉", "type": "網紅", "status": "已結團", "sample": "2026-08-03", "start": "2026-09-09", "end": "2026-09-19", "link": "", "qty": 0, "price": 2980, "gprice": 2680, "revenue": 0, "note": ""}, {"model": "WM-15", "mkt": "Jolie", "sales": "馨鄞", "client": "快電商", "name": "C2C快電商", "type": "電商", "status": "開團中", "sample": "2026-08-10", "start": "2026-08-17", "end": "2026-12-31", "link": "", "qty": 174, "price": 2280, "gprice": 1680, "revenue": 292320, "note": "11/11單日促銷搭贈除毛球機，銷量8台"}, {"model": "WM-15", "mkt": "Jolie", "sales": "馨鄞", "client": "為美", "name": "雨非", "type": "網紅", "status": "已結團", "sample": "2026-08-10", "start": "2026-08-13", "end": "2026-08-31", "link": "", "qty": 11, "price": 2280, "gprice": 1680, "revenue": 18480, "note": ""}, {"model": "WM-15", "mkt": "Jolie", "sales": "馨鄞", "client": "為美", "name": "百合小姐家", "type": "網紅", "status": "不開團", "sample": "2026-08-10", "start": "2026-10-06", "end": "2026-10-31", "link": "", "qty": 2, "price": 2280, "gprice": 1680, "revenue": 4560, "note": "10/16不良退回不開團"}, {"model": "WM-15", "mkt": "Jolie", "sales": "馨鄞", "client": "為美", "name": "小杜", "type": "網紅", "status": "已結團", "sample": "2026-08-10", "start": "2026-09-17", "end": "2026-09-24", "link": "", "qty": 2, "price": 2280, "gprice": 1680, "revenue": 4560, "note": ""}, {"model": "WM-15", "mkt": "Jolie", "sales": "馨鄞", "client": "為美", "name": "Nothing but you", "type": "網紅", "status": "已結團", "sample": "2026-08-10", "start": "2026-08-18", "end": "2026-08-25", "link": "", "qty": 2, "price": 2280, "gprice": 1680, "revenue": 4560, "note": ""}, {"model": "WM-15", "mkt": "Jolie", "sales": "馨鄞", "client": "為美", "name": "MIUSTAR", "type": "網紅", "status": "已結團", "sample": "2026-08-10", "start": "2026-08-18", "end": "2026-08-25", "link": "", "qty": 1, "price": 2280, "gprice": 1680, "revenue": 2280, "note": ""}, {"model": "WM-15", "mkt": "Jolie", "sales": "馨鄞", "client": "為美", "name": "酒窩小姐", "type": "網紅", "status": "不開團", "sample": "2026-08-10", "start": "", "end": "", "link": "", "qty": 0, "price": 2280, "gprice": 1680, "revenue": 0, "note": "旋鈕故障，退回不開團"}, {"model": "WM-15", "mkt": "Jolie", "sales": "馨鄞", "client": "為美", "name": "我是山東", "type": "網紅", "status": "不開團", "sample": "2026-08-11", "start": "", "end": "", "link": "", "qty": 0, "price": 2280, "gprice": 1680, "revenue": 0, "note": "9/11退回不開團"}, {"model": "WM-15", "mkt": "Jolie", "sales": "馨鄞", "client": "為美", "name": "不急夫婦", "type": "網紅", "status": "已結團", "sample": "2026-08-12", "start": "2026-09-29", "end": "2026-10-08", "link": "", "qty": 12, "price": 2280, "gprice": 1680, "revenue": 20160, "note": ""}, {"model": "DS-7370", "mkt": "Jolie", "sales": "馨鄞", "client": "為美", "name": "安J的台南生活", "type": "網紅", "status": "已結團", "sample": "2026-09-07", "start": "2026-10-12", "end": "2026-10-18", "link": "https://www.instagram.com/p/Deit1axJWR4/", "qty": 13, "price": 2980, "gprice": 2680, "revenue": 34840, "note": ""}, {"model": "DS-7370", "mkt": "Jolie", "sales": "馨鄞", "client": "為美", "name": "雪兒", "type": "網紅", "status": "已結團", "sample": "2026-09-07", "start": "2026-11-09", "end": "2026-11-19", "link": "https://www.fabxstudio.com/l58c5f", "qty": 12, "price": 2980, "gprice": 2680, "revenue": 32160, "note": ""}, {"model": "DS-7370", "mkt": "Jolie", "sales": "馨鄞", "client": "為美", "name": "柯以柔", "type": "網紅", "status": "已結團", "sample": "2026-09-10", "start": "2026-10-21", "end": "2026-10-30", "link": "", "qty": 7, "price": 2980, "gprice": 2680, "revenue": 18760, "note": ""}, {"model": "DS-7370", "mkt": "Jolie", "sales": "馨鄞", "client": "為美", "name": "Amyの私人廚房", "type": "網紅", "status": "已結團", "sample": "2026-10-08", "start": "2026-12-02", "end": "2026-12-13", "link": "", "qty": 0, "price": 2980, "gprice": 2680, "revenue": 0, "note": "12/2開團-因momo破團購價還在調價中"}, {"model": "HMH-8730", "mkt": "Jolie", "sales": "馨鄞", "client": "為美", "name": "多肉太太", "type": "網紅", "status": "不開團", "sample": "2026-11-03", "start": "", "end": "", "link": "", "qty": 0, "price": 2380, "gprice": 1780, "revenue": 0, "note": "取消開團-kol覺得不好用"}, {"model": "HMH-8730", "mkt": "Jolie", "sales": "馨鄞", "client": "快電商", "name": "-", "type": "電商", "status": "開團中", "sample": "2026-11-03", "start": "2026-12-14", "end": "", "link": "", "qty": 0, "price": 2380, "gprice": 1780, "revenue": 0, "note": "到貨時間預計12/7，原定12/2改12/14上架"}, {"model": "HMH-8730", "mkt": "Jolie", "sales": "馨鄞", "client": "為美", "name": "多肉太太", "type": "網紅", "status": "不開團", "sample": "2026-11-03", "start": "", "end": "", "link": "", "qty": 0, "price": 2380, "gprice": 1780, "revenue": 0, "note": "kol覺得不好用"}, {"model": "HMH-8730", "mkt": "Jolie", "sales": "馨鄞", "client": "為美", "name": "邵怡婷", "type": "網紅", "status": "不開團", "sample": "2026-11-06", "start": "", "end": "", "link": "", "qty": 0, "price": 2380, "gprice": 1780, "revenue": 0, "note": "太重，退回不開團"}, {"model": "KPB-2233", "mkt": "Jolie", "sales": "", "client": "", "name": "吳立謙", "type": "網紅", "status": "已寄樣", "sample": "2026-12-07", "start": "", "end": "", "link": "", "qty": 0, "price": 1480, "gprice": 1280, "revenue": 0, "note": "行銷接洽/開團分潤"}, {"model": "WM-15", "mkt": "Jolie", "sales": "雅慧", "client": "", "name": "眾志成", "type": "", "status": "不開團", "sample": "", "start": "2026-08-25", "end": "2026-08-31", "link": "", "qty": 0, "price": 2280, "gprice": 1680, "revenue": 0, "note": ""}]}, "modifiedTime": "2026-12-16T04:03:03.894Z", "modifiedBy": "", "syncedAt": 1797394377032}</script>
 <script>
 "use strict";
 const FILE_ID = '1gYY-kmYcgDWxeiyQcqrLfPmLsva5eEY7vmQdanBU2iw';
 const SHEET_URL = 'https://docs.google.com/spreadsheets/d/' + FILE_ID + '/edit';
 const SERVER = 'Google Drive';
 const XLSX = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
-const LS_KEY = 'kinyo-promo-sync-v3';
+const LS_KEY = 'kinyo-promo-sync-v4';
 const CH_ORDER = ['官網', '官網預購', '蝦皮', 'momo', 'PCHome', 'LINE禮物'];
 const KOL_ORDER = ['洽談中', '已寄樣', '開團中', '已結團', '不開團', '未填'];
-const KCOL = { 洽談中: 'var(--c-其他)', 已寄樣: 'var(--warn)', 開團中: 'var(--good)', 已結團: 'var(--accent)', 不開團: 'var(--bad)', 未填: 'var(--line)' };
 const SAMPLE_DAYS = 14;
 
 const $ = s => document.querySelector(s);
@@ -635,10 +494,8 @@ const money = n => n ? Math.round(n).toLocaleString('zh-TW') : '0';
 const fmtTime = t => { if (!t) return ''; const d = new Date(t); return (d.getMonth() + 1) + '/' + d.getDate() + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes()); };
 const safeUrl = u => /^https:\/\//.test(u || '') ? u : '';
 const chRank = c => { const i = CH_ORDER.indexOf(c); return i < 0 ? 99 : i; };
-const chVar = c => 'var(--ch-' + (CH_ORDER.includes(c) ? c : '其他') + ')';
 const WEEK = ['日', '一', '二', '三', '四', '五', '六'];
 const uniq = a => [...new Set(a.filter(Boolean))];
-const opts = (list, cur, all) => '<option value="">' + esc(all) + '</option>' + list.map(v => '<option' + (v === cur ? ' selected' : '') + '>' + esc(v) + '</option>').join('');
 
 // ---------- 狀態 ----------
 const snap = JSON.parse(document.getElementById('snapshot').textContent);
@@ -663,10 +520,11 @@ function actRange(e) {
   return { s, e: addDays(monthStart(s, 1), -1) };
 }
 const hasResult = e => !!e.result || /成效|銷量|賣\s*\d|\d+\s*台/.test(e.what || '');
-function dateShow(v, doneWord) {
-  if (isISO(v)) return v <= TODAY ? { t: '✓ ' + md(v), ok: true } : { t: md(v) };
-  if (!v) return { t: '未填', na: true };
-  return { t: v, ok: /已到|完成/.test(v) };
+// 日期欄的顯示：已過的日期加 ✓
+function dv(v) {
+  if (isISO(v)) return v <= TODAY ? '<span class="ck">' + esc(md(v)) + '</span>' : esc(md(v));
+  if (!v) return '<span class="na">—</span>';
+  return /已到|完成/.test(v) ? '<span class="ck">' + esc(v.replace(/^已/, '')) + '</span>' : esc(v);
 }
 function arriveBucket(v) {
   if (!v) return '未填';
@@ -677,173 +535,183 @@ function arriveBucket(v) {
 let PRODS = [], ROWS = [], KOLS = [];
 function rebuild() {
   const D = S.data;
-  ROWS = D.ecom.map(e => { const act = actRange(e), st = saleState(e); return { ...e, st, act, over: st === 'live' && act && act.e < TODAY && !hasResult(e), ab: arriveBucket(e.arrive) }; });
-  KOLS = D.kols.map(k => {
+  ROWS = D.ecom.map((e, i) => { const act = actRange(e), st = saleState(e); return { ...e, id: 'e' + i, st, act, over: st === 'live' && act && act.e < TODAY && !hasResult(e), ab: arriveBucket(e.arrive) }; });
+  KOLS = D.kols.map((k, i) => {
     const status = KOL_ORDER.includes(k.status) ? k.status : (k.status || '未填');
     const closed = status === '不開團' || status === '已結團';
     const days = isISO(k.sample) ? daysBetween(k.sample, TODAY) : 0;
     const late = !closed && !k.start && isISO(k.sample) && days > SAMPLE_DAYS;
     let warn = '', lvl = '';
-    if (late) { warn = '寄樣 ' + days + ' 天未開團'; lvl = 'warn'; }
-    else if (status === '已寄樣' && isISO(k.start) && k.start <= TODAY) { warn = '開團日已到，狀態待更新'; lvl = 'bad'; }
-    else if (status === '開團中' && isISO(k.end) && k.end < TODAY) { warn = '結束日已過，狀態待更新'; lvl = 'bad'; }
-    else if (status === '開團中' && isISO(k.end)) warn = '剩 ' + daysBetween(TODAY, k.end) + ' 天';
-    return { ...k, status, days, late, warn, lvl };
+    if (late) { warn = '寄樣 ' + days + ' 天未開團'; lvl = 'orange'; }
+    else if (status === '已寄樣' && isISO(k.start) && k.start <= TODAY) { warn = '開團日已到，狀態待更新'; lvl = 'red'; }
+    else if (status === '開團中' && isISO(k.end) && k.end < TODAY) { warn = '結束日已過，狀態待更新'; lvl = 'red'; }
+    else if (status === '開團中' && isISO(k.end)) { warn = '剩 ' + daysBetween(TODAY, k.end) + ' 天'; lvl = 'muted'; }
+    return { ...k, id: 'k' + i, status, days, late, warn, lvl };
   });
   const seen = new Set(D.products.map(p => p.model));
   const extra = uniq(ROWS.map(e => e.model).concat(KOLS.map(k => k.model))).filter(m => !seen.has(m)).map(m => {
     const e = ROWS.find(x => x.model === m) || {}, k = KOLS.find(x => x.model === m) || {};
-    return { model: m, grade: '', mkt: e.mkt || k.mkt || '', pic: e.pic || '', arrive: e.arrive || '', sample: '', sampleQty: '', dev: '', sale: '', price: 0, gprice: 0, deck: '', asset: '', missing: true };
+    return { model: m, grade: '', mkt: e.mkt || k.mkt || '', dev: e.dev || '', pic: e.pic || '', arrive: e.arrive || '', sample: '', sampleQty: '', sale: '', price: 0, gprice: 0, deck: '', asset: '', missing: true };
   });
   PRODS = D.products.concat(extra).map(p => {
     const rows = ROWS.filter(e => e.model === p.model), kols = KOLS.filter(k => k.model === p.model);
-    return { ...p, rows, kols, live: rows.filter(e => e.st === 'live').length, over: rows.filter(e => e.over).length, late: kols.filter(k => k.late).length, qty: kols.reduce((a, k) => a + (k.qty || 0), 0) };
+    return { ...p, rows, kols, live: rows.filter(e => e.st === 'live').length, over: rows.filter(e => e.over).length, late: kols.filter(k => k.late).length, open: kols.filter(k => k.status === '開團中').length, qty: kols.reduce((a, k) => a + (k.qty || 0), 0) };
   });
 }
 
-// ---------- 同步列 ----------
+// ---------- 頂欄同步狀態 ----------
 function renderSync() {
-  const el = $('#sync');
-  const cls = { idle: 'warn', ok: 'ok', checking: 'busy', downloading: 'busy', error: 'bad', offline: 'warn' }[sync.state] || 'warn';
-  const label = { idle: '尚未連線', ok: '已是最新', checking: '檢查更新中', downloading: '正在讀取表格', error: '同步失敗', offline: '離線快照' }[sync.state];
-  const ver = S.version ? '表格版本 ' + fmtTime(S.version) + (S.by ? '（' + S.by + '）' : '') : '';
-  el.innerHTML = '<span class="pill ' + cls + '">' + esc(label) + '</span><span>' + esc(ver) + '</span>' +
-    (meta && meta.modifiedTime && meta.modifiedTime !== S.version && sync.state !== 'downloading' ? '<span>表格已有新版本 ' + esc(fmtTime(meta.modifiedTime)) + '</span>' : '') +
-    '<button class="btn" id="btn-refresh"' + (downloading ? ' disabled' : '') + '>立即更新</button>' +
-    '<a href="' + SHEET_URL + '" target="_blank" rel="noopener">開啟表格</a>';
+  const cls = { ok: 'ok', checking: 'busy', downloading: 'busy', error: 'bad' }[sync.state] || '';
+  const label = { idle: '尚未連線', ok: '已同步', checking: '檢查更新中', downloading: '讀取表格中', error: '同步失敗', offline: '快照資料' }[sync.state] || '';
+  $('#sync').innerHTML = '<span><span class="dot ' + cls + '"></span>' + esc(label) + (S.version ? '・表格 ' + esc(fmtTime(S.version)) : '') + '</span>' +
+    '<button class="lnk" id="btn-refresh"' + (downloading ? ' disabled' : '') + '>立即更新</button><a class="lnk" href="' + SHEET_URL + '" target="_blank" rel="noopener">開啟表格</a>';
   $('#btn-refresh').onclick = () => manualRefresh();
   const n = $('#notice');
   if (sync.msg) { n.hidden = false; n.className = 'notice' + (sync.state === 'error' ? ' bad' : ''); n.innerHTML = sync.msg; const b = n.querySelector('[data-act="allow"]'); if (b) b.onclick = () => manualRefresh(); }
   else n.hidden = true;
-  $('#foot').textContent = '目前顯示：' + (S.source === 'snapshot' ? '網站內建快照' : S.source === 'local' ? '這台電腦上次同步的資料' : '剛從表格讀取的資料') +
-    (S.syncedAt ? '，讀取時間 ' + fmtTime(S.syncedAt) : '') + '。只讀「產品資料庫」「電商追蹤總表」「網紅追蹤總表」三張表。' +
-    '逾期無成效＝已開賣、活動時間的月份已過，而「銷量/成效」空白（活動內容裡已寫銷量或成效的不算）。寄樣警示＝寄樣超過 ' + SAMPLE_DAYS + ' 天、開團時間空白，且狀態不是不開團或已結團。';
+  $('#foot').innerHTML = '資料來源：Google 表格「KINYO_線上通路追蹤表」的產品資料庫、電商追蹤總表、網紅追蹤總表；網頁只能查看，修改請回表格。' +
+    '目前顯示' + (S.source === 'snapshot' ? '網頁內建快照' : S.source === 'local' ? '這台電腦上次同步的資料' : '剛從表格讀取的資料') + (S.syncedAt ? '（讀取 ' + esc(fmtTime(S.syncedAt)) + '）' : '') + '。<br>' +
+    '逾期無成效＝已開賣、活動月份已過，而「銷量/成效」空白（活動內容已寫成效或銷量不算）。寄樣逾 ' + SAMPLE_DAYS + ' 天＝寄樣超過 ' + SAMPLE_DAYS + ' 天、開團時間空白，且狀態不是不開團／已結團。';
 }
 
-// ---------- 摘要 ----------
-function renderStats() {
-  const ms = monthStart(TODAY, 0), me = addDays(monthStart(TODAY, 1), -1);
-  const actNow = ROWS.filter(e => (e.act && e.act.s <= me && e.act.e >= ms) || (isISO(e.sale) && e.sale >= ms && e.sale <= me));
-  const tiles = [
-    [PRODS.length, '個產品', PRODS.filter(p => p.grade === 'S').length + ' 個 S 級'],
-    [ROWS.filter(e => e.st === 'live').length + ' / ' + ROWS.length, '電商通路已開賣', ROWS.filter(e => e.st === 'none').length + ' 筆未排開賣日'],
-    [actNow.length, '筆通路本月有活動', uniq(actNow.map(e => e.model)).length + ' 個產品'],
-    [ROWS.filter(e => e.over).length, '筆電商活動逾期無成效', ''],
-    [KOLS.filter(k => k.late).length, '組網紅寄樣超過 ' + SAMPLE_DAYS + ' 天未開團', KOLS.filter(k => k.status === '開團中').length + ' 組開團中'],
-  ];
-  $('#stats').innerHTML = tiles.map(([v, l, s]) => '<div class="stat"><b>' + esc(v) + '</b><span>' + esc(l) + (s ? '<br>' + esc(s) : '') + '</span></div>').join('');
+// ---------- 一行摘要 ----------
+function renderSum() {
+  const pr = periodOf('week', TODAY);
+  const wk = ROWS.filter(e => inPeriod(e, pr));
+  const over = ROWS.filter(e => e.over).length, late = KOLS.filter(k => k.late).length;
+  $('#sum').innerHTML =
+    '<span><b>' + PRODS.length + '</b>個產品</span>' +
+    '<span>電商已開賣 <b>' + ROWS.filter(e => e.st === 'live').length + '/' + ROWS.length + '</b></span>' +
+    '<button data-go="week">本週排活動 <b>' + uniq(wk.map(e => e.model)).length + '</b>個產品・<b>' + wk.length + '</b>個通路</button>' +
+    '<span>網紅開團中 <b>' + KOLS.filter(k => k.status === '開團中').length + '</b></span>' +
+    (over ? '<button class="red" data-go="over">逾期無成效 <b>' + over + '</b></button>' : '') +
+    (late ? '<button class="orange" data-go="late">寄樣逾 ' + SAMPLE_DAYS + ' 天未開團 <b>' + late + '</b></button>' : '');
 }
 
+// ---------- 共用：篩選列、已套用條件、排序表格 ----------
+function sel(id, label, list, cur) {
+  return '<select id="' + id + '" class="' + (cur ? 'on' : '') + '" aria-label="' + esc(label) + '"><option value="">' + esc(label) + '：全部</option>' +
+    list.map(v => '<option value="' + esc(v) + '"' + (v === cur ? ' selected' : '') + '>' + esc(label) + '：' + esc(v) + '</option>').join('') + '</select>';
+}
+function appliedBar(items, clearId) {
+  const on = items.filter(x => x.v);
+  if (!on.length) return '<div class="applied" hidden></div>';
+  return '<div class="applied">已套用：' + on.map(x => '<span class="pill">' + esc(x.label + (x.v === true ? '' : '：' + x.v)) + '<button data-clr="' + esc(x.key) + '" aria-label="移除 ' + esc(x.label) + '">✕</button></span>').join('') +
+    '<button class="lnk" id="' + clearId + '">全部清除</button></div>';
+}
+const SORT = { ecom: { k: '', dir: 1 }, kol: { k: 'start', dir: -1 } };
+function sortRows(list, st, getters) {
+  if (!st.k || !getters[st.k]) return list;
+  const g = getters[st.k];
+  return list.slice().sort((a, b) => { const x = g(a), y = g(b); const ex = x === '' || x == null, ey = y === '' || y == null; if (ex !== ey) return ex ? 1 : -1; return (x < y ? -1 : x > y ? 1 : 0) * st.dir; });
+}
+function th(table, k, label, cls) {
+  const st = SORT[table];
+  return '<th' + (k ? ' data-t="' + table + '" data-k="' + k + '"' : '') + (cls ? ' class="' + cls + '"' : '') + '>' + esc(label) + (k && st.k === k ? '<span class="ar">' + (st.dir > 0 ? '▲' : '▼') + '</span>' : '') + '</th>';
+}
+const OPENROW = new Set();
+function detailRow(id, cols, html) { return '<tr class="d" data-for="' + id + '"' + (OPENROW.has(id) ? '' : ' hidden') + '><td colspan="' + cols + '">' + html + '</td></tr>'; }
+function dl(pairs) { return '<div class="dl">' + pairs.filter(p => p).map(([k, v, wide]) => '<div' + (wide ? ' class="wide"' : '') + '><b>' + esc(k) + '</b><span>' + (v === '' || v == null ? '<span class="na">—</span>' : v) + '</span></div>').join('') + '</div>'; }
+
+function gtag(g) { return g ? '<span class="g ' + (g === 'S' ? 's' : g === 'I' ? 'i' : 'x') + '">' + esc(g) + ' 級</span>' : ''; }
+const chVar = c => 'var(--ch-' + (CH_ORDER.includes(c) ? c : '其他') + ')';
 // ---------- (1) 產品總覽 ----------
-const P = { mkt: '', dev: '', grade: '', q: '', sort: 'model' };
-function pField(label, v, raw) {
-  const x = raw ? { t: v || '未填', na: !v } : dateShow(v);
-  return '<div class="' + (x.ok ? 'ok' : x.na ? 'na' : '') + '" title="' + esc(label + '：' + x.t) + '"><b>' + esc(label) + '</b><span>' + esc(x.t) + '</span></div>';
-}
+const P = { mkt: '', dev: '', grade: '', q: '' };
 function renderProducts() {
-  const hasDev = S.data.hasDev;
   const q = P.q.trim().toLowerCase();
-  const sortKey = { model: p => p.model, arrive: p => isISO(p.arrive) ? p.arrive : '9' + p.arrive, sale: p => isISO(p.sale) ? p.sale : '9' }[P.sort];
-  const ps = PRODS.filter(p => (!P.mkt || p.mkt === P.mkt) && (!P.dev || p.dev === P.dev) && (!P.grade || p.grade === P.grade) && (!q || (p.model + ' ' + p.mkt + ' ' + p.dev).toLowerCase().includes(q)))
-    .sort((a, b) => P.sort === 'model' ? 0 : sortKey(a).localeCompare(sortKey(b)));
-  const fbar = '<div class="fbar"><label for="p-mkt">行銷窗口</label><select id="p-mkt">' + opts(uniq(PRODS.map(p => p.mkt)), P.mkt, '全部') + '</select>' +
-    (hasDev ? '<label for="p-dev">商開窗口</label><select id="p-dev">' + opts(uniq(PRODS.map(p => p.dev)), P.dev, '全部') + '</select>' : '') +
-    '<label for="p-grade">分級</label><select id="p-grade">' + opts(uniq(PRODS.map(p => p.grade)).sort(), P.grade, '全部') + '</select>' +
-    '<label for="p-sort">排序</label><select id="p-sort">' + [['model', '表格順序'], ['arrive', '到貨時間'], ['sale', '電商開賣時間']].map(([k, l]) => '<option value="' + k + '"' + (k === P.sort ? ' selected' : '') + '>' + l + '</option>').join('') + '</select>' +
-    '<input type="search" id="p-q" placeholder="搜尋型號、窗口" value="' + esc(P.q) + '" aria-label="搜尋產品"><span class="foot">' + ps.length + ' 個產品</span></div>';
+  const ps = PRODS.filter(p => (!P.mkt || p.mkt === P.mkt) && (!P.dev || p.dev === P.dev) && (!P.grade || p.grade === P.grade) && (!q || (p.model + ' ' + p.mkt + ' ' + p.dev).toLowerCase().includes(q)));
+  const fb = '<div class="fb">' + sel('p-mkt', '行銷窗口', uniq(PRODS.map(p => p.mkt)), P.mkt) + sel('p-dev', '商開窗口', uniq(PRODS.map(p => p.dev)), P.dev) + sel('p-grade', '分級', uniq(PRODS.map(p => p.grade)).sort(), P.grade) +
+    '<input type="search" id="p-q" placeholder="搜尋型號" value="' + esc(P.q) + '"><span class="sp"></span><span class="cnt">' + ps.length + ' 個產品</span></div>' +
+    appliedBar([{ key: 'p.mkt', label: '行銷窗口', v: P.mkt }, { key: 'p.dev', label: '商開窗口', v: P.dev }, { key: 'p.grade', label: '分級', v: P.grade }, { key: 'p.q', label: '搜尋', v: P.q }], 'p-clear');
   const cards = ps.map(p => {
-    const chs = uniq(p.rows.map(e => e.ch)).sort((a, b) => chRank(a) - chRank(b));
-    const deck = safeUrl(p.deck) ? '<a href="' + esc(p.deck) + '" target="_blank" rel="noopener">產品簡報</a>' : p.deck ? '<span class="path" title="簡報檔名">簡報：' + esc(p.deck) + '</span>' : '';
-    const asset = p.asset ? '<span class="path">素材：' + esc(p.asset) + '</span><button class="copy" data-copy="' + esc(p.asset) + '">複製路徑</button>' : '';
-    return '<article class="pc" data-m="' + esc(p.model) + '" tabindex="0">' +
-      '<h3>' + esc(p.model) + (p.grade ? '<span class="grade g-' + esc(p.grade) + '">' + esc(p.grade) + ' 級</span>' : '') + (p.missing ? '<span class="badge warn">產品資料庫沒有</span>' : '') + '</h3>' +
-      '<div class="pf">' + pField('網圖時間', p.pic) + pField('樣品時間', p.sample) + pField('樣品數量（網紅）', p.sampleQty, true) + pField('到貨時間', p.arrive) +
-      pField('行銷窗口', p.mkt, true) + (hasDev ? pField('商開窗口', p.dev, true) : '<div class="na" title="產品資料庫還沒有「商開窗口」欄"><b>商開窗口</b><span>表格尚無此欄</span></div>') + '</div>' +
-      '<div class="pmeta">' + (p.price ? '<span>賣場價 <strong>$' + money(p.price) + '</strong></span>' : '') + (p.gprice ? '<span>團購價 <strong>$' + money(p.gprice) + '</strong></span>' : '') + (isISO(p.sale) || p.sale ? '<span>電商開賣 <strong>' + esc(md(p.sale)) + '</strong></span>' : '') + '</div>' +
-      '<div class="pmeta">' + (chs.length ? '<span>電商 <strong>' + p.live + '/' + p.rows.length + '</strong> 已開賣</span><span class="mini">' + chs.map(c => { const xs = p.rows.filter(e => e.ch === c); const st = xs.some(e => e.st === 'live') ? 'live' : xs.some(e => e.st === 'soon') ? 'soon' : 'none'; return '<span style="display:inline-flex;gap:3px;align-items:center"><span class="dot ' + st + '" style="--c:' + chVar(c) + '"></span>' + esc(c) + '</span>'; }).join(' ') + '</span>' : '<span>電商尚未建立</span>') + '</div>' +
-      '<div class="pmeta">' + (p.kols.length ? '<span>網紅 <strong>' + p.kols.length + '</strong> 組</span><span>開團中 <strong>' + p.kols.filter(k => k.status === '開團中').length + '</strong></span><span>銷量 <strong>' + money(p.qty) + '</strong> 台</span>' : '<span>網紅尚無名單</span>') +
-      (p.over ? '<span class="badge bad">逾期無成效 ' + p.over + '</span>' : '') + (p.late ? '<span class="badge warn">寄樣超過 ' + SAMPLE_DAYS + ' 天 ' + p.late + '</span>' : '') + '</div>' +
-      (deck || asset ? '<div class="plinks">' + deck + asset + '</div>' : '') + '</article>';
+    const kolLine = p.kols.length ? '網紅 <strong>' + p.kols.length + '</strong> 組' + (p.open ? '・開團中 <strong>' + p.open + '</strong>' : '') : '網紅 —';
+    return '<article class="card" data-m="' + esc(p.model) + '" tabindex="0">' +
+      '<h3>' + esc(p.model) + gtag(p.grade) + (p.missing ? '<span class="flag orange">產品資料庫沒有</span>' : '') + '</h3>' +
+      '<div class="trio"><div><b>網圖</b><span>' + dv(p.pic) + '</span></div><div><b>樣品</b><span>' + dv(p.sample) + (p.sampleQty ? '・' + esc(p.sampleQty) + ' 台' : '') + '</span></div><div><b>到貨</b><span>' + dv(p.arrive) + '</span></div></div>' +
+      '<div class="cl"><span>行銷 <strong>' + esc(p.mkt || '—') + '</strong></span><span>商開 <strong>' + esc(p.dev || '—') + '</strong></span></div>' +
+      '<div class="cl"><span>' + (p.rows.length ? '電商 <strong>' + p.live + '/' + p.rows.length + '</strong> 已開賣' : '電商 —') + '</span><span>' + kolLine + '</span></div>' +
+      (p.over || p.late ? '<div class="cl">' + (p.over ? '<span class="flag red">逾期無成效 ' + p.over + '</span>' : '') + (p.late ? '<span class="flag orange">寄樣逾 ' + SAMPLE_DAYS + ' 天 ' + p.late + '</span>' : '') + '</div>' : '') +
+      '</article>';
   }).join('');
-  $('#v-products').innerHTML = '<div style="display:grid;gap:12px">' + fbar +
-    (hasDev ? '' : '<div class="foot">「商開窗口」：產品資料庫加上欄名「商開窗口」的欄位後，這裡會自動顯示。</div>') +
-    (cards ? '<div class="pcards">' + cards + '</div>' : '<div class="empty-state">沒有符合條件的產品</div>') + '</div>';
+  $('#v-products').innerHTML = fb + (cards ? '<div class="cards">' + cards + '</div>' : '<div class="empty">沒有符合條件的產品</div>');
 }
 
 // ---------- (2) 電商通路 ----------
-const E = { model: '', arrive: '', ch: '', owner: '', mode: 'month', start: monthStart(TODAY, 0), ongoing: false };
-function ecomFiltered() { return ROWS.filter(e => (!E.model || e.model === E.model) && (!E.arrive || e.ab === E.arrive) && (!E.ch || e.ch === E.ch) && (!E.owner || e.owner === E.owner)); }
-function period() {
-  if (E.mode === 'week') { const s = weekStart(E.start); return { s, e: addDays(s, 6), label: md(s) + '（一）– ' + md(addDays(s, 6)) + '（日）' }; }
-  const s = monthStart(E.start, 0); return { s, e: addDays(monthStart(s, 1), -1), label: s.slice(0, 4) + ' 年 ' + (+s.slice(5, 7)) + ' 月' };
+const E = { model: '', arrive: '', ch: '', owner: '', over: false, mode: 'week', start: TODAY };
+function periodOf(mode, d) {
+  if (mode === 'week') { const s = weekStart(d); return { s, e: addDays(s, 6), label: '本週', range: md(s) + '–' + md(addDays(s, 6)) }; }
+  const s = monthStart(d, 0); return { s, e: addDays(monthStart(s, 1), -1), label: (+s.slice(5, 7)) + ' 月', range: s.slice(0, 4) + ' 年 ' + (+s.slice(5, 7)) + ' 月' };
 }
+const inPeriod = (e, pr) => (isISO(e.sale) && e.sale >= pr.s && e.sale <= pr.e) || (e.act && e.act.s <= pr.e && e.act.e >= pr.s);
+function ecomFiltered() { return ROWS.filter(e => (!E.model || e.model === E.model) && (!E.arrive || e.ab === E.arrive) && (!E.ch || e.ch === E.ch) && (!E.owner || e.owner === E.owner) && (!E.over || e.over)); }
 const TIPS = [];
 function renderGantt(rows) {
   TIPS.length = 0;
-  const pr = period(), t0 = pr.s, t1 = addDays(pr.e, 1);
-  const total = daysBetween(t0, t1);
+  const pr = periodOf(E.mode, E.start);
+  const isNow = TODAY >= pr.s && TODAY <= pr.e;
+  const t0 = pr.s, t1 = addDays(pr.e, 1), total = daysBetween(t0, t1);
   const pct = s => Math.max(0, Math.min(total, daysBetween(t0, s))) / total * 100;
-  const inP = e => (isISO(e.sale) && e.sale >= t0 && e.sale < t1) || (e.act && e.act.s < t1 && e.act.e >= t0);
-  const pick = rows.filter(e => inP(e) || (E.ongoing && e.st === 'live' && e.sale < t1));
-  let days = '', grid = '';
-  for (let d = t0, i = 0; d < t1; d = addDays(d, 1), i++) {
-    const dow = new Date(d + 'T00:00').getDay();
-    const l = pct(d), w = pct(addDays(d, 1)) - l;
-    const lbl = E.mode === 'week' ? md(d) + '（' + WEEK[dow] + '）' : (+d.slice(8, 10)) + '';
-    days += '<div class="tl-day' + (dow === 0 || dow === 6 ? ' we' : '') + (d === TODAY ? ' td' : '') + '" style="left:' + l + '%;width:' + w + '%">' + esc(lbl) + '</div>';
-    if (dow === 1 || E.mode === 'week') grid += '<div class="grid-line" style="left:' + l + '%"></div>';
-  }
-  const today = TODAY >= t0 && TODAY < t1 ? '<div class="today" style="left:' + (pct(TODAY) + 50 / total) + '%"></div>' : '';
-  const bar = (s, e, c, label, tip, cls) => {
-    if (e < t0 || s >= t1) return '';
-    const l = pct(s), w = Math.max(pct(addDays(e, 1)) - l, 1.2);
-    const i = TIPS.push(tip) - 1;
-    return '<button class="gb ' + (cls || '') + (s < t0 ? ' clipL' : '') + (e >= t1 ? ' clipR' : '') + '" style="--c:' + c + ';left:' + l + '%;width:' + w + '%" data-tip="' + i + '">' + esc(label) + '</button>';
-  };
-  let html = '<div class="tl-row tl-head"><div class="tl-label">產品／通路・負責人</div><div class="tl-track" style="height:26px">' + days + '</div></div>';
+  const pick = rows.filter(e => inPeriod(e, pr));
   const models = uniq(pick.map(e => e.model));
+  const chCount = uniq(pick.map(e => e.ch)).sort((a, b) => chRank(a) - chRank(b)).map(c => [c, pick.filter(e => e.ch === c).length]);
+  let days = '', vlines = '';
+  for (let d = t0; d < t1; d = addDays(d, 1)) {
+    const dow = new Date(d + 'T00:00').getDay(), l = pct(d), w = pct(addDays(d, 1)) - l;
+    days += '<div class="gday' + (dow === 0 || dow === 6 ? ' we' : '') + (d === TODAY ? ' td' : '') + '" style="left:' + l + '%;width:' + w + '%">' + esc(E.mode === 'week' ? md(d) + '（' + WEEK[dow] + '）' : String(+d.slice(8, 10))) + '</div>';
+    if (E.mode === 'week' || dow === 1) vlines += '<div class="vl" style="left:' + l + '%"></div>';
+  }
+  const today = isNow ? '<div class="today" style="left:' + (pct(TODAY) + 50 / total) + '%"></div>' : '';
+  const bar = (s, e, cls, label, tip) => {
+    if (e < t0 || s >= t1) return '';
+    const l = pct(s), w = Math.max(pct(addDays(e, 1)) - l, 1.5);
+    return '<span class="gb ' + cls + '" style="left:' + l + '%;width:' + w + '%" data-tip="' + (TIPS.push(tip) - 1) + '">' + esc(label) + '</span>';
+  };
+  let html = '<div class="gr hd"><div class="gl">產品／通路</div><div class="gt" style="height:28px">' + days + '</div></div>';
   for (const m of models) {
     const xs = pick.filter(e => e.model === m).sort((a, b) => chRank(a.ch) - chRank(b.ch));
     const p = PRODS.find(x => x.model === m) || {};
-    html += '<div class="tl-row tl-model" data-m="' + esc(m) + '"><div class="tl-label">' + esc(m) + (p.grade ? '<span class="grade g-' + esc(p.grade) + '">' + esc(p.grade) + '</span>' : '') + '</div><div class="tl-track">' + esc([p.mkt ? '行銷 ' + p.mkt : '', '到貨 ' + (md(xs[0].arrive) || '未填')].filter(Boolean).join('・')) + '</div></div>';
+    html += '<div class="gr pr" data-m="' + esc(m) + '"><div class="gl">' + esc(m) + '<span class="c">' + xs.length + ' 通路</span></div><div class="gt">' + esc(['行銷 ' + (p.mkt || '—'), '到貨 ' + (md(xs[0].arrive) || '—')].join('・')) + '</div></div>';
     for (const e of xs) {
-      const tip = '<b>' + esc(m + '・' + e.ch) + '</b>\n' + esc((e.st === 'live' ? '已開賣 ' : e.st === 'soon' ? '預計開賣 ' : '未排開賣日') + ymd(e.sale)) + (e.when ? '\n活動時間 ' + esc(e.when) : '') + (e.what ? '\n' + esc(e.what) : '') + (e.result ? '\n成效：' + esc(e.result) : '') + (e.over ? '\n⚠ 活動月份已過，銷量／成效空白' : '');
+      const tip = '<b>' + esc(m + '・' + e.ch) + '</b>\n' + esc((e.st === 'live' ? '已開賣 ' : e.st === 'soon' ? '預計開賣 ' : '未排開賣日') + ymd(e.sale)) + (e.when ? '\n活動時間 ' + esc(e.when) : '') + (e.what ? '\n' + esc(e.what) : '') + (e.result ? '\n成效：' + esc(e.result) : '') + (e.over ? '\n活動月份已過，銷量／成效空白' : '');
       let tr = '';
-      if (isISO(e.sale)) tr += bar(e.sale, addDays(t1, 30), chVar(e.ch), md(e.sale) + (e.st === 'live' ? ' 開賣' : ' 預計開賣') + (e.act ? '' : (e.what ? '・' + e.what : '')), tip, (e.st === 'soon' ? 'est ' : '') + 'open');
-      if (e.act) tr += bar(e.act.s, e.act.e, e.over ? 'var(--bad)' : chVar(e.ch), '活動 ' + e.when + (e.over ? '・無成效' : '') + (e.what ? '・' + e.what : ''), tip, 'act-seg' + (isISO(e.sale) ? '' : ' est'));
-      html += '<div class="tl-row sub" data-m="' + esc(m) + '"><div class="tl-label"><span class="dot" style="--c:' + chVar(e.ch) + '"></span> ' + esc(e.ch) + (e.owner ? '<span class="g">・' + esc(e.owner) + '</span>' : '') + '</div><div class="tl-track">' + grid + today + tr + '</div></div>';
+      if (isISO(e.sale)) tr += bar(e.sale, addDays(t1, 30), (e.st === 'live' ? 'live' : 'plan') + ' open', md(e.sale) + (e.st === 'live' ? ' 開賣' : ' 預計開賣'), tip);
+      if (e.act) tr += bar(e.act.s, e.act.e, e.over ? 'over' : 'act', '活動 ' + e.when + (e.over ? '・無成效' : '') + (e.what ? '・' + e.what : ''), tip);
+      html += '<div class="gr sub"><div class="gl">' + esc(e.ch) + (e.owner ? '<i>' + esc(e.owner) + '</i>' : '') + '</div><div class="gt">' + vlines + today + tr + '</div></div>';
     }
   }
-  if (!models.length) html += '<div class="empty-state" style="margin:14px">這段期間沒有開賣或活動的通路</div>';
-  return '<section class="box" style="display:grid;gap:10px"><div class="ctl"><span class="gtitle">活動總覽 ' + esc(pr.label) + '</span>' +
-    '<div class="seg" role="group" aria-label="期間"><button data-gm="week" aria-pressed="' + (E.mode === 'week') + '">本週</button><button data-gm="month" aria-pressed="' + (E.mode === 'month') + '">本月</button></div>' +
-    '<button class="btn" id="g-prev" aria-label="上一期">◀</button><button class="btn" id="g-today">回到今天</button><button class="btn" id="g-next" aria-label="下一期">▶</button>' +
-    '<label><input type="checkbox" id="g-ongoing"' + (E.ongoing ? ' checked' : '') + '> 也顯示持續販售中（本期沒有開賣或活動）</label></div>' +
-    '<div class="gl"><span><span class="sw"></span>已開賣（持續）</span><span><span class="sw est"></span>預計開賣</span><span><span class="sw act"></span>活動月份</span><span><span class="sw" style="background:var(--bad)"></span>活動逾期無成效</span><span>只列出這段期間有開賣日或活動月份的通路；滑過色條看活動內容</span></div>' +
-    '<div class="tl-scroll"><div class="tl short">' + html + '</div></div></section>';
+  if (!models.length) html += '<div class="empty">這段期間沒有排開賣或活動</div>';
+  return '<div class="sec"><h2>' + (isNow ? (E.mode === 'week' ? '本週' : '本月') : pr.range) + '排了哪些活動</h2><span class="note">' + esc(pr.range) + '・有開賣日或活動月份落在這段期間的通路</span>' +
+    '<div class="right"><div class="seg"><button data-gm="week" aria-pressed="' + (E.mode === 'week') + '">週</button><button data-gm="month" aria-pressed="' + (E.mode === 'month') + '">月</button></div>' +
+    '<button class="btn" id="g-prev" aria-label="上一期">‹</button><button class="btn" id="g-today">' + (E.mode === 'week' ? '本週' : '本月') + '</button><button class="btn" id="g-next" aria-label="下一期">›</button></div></div>' +
+    '<div class="gbox"><div class="ghead"><div class="big"><div><b>' + models.length + '</b><span>個產品</span></div><div><b>' + pick.length + '</b><span>個通路排活動</span></div>' + (pick.some(e => e.over) ? '<div><b style="color:var(--red)">' + pick.filter(e => e.over).length + '</b><span>逾期無成效</span></div>' : '') + '</div>' +
+    '<div class="chc">' + chCount.map(([c, n]) => '<span>' + esc(c) + '<b>' + n + '</b></span>').join('') + '</div></div>' +
+    '<div class="gscroll"><div class="gg">' + html + '</div></div>' +
+    '<div class="legend"><span><i style="background:var(--bar-soft)"></i>已開賣</span><span><i style="background:repeating-linear-gradient(135deg,var(--bar-soft) 0 4px,transparent 4px 7px);box-shadow:inset 0 0 0 1px var(--bar-soft)"></i>預計開賣</span><span><i style="background:var(--bar-act)"></i>活動月份</span><span><i style="background:var(--red)"></i>逾期無成效</span><span>滑過色條看活動內容</span></div></div>';
 }
 function renderEcom() {
   const rows = ecomFiltered();
-  const fbar = '<div class="fbar"><label for="e-model">型號</label><select id="e-model">' + opts(uniq(ROWS.map(e => e.model)), E.model, '全部型號') + '</select>' +
-    '<label for="e-arrive">到貨時間</label><select id="e-arrive">' + opts(['已到貨', '30 天內到貨', '尚未到貨', '未填'], E.arrive, '全部') + '</select>' +
-    '<label for="e-owner">負責人</label><select id="e-owner">' + opts(uniq(ROWS.map(e => e.owner)), E.owner, '全部') + '</select>' +
-    '<button class="btn reset" id="e-reset">清除篩選</button></div>';
-  const pool = ROWS.filter(e => (!E.model || e.model === E.model) && (!E.arrive || e.ab === E.arrive) && (!E.owner || e.owner === E.owner));
+  const fb = '<div class="fb">' + sel('e-model', '型號', uniq(ROWS.map(e => e.model)), E.model) + sel('e-arrive', '到貨', ['已到貨', '30 天內到貨', '尚未到貨', '未填'], E.arrive) +
+    sel('e-owner', '負責人', uniq(ROWS.map(e => e.owner)), E.owner) +
+    '<label class="chk"><input type="checkbox" id="e-over"' + (E.over ? ' checked' : '') + '> 只看逾期無成效</label><span class="sp"></span><span class="cnt">' + rows.length + ' 筆・' + uniq(rows.map(e => e.model)).length + ' 個型號</span></div>' +
+    appliedBar([{ key: 'e.model', label: '型號', v: E.model }, { key: 'e.arrive', label: '到貨', v: E.arrive }, { key: 'e.ch', label: '通路', v: E.ch }, { key: 'e.owner', label: '負責人', v: E.owner }, { key: 'e.over', label: '只看逾期無成效', v: E.over }], 'e-clear');
+  const getters = { model: e => e.model, ch: e => chRank(e.ch) + e.ch, owner: e => e.owner, arrive: e => isISO(e.arrive) ? e.arrive : e.arrive ? '0' + e.arrive : '', sale: e => e.sale };
+  const list = sortRows(rows.slice().sort((a, b) => b.over - a.over || a.model.localeCompare(b.model) || chRank(a.ch) - chRank(b.ch)), SORT.ecom, getters);
+  const body = list.map(e => '<tr class="r' + (OPENROW.has(e.id) ? ' open' : '') + '" data-row="' + e.id + '"><td class="tog">' + (OPENROW.has(e.id) ? '▾' : '▸') + '</td><td class="k">' + esc(e.model) + '</td><td class="w">' + esc(e.ch) + '</td><td class="w">' + esc(e.owner || '—') + '</td><td class="w">' + dv(e.arrive) + '</td>' +
+    '<td class="w">' + (e.st === 'live' ? '<span class="ck">' + esc(md(e.sale)) + '</span>' : e.st === 'soon' ? esc(md(e.sale)) + ' <span class="tag">預計</span>' : '<span class="na">未排</span>') + '</td>' +
+    '<td class="w">' + (e.over ? '<span class="flag red">逾期無成效</span>' : '') + '</td></tr>' +
+    detailRow(e.id, 7, dl([['行銷窗口', esc(e.mkt)], ['商開窗口', esc(e.dev)], ['活動時間', esc(e.when)], ['勾選', esc(e.flags.join('、'))], ['活動內容', esc(e.what), true], ['銷量／成效', esc(e.result), true]]) + '<p style="margin:8px 0 0"><button class="lnk" data-m="' + esc(e.model) + '">看 ' + esc(e.model) + ' 完整資料</button></p>')).join('');
+  const pool = ROWS.filter(e => (!E.model || e.model === E.model) && (!E.arrive || e.ab === E.arrive) && (!E.owner || e.owner === E.owner) && (!E.over || e.over));
   const chs = uniq(ROWS.map(e => e.ch)).sort((a, b) => chRank(a) - chRank(b));
-  const chips = '<div class="chips" role="group" aria-label="通路"><button class="chip" data-ch="" aria-pressed="' + !E.ch + '">全部通路 <small>' + pool.length + '</small></button>' +
-    chs.map(c => '<button class="chip" data-ch="' + esc(c) + '" aria-pressed="' + (E.ch === c) + '" style="--c:' + chVar(c) + '"><i></i>' + esc(c) + ' <small>' + pool.filter(e => e.ch === c).length + '</small></button>').join('') + '</div>';
-  const summary = '<div class="summary"><b>' + esc([E.model, E.ch, E.owner, E.arrive].filter(Boolean).join('・') || '全部') + '</b><span>' + rows.length + ' 筆・' + uniq(rows.map(e => e.model)).length + ' 個型號・' + uniq(rows.map(e => e.ch)).length + ' 個通路</span>' +
-    '<span>已開賣 ' + rows.filter(e => e.st === 'live').length + '・預計 ' + rows.filter(e => e.st === 'soon').length + '・未排 ' + rows.filter(e => e.st === 'none').length + '</span>' + (rows.some(e => e.over) ? '<span class="badge bad">逾期無成效 ' + rows.filter(e => e.over).length + '</span>' : '') + '</div>';
-  const list = rows.slice().sort((a, b) => b.over - a.over || a.model.localeCompare(b.model) || chRank(a.ch) - chRank(b.ch));
-  const table = '<div class="panel tbl-wrap"><table class="stack"><thead><tr><th>型號</th><th>通路</th><th>負責人</th><th>行銷</th><th>到貨</th><th>開賣</th><th>活動時間</th><th>活動內容</th><th>銷量／成效</th><th>提醒</th></tr></thead><tbody>' +
-    list.map(e => '<tr data-m="' + esc(e.model) + '" style="cursor:pointer"><td class="w"><b>' + esc(e.model) + '</b></td><td class="w"><span class="dot" style="--c:' + chVar(e.ch) + '"></span> ' + esc(e.ch) + '</td><td class="w">' + esc(e.owner) + '</td><td class="w">' + esc(e.mkt) + '</td><td class="w">' + esc(dateShow(e.arrive).t) + '</td>' +
-      '<td class="w">' + (e.st === 'live' ? '<span class="st st-開團中">已開賣</span> ' + esc(md(e.sale)) : e.st === 'soon' ? '<span class="st st-已寄樣">預計</span> ' + esc(md(e.sale)) : '<span class="foot">未排</span>') + '</td><td class="w">' + esc(e.when) + '</td><td>' + esc(e.what) + '</td><td>' + esc(e.result) + '</td><td>' + (e.over ? '<span class="badge bad">逾期無成效</span>' : '') + (e.flags.length ? ' <span class="foot">' + esc(e.flags.join('、')) + '</span>' : '') + '</td></tr>').join('') +
-    (list.length ? '' : '<tr><td colspan="10" class="foot">沒有符合條件的資料</td></tr>') + '</tbody></table></div>';
-  $('#v-ecom').innerHTML = '<div style="display:grid;gap:12px">' + fbar + chips + summary + renderGantt(rows) + '<div class="sec-h"><h2>通路明細</h2><span>逾期無成效排最前；點一列看該產品完整資料</span></div>' + table + '</div>';
+  const chbar = '<div class="chbar" role="group" aria-label="通路快速篩選"><button class="chb all" data-ch="" aria-pressed="' + !E.ch + '">全部通路 <small>' + pool.length + '</small></button>' +
+    chs.map(c => { const n = pool.filter(e => e.ch === c).length; return '<button class="chb" data-ch="' + esc(c) + '" style="--c:' + chVar(c) + '" aria-pressed="' + (E.ch === c) + '"' + (n || E.ch === c ? '' : ' disabled') + '>' + esc(c) + ' <small>' + n + '</small></button>'; }).join('') + '</div>';
+  $('#v-ecom').innerHTML = chbar + fb + renderGantt(rows) +
+    '<div class="sec"><h2>通路明細</h2><span class="note">點欄名排序・點一列看活動內容與成效</span></div>' +
+    '<div class="tw"><table class="t"><thead><tr><th></th>' + th('ecom', 'model', '型號') + th('ecom', 'ch', '通路') + th('ecom', 'owner', '負責人') + th('ecom', 'arrive', '到貨') + th('ecom', 'sale', '開賣') + '<th>提醒</th></tr></thead><tbody>' +
+    (body || '<tr><td colspan="7" class="empty">沒有符合條件的資料</td></tr>') + '</tbody></table></div>';
 }
 
 // ---------- (3) 網紅追蹤 ----------
-const K = { model: '', when: '', mkt: '', status: '', sort: 'start-desc' };
+const K = { model: '', when: '', mkt: '', status: '', late: false, q: '', all: false };
 const WHEN = ['本週開團', '本月開團', '下個月開團', '已排未來開團', '未排開團', '已過開團日'];
 function whenMatch(k, w) {
   if (!w) return true;
@@ -857,62 +725,49 @@ function whenMatch(k, w) {
   if (w === '已過開團日') return k.start < TODAY;
   return true;
 }
-const SORTS = {
-  'start-desc': ['開團時間（新→舊）', (a, b) => (b.start || '').localeCompare(a.start || '') || (b.sample || '').localeCompare(a.sample || '')],
-  'start-asc': ['開團時間（舊→新）', (a, b) => (a.start || '9').localeCompare(b.start || '9') || (a.sample || '').localeCompare(b.sample || '')],
-  'sample': ['寄樣日期（舊→新）', (a, b) => (a.sample || '9').localeCompare(b.sample || '9')],
-  'qty': ['銷量（高→低）', (a, b) => (b.qty || 0) - (a.qty || 0)],
-};
 function renderKol() {
+  const q = K.q.trim().toLowerCase();
   const base = KOLS.filter(k => (!K.model || k.model === K.model) && (!K.mkt || k.mkt === K.mkt));
-  const pool = base.filter(k => whenMatch(k, K.when));
-  const cnt = {}; for (const k of pool) cnt[k.status] = (cnt[k.status] || 0) + 1;
-  const ks = pool.filter(k => !K.status || k.status === K.status).sort(SORTS[K.sort][1]);
-  // 寄樣警示（依型號、行銷窗口篩選）
+  const ks = base.filter(k => whenMatch(k, K.when) && (!K.status || k.status === K.status) && (!K.late || k.late) && (!q || (k.name + ' ' + k.client + ' ' + k.sales).toLowerCase().includes(q)));
+  // 寄樣警示（依型號、行銷窗口）
   const late = base.filter(k => k.late);
   const byModel = uniq(late.map(k => k.model)).map(m => ({ m, xs: late.filter(k => k.model === m).sort((a, b) => b.days - a.days) })).sort((a, b) => b.xs.length - a.xs.length);
-  const warn = late.length ? '<section class="warnbox"><h2>寄樣超過 ' + SAMPLE_DAYS + ' 天還沒開團：' + late.length + ' 組 <small>' + byModel.length + ' 個型號・狀態不是不開團／已結團・請業務追蹤開團時間</small></h2><div class="wgrid">' +
-    byModel.map(g => '<div class="wg" data-km="' + esc(g.m) + '"><b>' + esc(g.m) + '<span>' + g.xs.length + ' 組</span></b><ul>' + g.xs.map(k => '<li><span>' + esc(k.name) + (k.client ? '（' + esc(k.client) + '）' : '') + '</span><em>' + k.days + ' 天</em></li>').join('') + '</ul></div>').join('') + '</div></section>'
-    : '<div class="summary"><span class="ok-state">沒有寄樣超過 ' + SAMPLE_DAYS + ' 天未開團的網紅</span></div>';
-  const fbar = '<div class="fbar"><label for="k-model">型號</label><select id="k-model">' + opts(uniq(KOLS.map(k => k.model)), K.model, '全部型號') + '</select>' +
-    '<label for="k-when">開團時間</label><select id="k-when">' + opts(WHEN, K.when, '全部') + '</select>' +
-    '<label for="k-mkt">行銷窗口</label><select id="k-mkt">' + opts(uniq(KOLS.map(k => k.mkt)), K.mkt, '全部') + '</select>' +
-    '<label for="k-sort">排序</label><select id="k-sort">' + Object.entries(SORTS).map(([k, v]) => '<option value="' + k + '"' + (k === K.sort ? ' selected' : '') + '>' + esc(v[0]) + '</option>').join('') + '</select>' +
-    '<button class="btn reset" id="k-reset">清除篩選</button></div>';
-  const chips = '<div class="chips" role="group" aria-label="狀態"><button class="chip" data-ks="" aria-pressed="' + !K.status + '">全部狀態 <small>' + pool.length + '</small></button>' +
-    KOL_ORDER.filter(s => cnt[s]).map(s => '<button class="chip" data-ks="' + esc(s) + '" aria-pressed="' + (K.status === s) + '" style="--c:' + KCOL[s] + '"><i></i>' + esc(s) + ' <small>' + cnt[s] + '</small></button>').join('') + '</div>';
-  const qty = ks.reduce((a, k) => a + (k.qty || 0), 0), rev = ks.reduce((a, k) => a + (k.revenue || 0), 0);
-  const startHead = K.sort === 'start-desc' ? '開團 ▼' : K.sort === 'start-asc' ? '開團 ▲' : '開團';
-  const rowsHtml = ks.map(k => '<tr class="' + (k.lvl === 'bad' ? 'flagbad' : k.lvl === 'warn' ? 'flag' : '') + '">' +
-    '<td class="w"><a href="#kol" data-km="' + esc(k.model) + '">' + esc(k.model) + '</a></td>' +
-    '<td class="nm">' + esc(k.name) + (k.client ? '<span>' + esc(k.client) + (k.sales ? '・業務 ' + esc(k.sales) : '') + '</span>' : '') + '</td>' +
-    '<td class="w">' + esc(k.type) + '</td><td><span class="st st-' + esc(k.status) + '">' + esc(k.status) + '</span></td>' +
-    '<td class="d">' + esc(md(k.sample)) + '</td><td class="d">' + esc(md(k.start)) + (k.end ? '–' + esc(md(k.end)) : '') + '</td>' +
-    '<td class="n">' + (k.qty ? money(k.qty) : '') + '</td><td class="n">' + (k.revenue ? money(k.revenue) : '') + '</td>' +
-    '<td>' + (k.warn ? '<span class="badge ' + esc(k.lvl) + '"' + (k.lvl ? '' : ' style="color:var(--muted)"') + '>' + esc(k.warn) + '</span>' : '') + '</td>' +
-    '<td><div class="rm" title="' + esc([k.note, k.link].filter(Boolean).join('\n')) + '">' + esc(k.note) + '</div>' + (safeUrl(k.link) ? '<a href="' + esc(k.link) + '" target="_blank" rel="noopener">連結</a>' : '') + '</td></tr>').join('');
-  $('#v-kol').innerHTML = '<div style="display:grid;gap:12px">' + warn + fbar + chips +
-    '<div class="summary"><b>' + esc([K.model, K.when, K.mkt, K.status].filter(Boolean).join('・') || '全部網紅') + '</b><span>' + ks.length + ' 組</span><span>銷量 <b class="num">' + money(qty) + '</b> 台</span><span>淨營業額 <b class="num">$' + money(rev) + '</b></span></div>' +
-    '<div class="panel tbl-wrap"><table class="ktbl stack"><thead><tr><th>型號</th><th>名稱</th><th>類型</th><th>狀態</th><th>寄樣</th><th class="sortable" id="k-sort-start">' + startHead + '</th><th class="n">銷量</th><th class="n">淨營業額</th><th>提醒</th><th>業務備註</th></tr></thead><tbody>' +
-    (rowsHtml || '<tr><td colspan="10" class="foot">沒有符合條件的網紅</td></tr>') + '</tbody></table></div>' +
-    '<div class="foot">橘線＝寄樣超過 ' + SAMPLE_DAYS + ' 天未開團；紅線＝開團日或結束日已過但狀態沒改。點「開團」欄標題可切換新→舊／舊→新；點型號只看該型號。</div></div>';
+  const LIM = 8, shown = K.all ? byModel : byModel.slice(0, LIM);
+  const alert = late.length ? '<section class="alertbox"><h2>寄樣超過 ' + SAMPLE_DAYS + ' 天還沒開團 <b>' + late.length + '</b> 組<span>' + byModel.length + ' 個型號・點型號只看該型號</span></h2><div class="agrid">' +
+    shown.map(g => '<div class="ag" data-km="' + esc(g.m) + '"><b>' + esc(g.m) + '</b><em>' + esc(g.xs.map(k => k.name).join('、')) + '</em><span>' + g.xs.length + ' 組・最久 ' + g.xs[0].days + ' 天</span></div>').join('') + '</div>' +
+    (byModel.length > LIM ? '<button class="lnk more" id="k-all">' + (K.all ? '收合' : '再顯示 ' + (byModel.length - LIM) + ' 個型號') + '</button>' : '') + '</section>' : '';
+  const fb = '<div class="fb">' + sel('k-model', '型號', uniq(KOLS.map(k => k.model)), K.model) + sel('k-when', '開團', WHEN, K.when) + sel('k-mkt', '行銷窗口', uniq(KOLS.map(k => k.mkt)), K.mkt) +
+    sel('k-status', '狀態', KOL_ORDER.filter(s => base.some(k => k.status === s)), K.status) +
+    '<label class="chk"><input type="checkbox" id="k-late"' + (K.late ? ' checked' : '') + '> 只看寄樣逾 ' + SAMPLE_DAYS + ' 天</label>' +
+    '<input type="search" id="k-q" placeholder="搜尋網紅、客戶" value="' + esc(K.q) + '"><span class="sp"></span><span class="cnt">' + ks.length + ' 組・銷量 ' + money(ks.reduce((a, k) => a + (k.qty || 0), 0)) + ' 台</span></div>' +
+    appliedBar([{ key: 'k.model', label: '型號', v: K.model }, { key: 'k.when', label: '開團', v: K.when }, { key: 'k.mkt', label: '行銷窗口', v: K.mkt }, { key: 'k.status', label: '狀態', v: K.status }, { key: 'k.late', label: '只看寄樣逾 ' + SAMPLE_DAYS + ' 天', v: K.late }, { key: 'k.q', label: '搜尋', v: K.q }], 'k-clear');
+  const getters = { model: k => k.model, name: k => k.name, status: k => KOL_ORDER.indexOf(k.status), sample: k => k.sample, start: k => k.start };
+  const list = sortRows(ks, SORT.kol, getters);
+  const statusTag = s => '<span class="tag' + (s === '開團中' ? ' strong' : s === '不開團' || s === '已結團' ? ' dim' : '') + '">' + esc(s) + '</span>';
+  const body = list.map(k => '<tr class="r' + (OPENROW.has(k.id) ? ' open' : '') + '" data-row="' + k.id + '"><td class="tog">' + (OPENROW.has(k.id) ? '▾' : '▸') + '</td><td class="k">' + esc(k.model) + '</td><td>' + esc(k.name) + '</td><td>' + statusTag(k.status) + '</td>' +
+    '<td class="w n">' + (isISO(k.sample) ? esc(md(k.sample)) : '<span class="na">—</span>') + '</td><td class="w n">' + (k.start ? esc(md(k.start)) + (k.end ? '–' + esc(md(k.end)) : '') : '<span class="na">未排</span>') + '</td>' +
+    '<td class="w">' + (k.warn ? '<span class="flag ' + k.lvl + '">' + esc(k.warn) + '</span>' : '') + '</td></tr>' +
+    detailRow(k.id, 7, dl([['客戶名稱', esc(k.client)], ['業務窗口', esc(k.sales)], ['行銷窗口', esc(k.mkt)], ['類型', esc(k.type)], ['銷售量', k.qty ? money(k.qty) + ' 台' : ''], ['淨營業額', k.revenue ? '$' + money(k.revenue) : ''], ['賣場價／團購價', (k.price ? '$' + money(k.price) : '—') + '／' + (k.gprice ? '$' + money(k.gprice) : '—')],
+      ['貼文／連結', safeUrl(k.link) ? '<a href="' + esc(k.link) + '" target="_blank" rel="noopener">開啟連結</a>' : esc(k.link)], ['業務備註', esc(k.note), true]]))).join('');
+  $('#v-kol').innerHTML = alert + fb +
+    '<div class="tw"><table class="t"><thead><tr><th></th>' + th('kol', 'model', '型號') + th('kol', 'name', '網紅') + th('kol', 'status', '狀態') + th('kol', 'sample', '寄樣', 'n') + th('kol', 'start', '開團～結束', 'n') + '<th>提醒</th></tr></thead><tbody>' +
+    (body || '<tr><td colspan="7" class="empty">沒有符合條件的網紅</td></tr>') + '</tbody></table></div>' +
+    '<div class="sec"><span class="note">點欄名排序（預設開團時間新→舊）・點一列看客戶、銷量、連結與備註</span></div>';
 }
 
-// ---------- 明細 ----------
+// ---------- 產品明細抽屜 ----------
 function openDrawer(m) {
   const p = PRODS.find(x => x.model === m); if (!p) return;
-  const hasDev = S.data.hasDev;
-  const info = [['產品分級', p.grade], ['行銷窗口', p.mkt], hasDev ? ['商開窗口', p.dev] : null, ['網圖時間', ymd(p.pic)], ['樣品時間', ymd(p.sample)], ['樣品數量（網紅）', p.sampleQty], ['到貨時間', ymd(p.arrive)], ['電商開賣時間', ymd(p.sale)],
-    ['賣場價／團購價', (p.price ? '$' + money(p.price) : '—') + '／' + (p.gprice ? '$' + money(p.gprice) : '—')], ['產品簡報', p.deck], ['素材路徑', p.asset]].filter(x => x);
-  const ecRows = p.rows.slice().sort((a, b) => chRank(a.ch) - chRank(b.ch)).map(e => '<tr><td class="w">' + esc(e.ch) + '</td><td class="w">' + esc(e.owner) + '</td><td class="d">' + (e.st === 'live' ? '<span class="st st-開團中">已開賣</span> ' : e.st === 'soon' ? '<span class="st st-已寄樣">預計</span> ' : '') + esc(md(e.sale) || '未排') + '</td><td class="w">' + esc(e.when) + (e.over ? ' <span class="badge bad">逾期無成效</span>' : '') + '</td><td>' + esc(e.what) + '</td><td>' + esc(e.result) + '</td></tr>').join('');
-  const kolRows = p.kols.slice().sort(SORTS['start-desc'][1]).map(k => '<tr><td>' + esc(k.name) + '</td><td><span class="st st-' + esc(k.status) + '">' + esc(k.status) + '</span></td><td class="d">' + esc(md(k.sample)) + '</td><td class="d">' + esc(md(k.start)) + (k.end ? '–' + esc(md(k.end)) : '') + '</td><td class="n">' + (k.qty ? money(k.qty) : '') + '</td><td>' + (k.warn ? '<span class="badge ' + esc(k.lvl) + '">' + esc(k.warn) + '</span>' : '') + '</td></tr>').join('');
-  $('#drawer-in').innerHTML =
-    '<div class="dhead"><div><h2>' + esc(p.model) + '</h2></div><button class="btn" id="d-close">關閉</button></div>' +
-    '<section class="panel"><dl class="meta">' + info.map(([k, v]) => '<dt>' + esc(k) + '</dt><dd>' + (safeUrl(v) ? '<a href="' + esc(v) + '" target="_blank" rel="noopener">開啟</a>' : esc(v || '未填')) + '</dd>').join('') + '</dl></section>' +
-    (p.rows.length ? '<section><h3>電商通路 <small>' + p.rows.length + ' 筆・' + p.live + ' 筆已開賣</small></h3><div class="panel tbl-wrap"><table class="stack"><thead><tr><th>通路</th><th>負責人</th><th>開賣</th><th>活動時間</th><th>活動內容</th><th>銷量／成效</th></tr></thead><tbody>' + ecRows + '</tbody></table></div></section>' : '') +
-    (p.kols.length ? '<section><h3>網紅 <small>' + p.kols.length + ' 組・銷量 ' + money(p.qty) + ' 台</small> <a href="#kol" data-km="' + esc(p.model) + '" style="margin-left:auto;font-size:13px">到網紅追蹤看</a></h3><div class="panel tbl-wrap"><table class="stack"><thead><tr><th>名稱</th><th>狀態</th><th>寄樣</th><th>開團</th><th>銷量</th><th>提醒</th></tr></thead><tbody>' + kolRows + '</tbody></table></div></section>' : '');
-  $('#drawer').hidden = false; $('#drawer-bg').hidden = false;
-  $('#drawer').scrollTop = 0;
+  const info = dl([['產品分級', gtag(p.grade)], ['行銷窗口', esc(p.mkt)], ['商開窗口', esc(p.dev)], ['網圖時間', esc(ymd(p.pic))], ['樣品時間', esc(ymd(p.sample))], ['樣品數量（網紅）', esc(p.sampleQty)], ['到貨時間', esc(ymd(p.arrive))], ['電商開賣時間', esc(ymd(p.sale))],
+    ['賣場價／團購價', (p.price ? '$' + money(p.price) : '—') + '／' + (p.gprice ? '$' + money(p.gprice) : '—')],
+    ['產品簡報', safeUrl(p.deck) ? '<a href="' + esc(p.deck) + '" target="_blank" rel="noopener">開啟簡報</a>' : esc(p.deck), true],
+    ['素材路徑', p.asset ? esc(p.asset) + '<button class="copy" data-copy="' + esc(p.asset) + '">複製</button>' : '', true]]);
+  const ec = p.rows.slice().sort((a, b) => chRank(a.ch) - chRank(b.ch)).map(e => '<tr><td class="w">' + esc(e.ch) + '</td><td class="w">' + esc(e.owner || '—') + '</td><td class="w">' + (e.st === 'live' ? '<span class="ck">' + esc(md(e.sale)) + '</span>' : e.st === 'soon' ? esc(md(e.sale)) + ' <span class="tag">預計</span>' : '<span class="na">未排</span>') + '</td><td class="w">' + esc(e.when) + '</td><td>' + esc(e.what) + (e.result ? '<br><span class="m">成效：' + esc(e.result) + '</span>' : '') + (e.over ? ' <span class="flag red">逾期無成效</span>' : '') + '</td></tr>').join('');
+  const kl = p.kols.slice().sort((a, b) => (b.start || '').localeCompare(a.start || '')).map(k => '<tr><td>' + esc(k.name) + '</td><td><span class="tag">' + esc(k.status) + '</span></td><td class="w n">' + esc(md(k.sample)) + '</td><td class="w n">' + (k.start ? esc(md(k.start)) + (k.end ? '–' + esc(md(k.end)) : '') : '<span class="na">未排</span>') + '</td><td>' + (k.warn ? '<span class="flag ' + k.lvl + '">' + esc(k.warn) + '</span>' : '') + '</td></tr>').join('');
+  $('#drawer-in').innerHTML = '<div class="dh"><h2>' + esc(p.model) + ' ' + gtag(p.grade) + '</h2><button class="btn" id="d-close">關閉</button></div>' + info +
+    (p.rows.length ? '<h3>電商通路<small>' + p.live + '/' + p.rows.length + ' 已開賣</small></h3><div class="tw"><table class="t"><thead><tr><th>通路</th><th>負責人</th><th>開賣</th><th>活動時間</th><th>活動內容／成效</th></tr></thead><tbody>' + ec + '</tbody></table></div>' : '') +
+    (p.kols.length ? '<h3>網紅<small>' + p.kols.length + ' 組・銷量 ' + money(p.qty) + ' 台</small><button class="lnk" data-km="' + esc(p.model) + '" style="margin-left:12px">到網紅追蹤看</button></h3><div class="tw"><table class="t"><thead><tr><th>網紅</th><th>狀態</th><th class="n">寄樣</th><th class="n">開團～結束</th><th>提醒</th></tr></thead><tbody>' + kl + '</tbody></table></div>' : '');
+  $('#drawer').hidden = false; $('#drawer-bg').hidden = false; $('#drawer').scrollTop = 0;
   $('#d-close').onclick = closeDrawer; $('#d-close').focus();
 }
 function closeDrawer() { $('#drawer').hidden = true; $('#drawer-bg').hidden = true; }
@@ -920,62 +775,78 @@ function closeDrawer() { $('#drawer').hidden = true; $('#drawer-bg').hidden = tr
 // ---------- 主繪製 ----------
 const VIEWS = ['products', 'ecom', 'kol'];
 function view() { const h = location.hash.slice(1); return VIEWS.includes(h) ? h : 'products'; }
-function renderAll() { rebuild(); renderSync(); renderStats(); renderBody(); }
+function renderAll() { rebuild(); renderSync(); renderSum(); renderBody(); }
 function renderBody() {
   const v = view();
   for (const x of VIEWS) { $('#v-' + x).hidden = x !== v; $('#tab-' + x).setAttribute('aria-current', x === v ? 'page' : 'false'); }
   ({ products: renderProducts, ecom: renderEcom, kol: renderKol })[v]();
 }
+function go(hash) { if (location.hash !== '#' + hash) location.hash = '#' + hash; else renderBody(); }
 
 // ---------- 事件 ----------
 window.addEventListener('hashchange', renderBody);
 const wrap = document.querySelector('.wrap'), drawer = $('#drawer');
-function onClick(e) {
-  const t = e.target;
-  const cp = t.closest('[data-copy]'); if (cp) { e.stopPropagation(); try { navigator.clipboard.writeText(cp.dataset.copy).then(() => { cp.textContent = '已複製'; }, () => { cp.textContent = '無法複製'; }); } catch (err) { cp.textContent = '無法複製'; } return; }
-  const km = t.closest('[data-km]'); if (km) { e.preventDefault(); K.model = km.dataset.km; K.status = ''; closeDrawer(); if (location.hash !== '#kol') location.hash = '#kol'; else renderBody(); return; }
-  const ch = t.closest('[data-ch]'); if (ch) { E.ch = ch.dataset.ch; renderBody(); return; }
+const STATE = { p: P, e: E, k: K };
+function onClick(ev) {
+  const t = ev.target;
+  const cp = t.closest('[data-copy]'); if (cp) { ev.stopPropagation(); try { navigator.clipboard.writeText(cp.dataset.copy).then(() => { cp.textContent = '已複製'; }, () => { cp.textContent = '無法複製'; }); } catch (err) { cp.textContent = '無法複製'; } return; }
+  const g = t.closest('[data-go]'); if (g) { const k = g.dataset.go;
+    if (k === 'week') { Object.assign(E, { model: '', arrive: '', ch: '', owner: '', over: false, mode: 'week', start: TODAY }); go('ecom'); }
+    if (k === 'over') { Object.assign(E, { model: '', arrive: '', ch: '', owner: '', over: true }); go('ecom'); }
+    if (k === 'late') { Object.assign(K, { model: '', when: '', mkt: '', status: '', q: '', late: true }); go('kol'); }
+    return; }
+  const chb = t.closest('[data-ch]'); if (chb) { E.ch = chb.dataset.ch; renderBody(); return; }
+  const km = t.closest('[data-km]'); if (km) { ev.preventDefault(); Object.assign(K, { model: km.dataset.km, status: '', when: '', late: false, q: '' }); closeDrawer(); go('kol'); return; }
+  const clr = t.closest('[data-clr]'); if (clr) { const [ns, key] = clr.dataset.clr.split('.'); STATE[ns][key] = typeof STATE[ns][key] === 'boolean' ? false : ''; renderBody(); return; }
+  if (t.closest('#p-clear')) { Object.assign(P, { mkt: '', dev: '', grade: '', q: '' }); renderBody(); return; }
+  if (t.closest('#e-clear')) { Object.assign(E, { model: '', arrive: '', ch: '', owner: '', over: false }); renderBody(); return; }
+  if (t.closest('#k-clear')) { Object.assign(K, { model: '', when: '', mkt: '', status: '', late: false, q: '' }); renderBody(); return; }
+  if (t.closest('#k-all')) { K.all = !K.all; renderBody(); return; }
   const gm = t.closest('[data-gm]'); if (gm) { E.mode = gm.dataset.gm; E.start = TODAY; renderBody(); return; }
-  const ks = t.closest('[data-ks]'); if (ks) { K.status = ks.dataset.ks; renderBody(); return; }
-  if (t.closest('#k-sort-start')) { K.sort = K.sort === 'start-desc' ? 'start-asc' : 'start-desc'; renderBody(); return; }
   if (t.closest('#g-prev')) { E.start = E.mode === 'week' ? addDays(weekStart(E.start), -7) : monthStart(E.start, -1); renderBody(); return; }
   if (t.closest('#g-next')) { E.start = E.mode === 'week' ? addDays(weekStart(E.start), 7) : monthStart(E.start, 1); renderBody(); return; }
   if (t.closest('#g-today')) { E.start = TODAY; renderBody(); return; }
-  if (t.closest('#e-reset')) { Object.assign(E, { model: '', arrive: '', ch: '', owner: '' }); renderBody(); return; }
-  if (t.closest('#k-reset')) { Object.assign(K, { model: '', when: '', mkt: '', status: '' }); renderBody(); return; }
+  const h = t.closest('th[data-k]'); if (h) { const st = SORT[h.dataset.t]; if (st.k === h.dataset.k) st.dir = -st.dir; else { st.k = h.dataset.k; st.dir = h.dataset.k === 'start' ? -1 : 1; } renderBody(); return; }
   if (t.closest('a')) return;
-  const m = t.closest('[data-m]'); if (m && wrap.contains(m)) openDrawer(m.dataset.m);
+  const m = t.closest('[data-m]'); if (m) { openDrawer(m.dataset.m); return; }
+  const r = t.closest('tr[data-row]'); if (r) {
+    const id = r.dataset.row, open = !OPENROW.has(id);
+    open ? OPENROW.add(id) : OPENROW.delete(id);
+    r.classList.toggle('open', open); r.querySelector('.tog').textContent = open ? '▾' : '▸';
+    const d = r.parentNode.querySelector('tr.d[data-for="' + id + '"]'); if (d) d.hidden = !open;
+  }
 }
 wrap.addEventListener('click', onClick);
 drawer.addEventListener('click', onClick);
-wrap.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('.pc')) openDrawer(e.target.dataset.m); });
-wrap.addEventListener('change', e => {
-  const id = e.target.id, v = e.target.value;
-  const map = { 'p-mkt': () => P.mkt = v, 'p-dev': () => P.dev = v, 'p-grade': () => P.grade = v, 'p-sort': () => P.sort = v,
-    'e-model': () => E.model = v, 'e-arrive': () => E.arrive = v, 'e-owner': () => E.owner = v, 'g-ongoing': () => E.ongoing = e.target.checked,
-    'k-model': () => K.model = v, 'k-when': () => K.when = v, 'k-mkt': () => K.mkt = v, 'k-sort': () => K.sort = v };
+wrap.addEventListener('keydown', ev => { if (ev.key === 'Enter' && ev.target.matches('.card')) openDrawer(ev.target.dataset.m); });
+wrap.addEventListener('change', ev => {
+  const id = ev.target.id, v = ev.target.value;
+  const map = { 'p-mkt': () => P.mkt = v, 'p-dev': () => P.dev = v, 'p-grade': () => P.grade = v,
+    'e-model': () => E.model = v, 'e-arrive': () => E.arrive = v, 'e-owner': () => E.owner = v, 'e-over': () => E.over = ev.target.checked,
+    'k-model': () => K.model = v, 'k-when': () => K.when = v, 'k-mkt': () => K.mkt = v, 'k-status': () => K.status = v, 'k-late': () => K.late = ev.target.checked };
   if (map[id]) { map[id](); renderBody(); }
 });
-wrap.addEventListener('input', e => {
-  if (e.target.id === 'p-q') { P.q = e.target.value; const pos = e.target.selectionStart; renderBody(); const n = $('#p-q'); n.focus(); try { n.setSelectionRange(pos, pos); } catch (err) {} }
+wrap.addEventListener('input', ev => {
+  const id = ev.target.id; if (id !== 'p-q' && id !== 'k-q') return;
+  (id === 'p-q' ? P : K).q = ev.target.value;
+  const pos = ev.target.selectionStart; renderBody(); const n = document.getElementById(id); n.focus(); try { n.setSelectionRange(pos, pos); } catch (err) {}
 });
 $('#drawer-bg').onclick = closeDrawer;
-document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDrawer(); });
+document.addEventListener('keydown', ev => { if (ev.key === 'Escape') closeDrawer(); });
 const tip = $('#tip');
-function showTip(e) {
-  const b = e.target.closest && e.target.closest('[data-tip]'); if (!b) { tip.hidden = true; return; }
+function showTip(ev) {
+  const b = ev.target.closest && ev.target.closest('[data-tip]'); if (!b) { tip.hidden = true; return; }
   tip.innerHTML = TIPS[+b.dataset.tip] || ''; tip.hidden = false;
   const r = b.getBoundingClientRect();
-  const x = Math.min(window.innerWidth - tip.offsetWidth - 10, Math.max(10, (e.clientX || r.left + 10) + 12));
+  const x = Math.min(window.innerWidth - tip.offsetWidth - 10, Math.max(10, (ev.clientX || r.left + 10) + 12));
   const y = r.bottom + 8 + tip.offsetHeight > window.innerHeight ? r.top - tip.offsetHeight - 8 : r.bottom + 8;
   tip.style.left = x + 'px'; tip.style.top = y + 'px';
 }
 wrap.addEventListener('mousemove', showTip);
-wrap.addEventListener('focusin', showTip);
 wrap.addEventListener('mouseleave', () => tip.hidden = true);
 
 // ---------- Google 表格同步（GitHub 版：讀「發布到網路」的 CSV，不需登入） ----------
-// ▼▼▼ 請把三張表「發布到網路」後得到的 CSV 網址貼在這裡 ▼▼▼
+// ▼▼▼ 三張表的 CSV 網址（表格需設為「知道連結的任何人都能檢視」） ▼▼▼
 const CSV_URLS = {
   '產品資料庫': 'https://docs.google.com/spreadsheets/d/1gYY-kmYcgDWxeiyQcqrLfPmLsva5eEY7vmQdanBU2iw/export?format=csv&gid=498232800',
   '電商追蹤總表': 'https://docs.google.com/spreadsheets/d/1gYY-kmYcgDWxeiyQcqrLfPmLsva5eEY7vmQdanBU2iw/export?format=csv&gid=686721339',
@@ -1036,10 +907,9 @@ function manualRefresh() { loadCSV(true); }
 const _renderSync = renderSync;
 renderSync = function () {
   _renderSync();
-  const pill = document.querySelector('#sync .pill');
-  if (pill && sync.state === 'ok') pill.textContent = '已同步';
-  const ver = document.querySelector('#sync span:nth-of-type(2)');
-  if (ver) ver.textContent = S.syncedAt ? '最後讀取 ' + fmtTime(S.syncedAt) + '・每 5 分鐘自動更新' : '';
+  const s = document.querySelector('#sync > span');
+  if (s) { const lab = { ok: '已同步', checking: '讀取中', downloading: '讀取中', error: '同步失敗', offline: '快照資料' }[sync.state] || '快照資料';
+    s.innerHTML = '<span class="dot ' + ({ ok: 'ok', checking: 'busy', downloading: 'busy', error: 'bad' }[sync.state] || '') + '"></span>' + esc(lab) + (S.syncedAt ? '・' + esc(fmtTime(S.syncedAt)) + '・每 5 分鐘自動更新' : ''); }
 };
 
 renderAll();
