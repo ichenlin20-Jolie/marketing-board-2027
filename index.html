@@ -677,13 +677,13 @@ function renderProducts() {
 }
 
 // ---------- (2) 電商通路 ----------
-const E = { model: '', arrive: '', ch: '', owner: '', over: false, mode: 'week', start: TODAY };
+const E = { model: '', q: '', arrive: '', ch: '', owner: '', over: false, mode: 'week', start: TODAY };
 function periodOf(mode, d) {
   if (mode === 'week') { const s = weekStart(d); return { s, e: addDays(s, 6), label: '本週', range: md(s) + '–' + md(addDays(s, 6)) }; }
   const s = monthStart(d, 0); return { s, e: addDays(monthStart(s, 1), -1), label: (+s.slice(5, 7)) + ' 月', range: s.slice(0, 4) + ' 年 ' + (+s.slice(5, 7)) + ' 月' };
 }
 const inPeriod = (e, pr) => (isISO(e.sale) && e.sale >= pr.s && e.sale <= pr.e) || (e.act && e.act.s <= pr.e && e.act.e >= pr.s);
-function ecomFiltered() { return ROWS.filter(e => (!E.model || e.model === E.model) && (!E.arrive || e.ab === E.arrive) && (!E.ch || e.ch === E.ch) && (!E.owner || e.owner === E.owner) && (!E.over || e.over)); }
+function ecomFiltered() { return ROWS.filter(e => (!E.model || e.model === E.model) && (!E.q.trim() || e.model.toLowerCase().includes(E.q.trim().toLowerCase())) && (!E.arrive || e.ab === E.arrive) && (!E.ch || e.ch === E.ch) && (!E.owner || e.owner === E.owner) && (!E.over || e.over)); }
 const TIPS = [];
 function renderGantt(rows) {
   TIPS.length = 0;
@@ -730,17 +730,17 @@ function renderGantt(rows) {
 }
 function renderEcom() {
   const rows = ecomFiltered();
-  const fb = '<div class="fb">' + sel('e-model', '型號', uniq(ROWS.map(e => e.model)), E.model) + sel('e-arrive', '到貨', ['已到貨', '30 天內到貨', '尚未到貨', '未填'], E.arrive) +
+  const fb = '<div class="fb">' + sel('e-model', '型號', uniq(ROWS.map(e => e.model)), E.model) + '<input type="search" id="e-q" placeholder="搜尋型號／系列（如 KPB）" value="' + esc(E.q) + '">' + sel('e-arrive', '到貨', ['已到貨', '30 天內到貨', '尚未到貨', '未填'], E.arrive) +
     sel('e-owner', '負責人', uniq(ROWS.map(e => e.owner)), E.owner) +
     '<label class="chk"><input type="checkbox" id="e-over"' + (E.over ? ' checked' : '') + '> 只看逾期無成效</label><span class="sp"></span><span class="cnt">' + rows.length + ' 筆・' + uniq(rows.map(e => e.model)).length + ' 個型號</span></div>' +
-    appliedBar([{ key: 'e.model', label: '型號', v: E.model }, { key: 'e.arrive', label: '到貨', v: E.arrive }, { key: 'e.ch', label: '通路', v: E.ch }, { key: 'e.owner', label: '負責人', v: E.owner }, { key: 'e.over', label: '只看逾期無成效', v: E.over }], 'e-clear');
+    appliedBar([{ key: 'e.model', label: '型號', v: E.model }, { key: 'e.q', label: '搜尋', v: E.q }, { key: 'e.arrive', label: '到貨', v: E.arrive }, { key: 'e.ch', label: '通路', v: E.ch }, { key: 'e.owner', label: '負責人', v: E.owner }, { key: 'e.over', label: '只看逾期無成效', v: E.over }], 'e-clear');
   const getters = { model: e => e.model, ch: e => chRank(e.ch) + e.ch, owner: e => e.owner, arrive: e => isISO(e.arrive) ? e.arrive : e.arrive ? '0' + e.arrive : '', sale: e => e.sale };
   const list = sortRows(rows.slice().sort((a, b) => b.over - a.over || a.model.localeCompare(b.model) || chRank(a.ch) - chRank(b.ch)), SORT.ecom, getters);
   const body = list.map(e => '<tr class="r' + (OPENROW.has(e.id) ? ' open' : '') + '" data-row="' + e.id + '"><td class="tog">' + (OPENROW.has(e.id) ? '▾' : '▸') + '</td><td class="k">' + esc(e.model) + '</td><td class="w">' + esc(e.ch) + '</td><td class="w">' + esc(e.owner || '—') + '</td><td class="w">' + dv(e.arrive) + '</td>' +
     '<td class="w">' + (e.st === 'live' ? '<span class="ck">' + esc(md(e.sale)) + '</span>' : e.st === 'soon' ? esc(md(e.sale)) + ' <span class="tag">預計</span>' : '<span class="na">未排</span>') + '</td>' +
     '<td class="w">' + (e.over ? '<span class="flag red">逾期無成效</span>' : '') + '</td></tr>' +
     detailRow(e.id, 7, dl([['行銷窗口', esc(e.mkt)], ['商開窗口', esc(e.dev)], ['活動時間', esc(e.when)], ['勾選', esc(e.flags.join('、'))], ['活動內容', esc(e.what), true], ['銷量／成效', esc(e.result), true]]) + '<p style="margin:8px 0 0"><button class="lnk" data-m="' + esc(e.model) + '">看 ' + esc(e.model) + ' 完整資料</button></p>')).join('');
-  const pool = ROWS.filter(e => (!E.model || e.model === E.model) && (!E.arrive || e.ab === E.arrive) && (!E.owner || e.owner === E.owner) && (!E.over || e.over));
+  const pool = ROWS.filter(e => (!E.model || e.model === E.model) && (!E.q.trim() || e.model.toLowerCase().includes(E.q.trim().toLowerCase())) && (!E.arrive || e.ab === E.arrive) && (!E.owner || e.owner === E.owner) && (!E.over || e.over));
   const chs = uniq(ROWS.map(e => e.ch)).sort((a, b) => chRank(a) - chRank(b));
   const chbar = '<div class="chbar" role="group" aria-label="通路快速篩選"><button class="chb all" data-ch="" aria-pressed="' + !E.ch + '">全部通路 <small>' + pool.length + '</small></button>' +
     chs.map(c => { const n = pool.filter(e => e.ch === c).length; return '<button class="chb" data-ch="' + esc(c) + '" style="--c:' + chVar(c) + '" aria-pressed="' + (E.ch === c) + '"' + (n || E.ch === c ? '' : ' disabled') + '>' + esc(c) + ' <small>' + n + '</small></button>'; }).join('') + '</div>';
@@ -831,15 +831,15 @@ function onClick(ev) {
   const t = ev.target;
   const cp = t.closest('[data-copy]'); if (cp) { ev.stopPropagation(); try { navigator.clipboard.writeText(cp.dataset.copy).then(() => { cp.textContent = '已複製'; }, () => { cp.textContent = '無法複製'; }); } catch (err) { cp.textContent = '無法複製'; } return; }
   const g = t.closest('[data-go]'); if (g) { const k = g.dataset.go;
-    if (k === 'week') { Object.assign(E, { model: '', arrive: '', ch: '', owner: '', over: false, mode: 'week', start: TODAY }); go('ecom'); }
-    if (k === 'over') { Object.assign(E, { model: '', arrive: '', ch: '', owner: '', over: true }); go('ecom'); }
+    if (k === 'week') { Object.assign(E, { model: '', q: '', arrive: '', ch: '', owner: '', over: false, mode: 'week', start: TODAY }); go('ecom'); }
+    if (k === 'over') { Object.assign(E, { model: '', q: '', arrive: '', ch: '', owner: '', over: true }); go('ecom'); }
     if (k === 'late') { Object.assign(K, { model: '', when: '', mkt: '', status: '', q: '', late: true }); go('kol'); }
     return; }
   const chb = t.closest('[data-ch]'); if (chb) { E.ch = chb.dataset.ch; renderBody(); return; }
   const km = t.closest('[data-km]'); if (km) { ev.preventDefault(); Object.assign(K, { model: km.dataset.km, status: '', when: '', late: false, q: '' }); closeDrawer(); go('kol'); return; }
   const clr = t.closest('[data-clr]'); if (clr) { const [ns, key] = clr.dataset.clr.split('.'); STATE[ns][key] = typeof STATE[ns][key] === 'boolean' ? false : ''; renderBody(); return; }
   if (t.closest('#p-clear')) { Object.assign(P, { mkt: '', dev: '', grade: '', q: '' }); renderBody(); return; }
-  if (t.closest('#e-clear')) { Object.assign(E, { model: '', arrive: '', ch: '', owner: '', over: false }); renderBody(); return; }
+  if (t.closest('#e-clear')) { Object.assign(E, { model: '', q: '', arrive: '', ch: '', owner: '', over: false }); renderBody(); return; }
   if (t.closest('#k-clear')) { Object.assign(K, { model: '', when: '', mkt: '', status: '', late: false, q: '' }); renderBody(); return; }
   if (t.closest('#k-all')) { K.all = !K.all; renderBody(); return; }
   const gm = t.closest('[data-gm]'); if (gm) { E.mode = gm.dataset.gm; E.start = TODAY; renderBody(); return; }
@@ -867,8 +867,8 @@ wrap.addEventListener('change', ev => {
   if (map[id]) { map[id](); renderBody(); }
 });
 wrap.addEventListener('input', ev => {
-  const id = ev.target.id; if (id !== 'p-q' && id !== 'k-q') return;
-  (id === 'p-q' ? P : K).q = ev.target.value;
+  const id = ev.target.id; if (id !== 'p-q' && id !== 'k-q' && id !== 'e-q') return;
+  (id === 'p-q' ? P : id === 'e-q' ? E : K).q = ev.target.value;
   const pos = ev.target.selectionStart; renderBody(); const n = document.getElementById(id); n.focus(); try { n.setSelectionRange(pos, pos); } catch (err) {}
 });
 $('#drawer-bg').onclick = closeDrawer;
