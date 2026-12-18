@@ -156,6 +156,10 @@ table.t { border-collapse: separate; border-spacing: 0; width: 100%; font-size: 
 /* 產品卡片 */
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(268px, 1fr)); gap: 12px; }
 .card { border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; display: grid; gap: 10px; cursor: pointer; background: var(--bg); text-align: left; align-content: start; }
+.chd { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.chd h3 { flex-wrap: wrap; min-width: 0; }
+.thumb { width: 56px; height: 56px; flex: none; object-fit: cover; border-radius: 6px; border: 1px solid var(--line); background: #f4f5f6; }
+.dimg { display: block; max-width: 100%; max-height: 160px; margin: 0 0 14px; border-radius: 8px; border: 1px solid var(--line); object-fit: contain; background: #f4f5f6; }
 .card:hover { border-color: var(--line2); box-shadow: 0 2px 10px rgb(0 0 0 / .05); }
 .card h3 { margin: 0; font-size: 17px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
 .g { font: 700 12px var(--num); border-radius: 4px; padding: 1px 8px; display: inline-block; line-height: 1.5; }
@@ -420,6 +424,12 @@ function readRows(R, hi, C, keep) {
   return out;
 }
 
+function imgSrc(u) {
+  u = (u || '').trim(); if (!/^https?:\/\//.test(u)) return '';
+  const m = u.match(/drive\.google\.com\/file\/d\/([\w-]+)/) || u.match(/drive\.google\.com\/(?:open|uc|thumbnail)\?(?:[^#]*&)?id=([\w-]+)/) || u.match(/lh3\.googleusercontent\.com\/d\/([\w-]+)/);
+  return m ? 'https://drive.google.com/thumbnail?id=' + m[1] + '&sz=w400' : u.replace(/^http:/, 'https:');
+}
+
 function parseProducts(sh) {
   const R = sh.rows;
   const hi = headerRow(R, ['型號', '產品分級']); if (hi < 0) return [];
@@ -427,7 +437,7 @@ function parseProducts(sh) {
     model: [h => h === '型號'], grade: [h => h.includes('分級')], price: [h => h.startsWith('賣場價')], gprice: [h => h.startsWith('團購價')],
     pic: [h => h.startsWith('網圖')], sample: [h => h === '樣品時間', h => h.startsWith('樣品時間')], sampleQty: [h => h.startsWith('樣品數量')],
     mkt: [h => h.startsWith('行銷窗口')], dev: [h => h.includes('商開') && !h.includes('開賣')], arrive: [h => h.startsWith('到貨')], sale: [h => h.includes('開賣')],
-    deck: [h => h.includes('簡報')], asset: [h => h.includes('素材')],
+    deck: [h => h.includes('簡報')], asset: [h => h.includes('素材')], img: [h => h === '產品圖' || h.includes('圖片')],
   });
   const L = sh.links || [];
   return readRows(R, hi, C, (g, i) => {
@@ -435,7 +445,7 @@ function parseProducts(sh) {
     const deckText = str(g('deck'));
     const deckUrl = (C.deck >= 0 && L[i] && L[i][C.deck]) || (/^https:\/\//.test(deckText) ? deckText : '');
     return { model, grade: str(g('grade')), price: numCell(g('price')), gprice: numCell(g('gprice')), pic: dateCell2(g('pic')), sample: dateCell2(g('sample')),
-      sampleQty: str(g('sampleQty')), mkt: str(g('mkt')), dev: str(g('dev')), arrive: dateCell2(g('arrive')), sale: dateCell2(g('sale')), deck: deckText, deckUrl, asset: str(g('asset')) };
+      sampleQty: str(g('sampleQty')), mkt: str(g('mkt')), dev: str(g('dev')), arrive: dateCell2(g('arrive')), sale: dateCell2(g('sale')), deck: deckText, deckUrl, asset: str(g('asset')), img: imgSrc(str(g('img')) || (C.img >= 0 && L[i] && L[i][C.img]) || '') };
   }).concat(C.dev < 0 ? [{ _noDev: true }] : []);
 }
 
@@ -656,7 +666,7 @@ function renderProducts() {
   const cards = ps.map(p => {
     const kolLine = p.kols.length ? '網紅 <strong>' + p.kols.length + '</strong> 組' + (p.open ? '・開團中 <strong>' + p.open + '</strong>' : '') : '網紅 —';
     return '<article class="card" data-m="' + esc(p.model) + '" tabindex="0">' +
-      '<h3>' + esc(p.model) + gtag(p.grade) + (p.missing ? '<span class="flag orange">產品資料庫沒有</span>' : '') + '</h3>' +
+      '<div class="chd"><h3>' + esc(p.model) + gtag(p.grade) + (p.missing ? '<span class="flag orange">產品資料庫沒有</span>' : '') + '</h3>' + (p.img ? '<img class="thumb" src="' + esc(p.img) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">' : '') + '</div>' +
       '<div class="trio"><div><b>網圖</b><span>' + dv(p.pic) + '</span></div><div><b>樣品</b><span>' + dv(p.sample) + (p.sampleQty ? '・' + esc(p.sampleQty) + ' 台' : '') + '</span></div><div><b>到貨</b><span>' + dv(p.arrive) + '</span></div></div>' +
       '<div class="cl"><span>行銷 <strong>' + esc(p.mkt || '—') + '</strong></span><span>商開 <strong>' + esc(p.dev || '—') + '</strong></span></div>' +
       '<div class="cl"><span>' + (p.rows.length ? '電商 <strong>' + p.live + '/' + p.rows.length + '</strong> 已開賣' : '電商 —') + '</span><span>' + kolLine + '</span></div>' +
@@ -794,7 +804,7 @@ function openDrawer(m) {
     ['素材路徑', p.asset ? esc(p.asset) + '<button class="copy" data-copy="' + esc(p.asset) + '">複製</button>' : '', true]]);
   const ec = p.rows.slice().sort((a, b) => chRank(a.ch) - chRank(b.ch)).map(e => '<tr><td class="w">' + esc(e.ch) + '</td><td class="w">' + esc(e.owner || '—') + '</td><td class="w">' + (e.st === 'live' ? '<span class="ck">' + esc(md(e.sale)) + '</span>' : e.st === 'soon' ? esc(md(e.sale)) + ' <span class="tag">預計</span>' : '<span class="na">未排</span>') + '</td><td class="w">' + esc(e.when) + '</td><td>' + esc(e.what) + (e.result ? '<br><span class="m">成效：' + esc(e.result) + '</span>' : '') + (e.over ? ' <span class="flag red">逾期無成效</span>' : '') + '</td></tr>').join('');
   const kl = p.kols.slice().sort((a, b) => (b.start || '').localeCompare(a.start || '')).map(k => '<tr><td>' + esc(k.name) + '</td><td>' + stTag(k.status) + '</td><td class="w n">' + esc(md(k.sample)) + '</td><td class="w n">' + (k.start ? esc(md(k.start)) + (k.end ? '–' + esc(md(k.end)) : '') : '<span class="na">未排</span>') + '</td><td>' + (k.warn ? '<span class="flag ' + k.lvl + '">' + esc(k.warn) + '</span>' : '') + '</td></tr>').join('');
-  $('#drawer-in').innerHTML = '<div class="dh"><h2>' + esc(p.model) + ' ' + gtag(p.grade) + '</h2><button class="btn" id="d-close">關閉</button></div>' + info +
+  $('#drawer-in').innerHTML = '<div class="dh"><h2>' + esc(p.model) + ' ' + gtag(p.grade) + '</h2><button class="btn" id="d-close">關閉</button></div>' + (p.img ? '<img class="dimg" src="' + esc(p.img.replace('&sz=w400', '&sz=w800')) + '" alt="" referrerpolicy="no-referrer" onerror="this.remove()">' : '') + info +
     (p.rows.length ? '<h3>電商通路<small>' + p.live + '/' + p.rows.length + ' 已開賣</small></h3><div class="tw"><table class="t"><thead><tr><th>通路</th><th>負責人</th><th>開賣</th><th>活動時間</th><th>活動內容／成效</th></tr></thead><tbody>' + ec + '</tbody></table></div>' : '') +
     (p.kols.length ? '<h3>網紅<small>' + p.kols.length + ' 組・銷量 ' + money(p.qty) + ' 台</small><button class="lnk" data-km="' + esc(p.model) + '" style="margin-left:12px">到網紅追蹤看</button></h3><div class="tw"><table class="t"><thead><tr><th>網紅</th><th>狀態</th><th class="n">寄樣</th><th class="n">開團～結束</th><th>提醒</th></tr></thead><tbody>' + kl + '</tbody></table></div>' : '');
   $('#drawer').hidden = false; $('#drawer-bg').hidden = false; $('#drawer').scrollTop = 0;
